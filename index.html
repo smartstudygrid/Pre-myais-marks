@@ -27,7 +27,8 @@ main{margin:0;max-width:none;padding:0}.box{border:0;padding:0}.print{display:bl
 #pwd label{display:block;margin:0 0 12px}
 .chips button{margin:3px}#dash td,#mine td{vertical-align:middle}#dash button,#mine button,td.x button{margin:2px}td.x{white-space:nowrap}
 .tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.85rem;font-weight:600;background:#eee;white-space:nowrap}.s0{background:#ffe0e0;color:#8a0000}.s1{background:#fff1d6;color:#7a4b00}.s2{background:#e2ecff;color:#1b3f94}.s3{background:#dcf5e0;color:#10602a}
-#assign{max-width:560px}#stats{font-weight:600}
+#assign{max-width:860px}#aList{margin-bottom:8px}#aList th,#aList td{font-size:.85rem;vertical-align:middle}#aList button.tag{border:0;cursor:pointer}button.link{border:0;background:none;color:var(--navy);padding:0;text-decoration:underline;font-weight:600}#stats{font-weight:600}
+#aSecs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));margin-bottom:10px}#aSecs label{font-weight:400;margin:0 8px 6px 0}#aSecs input{display:inline;width:auto;margin-right:5px}#aSecs small{display:block;color:#667}
 .row{display:flex;flex-wrap:wrap;gap:8px}.row input{flex:1;min-width:150px}#list button,#classes button{margin:2px}
 /* class page: settings in a left sidebar on wide screens */
 @media screen and (min-width:900px){
@@ -81,9 +82,9 @@ main:has(#cls:not([hidden])){max-width:1700px}
 <label>New password (8 characters or more)<input id="p1" type="password" autocomplete="new-password"></label>
 <label>Type the new password again<input id="p2" type="password" autocomplete="new-password"></label>
 <p id="pmsg" role="alert" style="color:#a40000"></p><button id="psave">Change password</button> <button class="alt" id="pclose">Cancel</button></dialog>
-<dialog id="assign"><h3 style="margin-top:0" id="aTitle"></h3><div class="chips" id="aList"></div><hr>
-<label>Grade<select id="aGrade"></select></label><label id="aSysL">System<select id="aSys"><option>British</option><option>American</option></select></label><label>Section<select id="aSec"></select></label>
-<div><button id="aAdd">Add class</button> <button id="aClose" class="alt">Done</button></div></dialog>
+<dialog id="assign"><h3 style="margin-top:0" id="aTitle"></h3><p id="aSum" role="status"></p><div class="wrap"><table id="aList"></table></div><hr><h4 style="margin:8px 0">Add classes</h4>
+<label>Grade<select id="aGrade"></select></label><label id="aSysL">System<select id="aSys"><option>British</option><option>American</option></select></label><p style="margin:0 0 6px;font-weight:600">Sections (tick one or more)</p><div id="aSecs"></div>
+<div><button type="button" id="aAll" class="alt">Tick all</button> <button id="aAdd">Add ticked classes</button> <button id="aClose" class="alt">Done</button></div></dialog>
 <dialog id="pop"><form method="dialog"><p id="popMsg"></p><input id="popIn" aria-label="Student name"><button value="ok" id="popOk">OK</button> <button value="" class="alt" id="popNo">Cancel</button></form></dialog>
 <script>
 // ===== 1. EDIT THESE =====
@@ -102,8 +103,9 @@ let auth,db,teacher,me,key,cur,data,timer,dirty=false,isAdmin=false,forced=false
 if(live){firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore()}else $('demo').hidden=false;
 const opts=(el,a)=>a.forEach(v=>el.add(new Option(v)));
 // grades 4 to 6 have sections A to L; grades 7 to 12 have A to K. Systems apply from grade 9.
-for(const [g,sc,sy] of [['grade','sec','sys'],['aGrade','aSec','aSys']]){opts($(g),[4,5,6,7,8,9,10,11,12]);
- ($(g).onchange=()=>{const n=+$(g).value,was=$(sc).value,list=[...(n<7?"ABCDEFGHIJKL":"ABCDEFGHIJK")];$(sc).length=0;opts($(sc),list);if(list.includes(was))$(sc).value=was;$(sy+'L').hidden=n<9})()}
+const sections=g=>[...(g<7?"ABCDEFGHIJKL":"ABCDEFGHIJK")];
+opts($('grade'),[4,5,6,7,8,9,10,11,12]);opts($('aGrade'),[4,5,6,7,8,9,10,11,12]);
+($('grade').onchange=()=>{const n=+$('grade').value,was=$('sec').value;$('sec').length=0;opts($('sec'),sections(n));if(sections(n).includes(was))$('sec').value=was;$('sysL').hidden=n<9})();
 opts($('exam'),EXAMS);
 const show=id=>{document.body.classList.toggle('at-login',id==='login');['login','home','pick','cls','admin'].forEach(s=>$(s).hidden=s!==id)};
 // Firebase needs 6+ characters, so shorter passwords get a fixed prefix (same at sign-up and login)
@@ -127,8 +129,8 @@ const ownerOf=c=>teachers.find(t=>t.classes?.includes(c));
 async function loadTeachers(){teachers=(live?(await db.collection('teachers').get()).docs.map(d=>d.data()):stored()).filter(t=>t.email!==ADMIN.email).sort((a,b)=>a.name.localeCompare(b.name));drawTeachers()}
 async function maker(){const a=(firebase.apps.find(x=>x.name==='maker')||firebase.initializeApp(firebaseConfig,'maker')).auth();await a.setPersistence('none');return a}
 function drawTeachers(){const q=$('find').value.trim().toLowerCase();$('list').textContent='';$('countT').textContent=`Teachers (${teachers.length})`;
- teachers.filter(t=>(t.name+t.email).toLowerCase().includes(q)).forEach(t=>{const r=$('list').insertRow();r.insertCell().textContent=t.name;r.insertCell().textContent=t.email;r.insertCell().textContent=[...(t.classes||[])].sort(byClass).join(', ')||'No classes';const c=r.insertCell();
-  button(c,'Classes',()=>assignTo(t.email));
+ teachers.filter(t=>(t.name+t.email).toLowerCase().includes(q)).forEach(t=>{const r=$('list').insertRow();button(r.insertCell(),t.name,()=>assignTo(t.email)).className='link';r.insertCell().textContent=t.email;r.insertCell().textContent=[...(t.classes||[])].sort(byClass).join(', ')||'No classes';const c=r.insertCell();
+  button(c,'Classes and progress',()=>assignTo(t.email));
   button(c,'Edit name',async()=>{const n=await popup('New name for '+t.email,{input:true,value:t.name,ok:'Save'});if(!n?.trim())return;await putTeacher({email:t.email,name:n.trim()});await loadTeachers()});
   button(c,'Email reset link',async()=>{if(!live)return popup('Needs Firebase to be connected.');if(!await popup('Send a password reset email to '+t.email+'?',{cancel:true,ok:'Send'}))return;await auth.sendPasswordResetEmail(t.email);popup('Reset email requested for '+t.email+'.')});
   button(c,'Set password',async()=>{if(!live)return popup('Needs Firebase to be connected.');const old=await popup('Current password of '+t.name,{input:true,ok:'Next'});if(!old)return;const n=await popup('Temporary password (6 characters or more). The teacher must change it at next login.',{input:true,ok:'Save'});if(!n)return;if(n.length<6)return popup('Use 6 characters or more.');
@@ -139,13 +141,28 @@ $('find').oninput=drawTeachers;
 
 // ===== assigning classes (one teacher per class) =====
 let aMail;
-function assignTo(email){aMail=email;drawAssign();$('assign').showModal()}
-function drawAssign(){const t=teachers.find(y=>y.email===aMail);$('aTitle').textContent='Classes for '+t.name;const l=$('aList');l.textContent=t.classes?.length?'':'No classes yet.';
- [...(t.classes||[])].sort(byClass).forEach(c=>button(l,c+' ✕',async()=>{await putTeacher({email:aMail,classes:t.classes.filter(y=>y!==c)});await loadTeachers();drawAssign()}).title='Remove '+c)}
-$('aAdd').onclick=async()=>{const g=$('aGrade').value,c=g+$('aSec').value+(g>8?' '+$('aSys').value:''),other=ownerOf(c);
- if(other?.email===aMail)return;
- try{if(other){if(!await popup(`${c} belongs to ${other.name}. Move it to this teacher?`,{cancel:true,ok:'Move'}))return;await putTeacher({email:other.email,classes:other.classes.filter(y=>y!==c)})}
-  const t=teachers.find(y=>y.email===aMail);await putTeacher({email:aMail,classes:[...(t.classes||[]),c]});await loadTeachers();drawAssign()}catch(e){popup('Could not save the class. Check your connection and try again.')}};
+async function assignTo(email){aMail=email;sheets=Object.fromEntries(await allSheets());drawAssign();$('assign').showModal()}
+const className=sec=>{const g=$('aGrade').value;return g+sec+(g>8?' '+$('aSys').value:'')};
+function drawAssign(){const t=teachers.find(y=>y.email===aMail),list=[...(t.classes||[])].sort(byClass),table=$('aList'),counts=[0,0,0,0];$('aTitle').textContent=t.name+': classes and progress';table.textContent='';
+ if(list.length)headRow(table,['Class',...EXAMS,'']);
+ list.forEach(c=>{const r=table.insertRow();r.insertCell().textContent=c;
+  EXAMS.forEach(x=>{const d=sheets[keyOf(c,x)],st=status(d);counts[st]++;
+   const b=button(r.insertCell(),STATUS[st]+(d&&st&&st<3?` (${done(d)}/${d.students.length})`:''),()=>{$('assign').close();return openClass(c,x)});b.className='tag s'+st;b.setAttribute('aria-label',`Open ${c} ${x}: ${STATUS[st]}`)});
+  button(r.insertCell(),'Remove',async()=>{if(!await popup(`Remove ${c} from ${t.name}? The saved marks are kept.`,{cancel:true,ok:'Remove'}))return;
+   await putTeacher({email:aMail,classes:t.classes.filter(y=>y!==c)});await loadTeachers();drawAssign()}).setAttribute('aria-label','Remove '+c)});
+ $('aSum').textContent=list.length?`${list.length} classes. Mark sheets: ${STATUS.map((n,i)=>counts[i]+' '+n.toLowerCase()).join(' · ')}`:'No classes yet.';
+ drawSections()}
+function drawSections(){const g=+$('aGrade').value,box=$('aSecs');$('aSysL').hidden=g<9;box.textContent='';
+ sections(g).forEach(sec=>{const c=className(sec),owner=ownerOf(c),l=box.appendChild(document.createElement('label')),i=l.appendChild(document.createElement('input'));i.type='checkbox';i.value=c;
+  i.checked=i.disabled=owner?.email===aMail;l.append(g+sec);if(owner)l.appendChild(document.createElement('small')).textContent=owner.email===aMail?'Already added':owner.name})}
+$('aGrade').onchange=$('aSys').onchange=drawSections;
+$('aAll').onclick=()=>$('aSecs').querySelectorAll('input:not(:disabled)').forEach(i=>i.checked=true);
+$('aAdd').onclick=async()=>{const picked=[...$('aSecs').querySelectorAll('input:checked:not(:disabled)')].map(i=>i.value);if(!picked.length)return popup('Tick at least one section.');
+ const taken=picked.filter(c=>ownerOf(c));
+ try{if(taken.length&&!await popup(`These classes belong to other teachers:\n${taken.map(c=>c+' ('+ownerOf(c).name+')').join('\n')}\nMove them to this teacher?`,{cancel:true,ok:'Move'}))return;
+  for(const other of new Set(taken.map(ownerOf)))await putTeacher({email:other.email,classes:other.classes.filter(y=>!picked.includes(y))});
+  const t=teachers.find(y=>y.email===aMail);await putTeacher({email:aMail,classes:[...(t.classes||[]),...picked]});await loadTeachers();drawAssign()}
+ catch(e){popup('Could not save all the classes. Check your connection, then check the list and try again.');await loadTeachers();drawAssign()}};
 $('aClose').onclick=()=>$('assign').close();
 $('assign').onclose=()=>{if(!$('admin').hidden)loadDash()};
 
@@ -165,7 +182,7 @@ function drawDash(){const t=$('dash'),x=$('fx').value,counts=[0,0,0,0];t.textCon
  if(!rows.length)return;
  headRow(t,['Class','Teacher','Status','Students done','Average','Highest','Lowest','Pass rate','Last saved','']);
  rows.filter(r=>$('fs').value===''||r.st===+$('fs').value).forEach(({c,d,st})=>{const r=t.insertRow(),a=d&&stats(d),td=v=>r.insertCell().textContent=v;
-  td(c);td(ownerOf(c)?.name||'Not assigned');const tag=r.insertCell().appendChild(document.createElement('span'));tag.className='tag s'+st;tag.textContent=STATUS[st];
+  td(c);const owner=ownerOf(c);if(owner)button(r.insertCell(),owner.name,()=>assignTo(owner.email)).className='link';else td('Not assigned');const tag=r.insertCell().appendChild(document.createElement('span'));tag.className='tag s'+st;tag.textContent=STATUS[st];
   td(d?`${done(d)} of ${d.students.length}`:'');[a?.avg,a?.high,a?.low,a?.pass].forEach(v=>td(v??''));td(d?.at?new Date(d.at).toLocaleDateString('en-GB'):'');
   const cell=r.insertCell(),k=keyOf(c,x);
   button(cell,d?'View marks':'Open',()=>openClass(c,x));
