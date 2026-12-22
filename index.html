@@ -13,7 +13,7 @@ header img{width:58px;background:#fff;border-radius:50%;padding:3px}header h1{ma
 label{display:inline-block;margin:0 12px 10px 0;font-weight:600}
 input,select,button{font:inherit;padding:8px 10px;border:1px solid #9dabce;border-radius:5px;display:block}
 button{background:var(--navy);color:#fff;cursor:pointer;display:inline-block}button.alt{background:#fff;color:var(--navy)}
-table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid #b9c4de;padding:5px 8px;text-align:left}th{background:#dfe6f5}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid #b9c4de;padding:5px 8px;text-align:left}th{background:#dfe6f5}#tb th{white-space:pre-line;vertical-align:top}
 td input{width:58px;padding:4px}.wrap{overflow-x:auto}#comps label{vertical-align:top}#comps input{width:150px}#comps input[type=checkbox]{display:inline;width:auto;margin-right:5px}td.cv,th.cv{background:#fff4df}input.bad{border-color:#c00;background:#ffe5e5}
 #demo{background:#fff1d6;padding:6px 20px}.print{display:none}[hidden]{display:none!important}
 @media print{@page{size:A4 portrait;margin:8mm}body{background:#fff;font-size:11pt}header,#tools,#demo,.x,#status,#stats,#acts{display:none!important}
@@ -294,12 +294,13 @@ $('reopen').onclick=async()=>{const was=data.submitted;delete data.submitted;dir
 
 // ===== CSV =====
 // Same layout as the school form. Writing is not part of it; blank and absent marks are left empty.
-function csvText(d){return using(d,()=>{const cell=v=>{let t=String(v??'');if(/^[=+\-@\t\r]/.test(t))t="'"+t;return /[",\r\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t};
+function csvText(d){return using(d,()=>{const cols=[...CSV_COLUMNS];if(data.on.pj)cols.splice(cols.findIndex(c=>c[1]==='exam'),0,['Project','pj',5]); // only when the class has a project
+ const cell=v=>{let t=String(v??'');if(/^[=+\-@\t\r]/.test(t))t="'"+t;return /[",\r\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t};
  const on=k=>k==='cw'||k==='hw'||(k==='exam'?data.on.ex:!!data.on[k]);
  const max=(k,std)=>{const m=on(k)?(k==='exam'?+data.exOf:+data.cols[k]):0;return(m>0?m:std).toFixed(1)};
  const value=(s,k)=>{const v=!on(k)?'':k==='exam'?exam(s):mark(val(s,k),+data.cols[k]);return v===null||v===''||v==='Absent'?' ':v};
- const rows=[['No','Student ID','Student Name','Student Status',...CSV_COLUMNS.map(([h,k,std])=>`${h}( ${max(k,std)} )`)],
-  ...data.students.map((s,i)=>[i+1,s.id,s.name,s.status||'Active',...CSV_COLUMNS.map(c=>value(s,c[1]))])];
+ const rows=[['No','Student ID','Student Name','Student Status',...cols.map(([h,k,std])=>`${h}( ${max(k,std)} )`)],
+  ...data.students.map((s,i)=>[i+1,s.id,s.name,s.status||'Active',...cols.map(c=>value(s,c[1]))])];
  const text=rows.map(r=>r.map(cell).join(',')).join('\r\n')+'\r\n';
  // the byte-order mark is only needed so Excel reads Arabic or accented names correctly
  return/[^\x00-\x7f]/.test(text)?'\uFEFF'+text:text})}
@@ -312,10 +313,12 @@ function mark(raw,max){if(raw===''||/^a$/i.test(raw))return raw&&'Absent';return
 function convert(raw,max,of){const v=mark(raw,max);if(v===null||v===''||v==='Absent')return v;if(!(of>0))return'';const st=+data.round;
  return(Math.round(raw/max*of/st+1e-9)*st).toFixed(st<1?1:0)}
 const val=(s,k)=>s.m?.[k]??((k==='cw'||k==='hw')&&data.cols[k]>0?String(data.cols[k]):'');
-function total(s){const v=[writing(s),...used().map(c=>mark(val(s,c[0]),+data.cols[c[0]]))];if(data.on.ex)v.push(exam(s));
+function total(s){const v=[...used().map(c=>mark(val(s,c[0]),+data.cols[c[0]])),data.on.ex?exam(s):writing(s)]; // writing is already inside the exam mark
  if(v.includes(null))return'Check';if(v.includes('Absent'))return'Absent';if(v.includes(''))return'';
  const t=+v.reduce((a,x)=>a+ +x,0).toFixed(2);return+data.round<1&&+t.toFixed(1)===t?t.toFixed(1):String(t)}
-const writing=s=>convert(s.raw,+data.max,+data.wOf),exam=s=>convert(s.m.ex??'',+data.cols.ex,+data.exOf);
+const writing=s=>convert(s.raw,+data.max,+data.wOf),examSum=s=>{ // writing converted + exam raw
+ const w=writing(s),e=mark(s.m.ex??'',+data.cols.ex);if(w===null||e===null)return null;if(w==='Absent'||e==='Absent')return'Absent';if(w===''||e==='')return'';
+ return String(+(+w+ +e).toFixed(2))},examMax=()=>+data.wOf+ +data.cols.ex,exam=s=>{const v=examSum(s);return v===null||v===''||v==='Absent'?v:convert(v,examMax(),+data.exOf)};
 function missing(mode){const m=[];if(!(data.max>0))m.push('Writing raw max');if(!(data.wOf>0))m.push('Writing convert out of');
  if(mode!=='writing'){used().forEach(c=>{if(!(data.cols[c[0]]>0))m.push(c[1])});if(data.on.ex){if(!(data.cols.ex>0))m.push('Exam raw max');if(!(data.exOf>0))m.push('Exam convert out of')}}return m.join(', ')}
 const invalid=(s,mode)=>writing(s)===null||(mode!=='writing'&&(used().some(c=>mark(val(s,c[0]),+data.cols[c[0]])===null)||(data.on.ex&&exam(s)===null)));
@@ -326,7 +329,7 @@ const complete=s=>{const t=total(s);return t!==''&&t!=='Check'};
 const done=d=>using(d,()=>missing('full')?0:data.students.filter(complete).length);
 const status=d=>!d?0:d.submitted?3:!marked(d)?0:done(d)===d.students.length?2:1;
 const fmt=v=>String(+v.toFixed(2));
-function stats(d){return using(d,()=>{if(missing('full'))return null;const max=+data.wOf+used().reduce((a,c)=>a+ +data.cols[c[0]],0)+(data.on.ex?+data.exOf:0);
+function stats(d){return using(d,()=>{if(missing('full'))return null;const max=used().reduce((a,c)=>a+ +data.cols[c[0]],0)+(data.on.ex?+data.exOf:+data.wOf);
  const v=data.students.map(total).filter(t=>t!==''&&t!=='Check'&&t!=='Absent').map(Number);if(!v.length)return null;
  return{n:v.length,max,avg:fmt(v.reduce((a,b)=>a+b,0)/v.length),high:fmt(Math.max(...v)),low:fmt(Math.min(...v)),pass:Math.round(v.filter(t=>t>=max*PASS_PERCENT/100-1e-9).length/v.length*100)+'%'}})}
 function drawStats(){const a=stats(data);$('stats').textContent=a?`Class statistics (totals out of ${fmt(a.max)}, ${a.n} students): average ${a.avg} · highest ${a.high} · lowest ${a.low} · pass rate ${a.pass} (pass mark ${PASS_PERCENT}%)`:''}
@@ -339,9 +342,9 @@ const locked=()=>!!data.submitted&&!isAdmin;
 
 function render(){const head=$('tb').tHead,b=$('tb').tBodies[0];head.textContent=b.textContent='';const m=missing(),lock=locked();$('need').textContent=m?'Still needed: '+m:'';
  const hr=head.insertRow(),th=(t,cl)=>{const h=hr.appendChild(document.createElement('th'));h.textContent=t;h.className=cl||''},n=v=>v>0?v:'?';
- th('#');th('Admission no');th('Student name');th(`Writing (${n(data.max)})`,'wr');th(`Writing (${n(data.wOf)})`,'cv');
- used().forEach(c=>th(`${c[1]} (${n(data.cols[c[0]])})`,'other'));
- if(data.on.ex){th(`Exam (${n(data.cols.ex)})`,'wr other');th(`Exam (${n(data.exOf)})`,'other cv')}
+ th('#');th('Admission no');th('Student name');th(`Writing\n(${n(data.max)})`,'wr');th(`Writing\n(${n(data.wOf)})`,'cv');
+ used().forEach(c=>th(`${c[1]}\n(${n(data.cols[c[0]])})`,'other'));
+ if(data.on.ex){th(`Exam\n(${n(data.cols.ex)})`,'wr other');th(`Exam\n(${data.wOf>0&&data.cols.ex>0?examMax():'?'})`,'other');th(`Exam\n(${n(data.exOf)})`,'other cv')}
  th('Total','other cv');th('','x');
  data.students.forEach((s,i)=>{s.m=s.m||{};const r=b.insertRow();let tc;const sum=()=>{if(tc){tc.textContent=total(s);drawStats()}};const cell=(v,cl)=>{const c=r.insertCell();c.textContent=v;c.className=cl||'';return c};
   cell(i+1);cell(s.id);cell(s.name);
@@ -351,7 +354,9 @@ function render(){const head=$('tb').tHead,b=$('tb').tBodies[0];head.textContent
    inp.oninput=()=>{set(inp.value.trim());upd();sum();changed()};inp.onkeydown=e=>{if(e.key==='Enter')b.rows[i+1]?.cells[col].firstChild.focus()}};
   field('Writing','wr',+data.max,()=>s.raw,v=>s.raw=v,()=>writing(s));
   used().forEach(c=>field(c[1],'other',+data.cols[c[0]],()=>val(s,c[0]),v=>s.m[c[0]]=v));
-  if(data.on.ex)field('Exam','wr other',+data.cols.ex,()=>s.m.ex??'',v=>s.m.ex=v,()=>exam(s));
+  if(data.on.ex){field('Exam','wr other',+data.cols.ex,()=>s.m.ex??'',v=>s.m.ex=v);
+   const es=cell('','other'),ec=cell('','other cv'),inputs=r.querySelectorAll('input'),show=()=>{es.textContent=examSum(s)??'Check';ec.textContent=exam(s)??'Check'};show();
+   inputs[0].addEventListener('input',show);inputs[inputs.length-1].addEventListener('input',show)}
   tc=cell('','other cv');tc.style.fontWeight='700';sum();
   const x=cell('','x');if(lock)return;
   const ab=button(x,isAbsent(s)?'Undo absent':'Absent',()=>{toggleAbsent(s);render();changed()});ab.setAttribute('aria-label',(isAbsent(s)?'Undo absent for ':'Mark absent: ')+s.name);
@@ -368,7 +373,7 @@ function settings(){data.cols=data.cols||{};data.on=data.on||{ex:true};data.wOf=
  group('Writing');num('Writing raw max',data,'max');num('Writing convert out of',data,'wOf');
  group('Coursework');num('CW max',data.cols,'cw');num('HW max',data.cols,'hw');
  [['ts','Test'],['qz','Quiz'],['pj','Project']].forEach(([k,t])=>{tick(k,' Add '+t);if(data.on[k])num(t+' max',data.cols,k)});
- group('Exam');tick('ex',' Has an exam');if(data.on.ex){num('Exam raw max',data.cols,'ex');num('Exam convert out of',data,'exOf')}}
+ group('Exam');tick('ex',' Has an exam');if(data.on.ex){num('Exam raw max',data.cols,'ex');num('Exam convert out of',data,'exOf');g.appendChild(document.createElement('small')).textContent='Exam mark = writing converted + exam raw, then converted to the number above.'}}
 function changed(){dirty=true;$('status').textContent='Unsaved changes…';clearTimeout(timer);timer=setTimeout(save,900)}
 async function save(){clearTimeout(timer);if(!dirty)return;const k=key,d={...data,by:teacher,at:Date.now()};if(!isAdmin)d.owner=data.owner=teacher;
  try{dirty=false;$('status').textContent='Saving…';await putSheet(k,d);
