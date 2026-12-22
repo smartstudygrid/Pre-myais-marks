@@ -91,9 +91,8 @@ const firebaseConfig={apiKey:"AIzaSyBhV-8LPviaG4p4MDKHgAj_4cN2DsNCCEI",authDomai
 const ADMIN={name:"Amanullah Khan",email:"amanullah@ais.sch.sa"};
 const YEAR="2026-2027", EXAMS=["Semester 1 (Qtr 1)","Semester 1 (Exam)","Semester 2 (Qtr 1)","Semester 2 (Exam)"];
 const PASS_PERCENT=50; // a total at or above this percentage counts as a pass
-// CSV column order. Reorder, rename or delete lines to match the school grade sheet.
-// The left side is the heading written to the file; the right side is the app's data.
-const CSV_COLUMNS=[["Admission no","id"],["Student Name","name"],["Writing raw","raw"],["Writing","writing"],["CW","cw"],["HW","hw"],["Test","ts"],["Quiz","qz"],["Project","pj"],["Exam raw","exraw"],["Exam","exam"],["Total","total"]];
+// Mark columns of the school's grade input form, in order: [heading, app column, maximum if none entered]
+const CSV_COLUMNS=[["C.W","cw",6],["H.W","hw",4],["Quiz","qz",10],["Exam","exam",10]];
 // =========================
 const $=id=>document.getElementById(id), live=!!firebaseConfig.apiKey;
 // in-app popup, used instead of the browser's alert, confirm and prompt
@@ -277,11 +276,16 @@ $('submit').onclick=async()=>{const m=missing('full');if(m)return popup('Enter t
 $('reopen').onclick=async()=>{const was=data.submitted;delete data.submitted;dirty=true;await save();if(dirty){data.submitted=was;return}render()};
 
 // ===== CSV =====
+// Same layout as the school form. Writing is not part of it; blank and absent marks are left empty.
 function csvText(d){return using(d,()=>{const cell=v=>{let t=String(v??'');if(/^[=+\-@\t\r]/.test(t))t="'"+t;return /[",\r\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t};
- const on=k=>used().some(c=>c[0]===k);
- const get={id:s=>s.id,name:s=>s.name,raw:s=>s.raw,writing:s=>writing(s),exraw:s=>data.on.ex?s.m.ex??'':'',exam:s=>data.on.ex?exam(s):'',total:s=>missing('full')?'':total(s)};
- COLS.forEach(([k])=>get[k]=s=>on(k)?val(s,k):'');
- return'\uFEFF'+[CSV_COLUMNS.map(c=>c[0]),...data.students.map(s=>CSV_COLUMNS.map(c=>get[c[1]](s)))].map(r=>r.map(cell).join(',')).join('\r\n')+'\r\n'})}
+ const on=k=>k==='cw'||k==='hw'||(k==='exam'?data.on.ex:!!data.on[k]);
+ const max=(k,std)=>{const m=on(k)?(k==='exam'?+data.exOf:+data.cols[k]):0;return(m>0?m:std).toFixed(1)};
+ const value=(s,k)=>{const v=!on(k)?'':k==='exam'?exam(s):mark(val(s,k),+data.cols[k]);return v===null||v===''||v==='Absent'?' ':v};
+ const rows=[['No','Student ID','Student Name','Student Status',...CSV_COLUMNS.map(([h,k,std])=>`${h}( ${max(k,std)} )`)],
+  ...data.students.map((s,i)=>[i+1,s.id,s.name,s.status||'Active',...CSV_COLUMNS.map(c=>value(s,c[1]))])];
+ const text=rows.map(r=>r.map(cell).join(',')).join('\r\n')+'\r\n';
+ // the byte-order mark is only needed so Excel reads Arabic or accented names correctly
+ return/[^\x00-\x7f]/.test(text)?'\uFEFF'+text:text})}
 const exportCsv=(d,c,x)=>download(`${c} ${x} ${YEAR}.csv`.replace(/\s/g,'_'),csvText(d),'text/csv;charset=utf-8');
 $('csv').onclick=()=>data.students.length?exportCsv(data,cur.c,cur.x):popup('Add students first.');
 
@@ -365,9 +369,9 @@ $('file').onchange=async()=>{const file=$('file').files[0];if(!file)return;const
  const rows=parse(new TextDecoder(h[0]===255&&h[1]===254?'utf-16le':'utf-8').decode(buf).replace(/^\uFEFF/,''));
  const hi=rows.findIndex(r=>r.some(x=>/^(student )?name$/i.test(x.trim())));
  if(hi<0)return popup('No "Name" or "Student Name" column found. If this is a real Excel workbook, save it as CSV first.');
- const head=rows[hi].map(x=>x.trim().toLowerCase()),ni=head.findIndex(x=>x.includes('name')),ai=head.findIndex(x=>x.includes('admission')||x==='student id');
+ const head=rows[hi].map(x=>x.trim().toLowerCase()),ni=head.findIndex(x=>x.includes('name')),ai=head.findIndex(x=>x.includes('admission')||x==='student id'),si=head.indexOf('student status');
  let added=0;rows.slice(hi+1).forEach(r=>{const name=(r[ni]||'').replace(/\s+/g,' ').trim(),id=ai<0?'':(r[ai]||'').trim();
-  if(name&&!data.students.some(s=>id?s.id===id:s.name===name)){data.students.push({id,name,raw:''});added++}});
+  if(name&&!data.students.some(s=>id?s.id===id:s.name===name)){data.students.push({id,name,status:si<0?'':(r[si]||'').trim(),raw:''});added++}});
 render();if(added)changed();popup(added+' students added. Existing marks were kept.')};
 
 function printSheet(mode){const m=missing(mode);if(m)return popup('Enter these first: '+m);if(!data.students.length)return popup('Add students first.');
