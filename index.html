@@ -564,8 +564,8 @@ function render(){const head=$('tb').tHead,b=$('tb').tBodies[0];head.textContent
  if(!data.noW){if(one)th(`Writing\n(${n(wOf())})`);else{th(`Writing\n(${n(data.max)})`,'wr');th(`Writing\n(${n(data.wOf)})`,'cv')}}
  $('pw1').hidden=!!data.noW;
  used().forEach(c=>{th(`${c[1]}\n(${n(data.cols[c[0]])})`,'other');hr.lastChild.dataset.k=c[0];if(cv(c[0]))th(`${c[1]}\n(${cv(c[0])})`,'other cv')});
- if(data.on.ex){th(`${exName()}\n(${n(data.cols.ex)})`,'wr other');hr.lastChild.dataset.k='ex';if(inExam())th(`${exName()}\n(${wOf()>0&&data.cols.ex>0?examMax():'?'})`,'other');if(!dupEx)th(`${exName()}\n(${data.noConv?.ex?(data.cols.ex>0?examMax():'?'):n(data.exOf)})`,'other cv')}
- th('Total','other cv');th('','x');
+ if(data.on.ex){th(`${exName()}\n(${n(data.cols.ex)})`,'wr other');hr.lastChild.dataset.k='ex';if(inExam())th(`Writing + ${exName()}\n(${wOf()>0&&data.cols.ex>0?examMax():'?'})`,'other');if(!dupEx)th(`${exName()}\n(${data.noConv?.ex?(data.cols.ex>0?examMax():'?'):n(data.exOf)})`,'other cv')}
+ const sizes=[...used().map(c=>partMax(c[0])),...(data.on.ex?[data.noConv?.ex?examMax():+data.exOf]:[]),...(wAlone()?[wOf()]:[])];th(sizes.every(v=>v>0)?`Total\n(${fmt(sizes.reduce((a,v)=>a+v,0))})`:'Total','other cv');th('','x');
  if(!lock){const keys=['wr',...used().map(c=>c[0]),...(data.on.ex?['ex']:[])];
   [...hr.cells].filter(h=>h.dataset.k==='cw'||h.dataset.k==='hw').forEach(h=>{const k=h.dataset.k,max=k==='wr'?+data.max:+data.cols[k],name=h.textContent.split('\n')[0];
    const bt=button(h,'Fill',()=>fillColumn(k,name,max));bt.className='alt fill';bt.disabled=!(max>0)||!data.students.length;bt.setAttribute('aria-label','Fill empty '+name+' boxes with full marks')})}
