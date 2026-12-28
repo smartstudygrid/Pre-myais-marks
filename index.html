@@ -73,35 +73,37 @@ body:has(#cls:not([hidden])) main{flex:1;min-height:0;width:100%;margin:12px aut
 #lockList small{margin-left:auto;font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
 .locknote{background:#fff4df;border:1px solid var(--sun);border-left:5px solid var(--sun);border-radius:6px;padding:10px 14px;font-weight:600;color:#7a4b00;margin:0 0 12px}
 #tb input:disabled,#comps input:disabled,#round:disabled{background:#eef1f7;color:#48607a;border-color:#c9d2e3;opacity:1}
-.gbar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:6px}.gbar label{margin:0}.gchips label,#gTable label{display:inline-block;font-weight:400;margin:2px 12px 4px 0}.gchips input,#gTable input{display:inline;width:auto;margin-right:5px}#gPrint{display:none}
+.gbar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:6px}.gbar label{margin:0}.gchips label,#gTable label{display:inline-block;font-weight:400;margin:2px 12px 4px 0}.gchips input,#gTable input{display:inline;width:auto;margin-right:5px}#pCal{display:inline-block;font:inherit;padding:8px 10px;border:1px solid #9dabce;border-radius:5px;background:#fff;color:var(--navy);text-decoration:none;cursor:pointer;white-space:nowrap}#pCal:hover{background:#f5f7fc}#gPrint{display:none}
 @media print{body.p-groups>*:not(#gPrint){display:none!important}body.p-groups{display:block!important;height:auto!important;overflow:visible!important;background:#fff!important;margin:0!important;padding:0!important}body.p-groups #gPrint{display:block!important}}
-#gPrint .gp-page{position:relative;box-sizing:border-box;width:194mm;min-height:281mm;padding:10mm 9mm 12mm;background:#fff;color:#17323A;font-family:'Inter','Segoe UI',system-ui,Arial,sans-serif;font-size:14px;line-height:1.45;text-align:left;overflow:hidden;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#gPrint .gp-page{position:relative;box-sizing:border-box;width:194mm;height:278mm;padding:7mm 8mm 10mm;background:#fff;color:#17323A;font-family:'Inter','Segoe UI',system-ui,Arial,sans-serif;font-size:12.5px;line-height:1.35;text-align:left;overflow:hidden;break-after:page;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 #gPrint .gp-page:last-child{break-after:auto}
 #gPrint .gp-page *{box-sizing:border-box}
-#gPrint .gp-head{position:relative;height:165.7px;background:#D9EEFA;border-bottom:4.5px solid #2F8F5B;border-radius:11px 11px 0 0;padding:46px 0 0 34px}
-#gPrint .gp-eyebrow{font:600 11.33px/1.1 'Inter','Segoe UI',sans-serif;letter-spacing:.17em;color:#14603F;white-space:nowrap}
-#gPrint .gp-title{font:400 45.33px/1.05 'Instrument Serif',Georgia,'Times New Roman',serif;color:#14603F;margin:8px 0 0;letter-spacing:0}
-#gPrint .gp-logo{position:absolute;right:34px;top:22px;width:114px;height:116px;object-fit:contain}
-#gPrint .gp-info{margin-top:22.7px;height:61.5px;background:#fff;border:1.13px solid #C4E0EF;border-radius:8px;display:grid;grid-template-columns:1fr 1fr 1fr;overflow:hidden}
-#gPrint .gp-cell{padding:15px 19px 0;border-left:1.13px solid #C4E0EF}
+#gPrint .gp-inner{position:relative;width:100%}
+#gPrint .gp-head{position:relative;background:#D9EEFA;border-bottom:4px solid #2F8F5B;border-radius:10px 10px 0 0;padding:15px 0 13px 26px}
+#gPrint .gp-eyebrow{font:600 10px/1.15 'Inter','Segoe UI',sans-serif;letter-spacing:.16em;color:#14603F;white-space:nowrap}
+#gPrint .gp-title{font:400 33px/1.05 'Instrument Serif',Georgia,'Times New Roman',serif;color:#14603F;margin:4px 0 0;letter-spacing:0}
+#gPrint .gp-time{display:inline-block;margin-top:5px;padding:3px 10px;border:1px solid #C4E0EF;border-radius:999px;background:#fff;font:600 12.5px/1.25 'Inter','Segoe UI',sans-serif;color:#14603F;letter-spacing:.01em}
+#gPrint .gp-logo{position:absolute;right:26px;top:14px;width:68px;height:70px;object-fit:contain}
+#gPrint .gp-info{margin-top:10px;background:#fff;border:1.13px solid #C4E0EF;border-radius:7px;display:grid;grid-template-columns:1fr 1fr 1fr;overflow:hidden}
+#gPrint .gp-cell{padding:9px 14px 8px;border-left:1.13px solid #C4E0EF}
 #gPrint .gp-cell:first-child{border-left:0}
-#gPrint .gp-label{display:block;font:600 10px/1.1 'Inter','Segoe UI',sans-serif;letter-spacing:.16em;color:#23754C}
-#gPrint .gp-val{display:block;margin-top:5px;font:600 14px/1.2 'Inter','Segoe UI',sans-serif;color:#17323A}
-#gPrint .gp-table{margin-top:30.2px;width:100%;border-collapse:collapse;table-layout:fixed;border:1.13px solid #C4E0EF}
-#gPrint .gp-table th{height:41.5px;background:#14603F;color:#fff;font:600 12px/1.2 'Inter','Segoe UI',sans-serif;text-align:left;vertical-align:middle;padding:0 15px;border:0}
+#gPrint .gp-label{display:block;font:600 8.5px/1.15 'Inter','Segoe UI',sans-serif;letter-spacing:.15em;color:#23754C}
+#gPrint .gp-val{display:block;margin-top:3px;font:600 12.5px/1.25 'Inter','Segoe UI',sans-serif;color:#17323A}
+#gPrint .gp-table{margin-top:10px;width:100%;border-collapse:collapse;table-layout:fixed;border:1.13px solid #C4E0EF}
+#gPrint .gp-table th{height:30px;background:#14603F;color:#fff;font:600 11px/1.2 'Inter','Segoe UI',sans-serif;text-align:left;vertical-align:middle;padding:0 11px;border:0}
 #gPrint .gp-table th:last-child{text-align:center}
-#gPrint .gp-table td{border:1.13px solid #C4E0EF;background:#fff;vertical-align:middle;text-align:left;padding:15.5px 15px;font:400 14px/1.7 'Inter','Segoe UI',sans-serif;color:#17323A}
-#gPrint .gp-table td.gp-class{font:400 20px/1.25 'Instrument Serif',Georgia,'Times New Roman',serif;color:#14603F;padding-left:15px}
-#gPrint .gp-table td.gp-final{text-align:center;font-weight:600;padding:15px 12px}
+#gPrint .gp-table td{border:1.13px solid #C4E0EF;background:#fff;vertical-align:middle;text-align:left;padding:6px 11px;font:400 12.5px/1.45 'Inter','Segoe UI',sans-serif;color:#17323A}
+#gPrint .gp-table td.gp-class{font:400 17px/1.2 'Instrument Serif',Georgia,'Times New Roman',serif;color:#14603F;padding-left:11px}
+#gPrint .gp-table td.gp-final{text-align:center;font-weight:600;padding:6px 9px}
 #gPrint .gp-table .gp-unset{color:#66828C;font-weight:400;font-style:italic;font-family:'Inter','Segoe UI',sans-serif}
-#gPrint .gp-note{margin-top:22.7px;min-height:47.2px;background:#E4F3FB;border-left:4.5px solid #2F8F5B;padding:13px 20px 13px 19px;font:400 14px/21px 'Inter','Segoe UI',sans-serif;color:#17323A}
-#gPrint .gp-deadline{margin-top:18.9px;min-height:101.6px;background:#fff;border:1.5px solid #2F8F5B;border-radius:8px;padding:20px 20px 18px 19px}
-#gPrint .gp-deadline p{margin:7px 0 0;font:400 14px/22.4px 'Inter','Segoe UI',sans-serif;color:#17323A}
+#gPrint .gp-note{margin-top:10px;background:#E4F3FB;border-left:4px solid #2F8F5B;padding:7px 14px;font:400 12px/17px 'Inter','Segoe UI',sans-serif;color:#17323A}
+#gPrint .gp-deadline{margin-top:10px;background:#fff;border:1.4px solid #2F8F5B;border-radius:7px;padding:9px 14px 9px 13px}
+#gPrint .gp-deadline p{margin:3px 0 0;font:400 12.5px/18px 'Inter','Segoe UI',sans-serif;color:#17323A}
 #gPrint .gp-deadline strong{font-weight:700}
-#gPrint .gp-sig{margin-top:57px;padding-bottom:8px;border-bottom:1.13px solid #2F8F5B;font:400 24px/1.1 'Instrument Serif',Georgia,'Times New Roman',serif;color:#14603F}
-#gPrint .gp-hod{display:flex;align-items:flex-end;gap:9px;margin-top:50px;font:600 14px/1.2 'Inter','Segoe UI',sans-serif;color:#17323A}
-#gPrint .gp-hod-line{flex:1;height:14px;border-bottom:1.13px solid #17323A}
-#gPrint .gp-foot{position:absolute;left:9mm;right:9mm;bottom:2mm;display:flex;justify-content:space-between;align-items:center;font:400 10.67px/1.2 'Inter','Segoe UI',sans-serif;color:#66828C}
+#gPrint .gp-sig{margin-top:22px;padding-bottom:5px;border-bottom:1.13px solid #2F8F5B;font:400 19px/1.1 'Instrument Serif',Georgia,'Times New Roman',serif;color:#14603F}
+#gPrint .gp-hod{display:flex;align-items:flex-end;gap:8px;margin-top:18px;font:600 12.5px/1.2 'Inter','Segoe UI',sans-serif;color:#17323A}
+#gPrint .gp-hod-line{flex:1;height:12px;border-bottom:1.13px solid #17323A}
+#gPrint .gp-foot{position:absolute;left:8mm;right:8mm;bottom:2.5mm;display:flex;justify-content:space-between;align-items:center;font:400 9px/1.2 'Inter','Segoe UI',sans-serif;color:#66828C}
 /* navigation feedback: page transitions, active buttons, click ripple */
 button{position:relative;overflow:hidden;transition:background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .12s ease}
 button:hover{box-shadow:0 3px 10px #1b3f9433}
@@ -156,9 +158,10 @@ dialog[open]{animation:popIn .18s ease-out both}
 <p class="ticks"><label><input type="checkbox" id="mStarted" checked> Also update mark sheets already started (marks typed by teachers are kept)</label><br><label><input type="checkbox" id="mSub"> Include sheets already submitted</label></p>
 <button id="mApply">Apply changes</button> <button id="mReset" class="alt">Cancel</button></div>
 <div id="paneG" hidden>
-<div class="box"><h2 style="margin-top:0">Exam day grading groups</h2><div class="gbar"><label>Add exam date<input type="date" id="gNew"></label><button id="gAdd">Add date</button><button id="gTerm" class="alt">Add Term 1 final dates</button><label>Exam date<select id="gDate"></select></label><button id="gDel" class="alt">Remove date</button><label>Grade<select id="gGrade"></select></label><button id="gAutoDay" title="Auto group all exams on this date: Grades 7 to 12 teachers mark Grades 7 to 12 exams, Grades 4 to 6 teachers mark Grades 4 to 6 exams, shared equally and fairly (fewer grading days first). Amanullah Khan is not included; everything can still be edited manually.">Auto distribute Grades 4-12</button></div></div>
+<div class="box"><h2 style="margin-top:0">Exam day grading groups</h2><div class="gbar"><label>Add exam date<input type="date" id="gNew"></label><button id="gAdd">Add date</button><button id="gTerm" class="alt">Add Term 1 final dates</button><label>Exam date<select id="gDate"></select></label><button id="gDel" class="alt">Remove date</button><button id="gClearAll" class="alt" title="Delete every exam date and grading group for this academic year so Exam groups can be reused for another semester or quarter.">Clear all groups</button><label>Grade<select id="gGrade"></select></label><button id="gAutoDay" title="Auto group all exams on this date: Grades 7 to 12 teachers mark Grades 7 to 12 exams, Grades 4 to 6 teachers mark Grades 4 to 6 exams, shared equally and fairly (fewer grading days first). Amanullah Khan is not included; everything can still be edited manually.">Auto distribute Grades 4-12</button></div></div>
 <div id="gWork"><div class="box"><h3 style="margin-top:0">Teachers for this grade</h3><div id="gTeam" class="gchips"></div>
-<div class="gbar"><label>Add a teacher from another grade<select id="gOther"></select></label><label>Final check (exam controller)<select id="gFinal"></select></label><button id="gAuto">Auto group</button></div></div>
+<div class="gbar"><label>Grading time from<input type="time" id="gFrom" step="300"></label><label>to<input type="time" id="gTo" step="300"></label><span class="hint" id="gTimeHint"></span></div>
+<div class="gbar"><label>Add a teacher from another grade<select id="gOther"></select></label><label>Final check (exam controller)<select id="gFinal"></select></label><button id="gAuto">Auto group</button><button id="gClear" class="alt" title="Remove the teachers, sections, ticks and final checker for this grade on this date. The exam date stays so it can be grouped again.">Clear grade group</button></div></div>
 <div class="box"><h3 style="margin-top:0">Grading and moderation</h3><div class="wrap"><table id="gTable"></table></div><p><button id="gSec" class="alt">Add section</button></p><p id="gDueNote" style="font-weight:600"></p><p id="gWarn" role="status" style="color:#a40000;font-weight:600;white-space:pre-line"></p>
 <label style="display:block">Instructions on the PDF<textarea id="gNote" rows="2" style="width:100%;font:inherit"></textarea></label>
 <div class="gbar"><button id="gPdf1">PDF: this grade</button><button id="gPdfAll">PDF: all grades on this date</button><span id="gStat" role="status"></span></div></div></div>
@@ -204,7 +207,7 @@ dialog[open]{animation:popIn .18s ease-out both}
 <dialog id="pop"><form method="dialog"><p id="popMsg"></p><input id="popIn" aria-label="Student name"><button value="ok" id="popOk">OK</button> <button value="" class="alt" id="popNo">Cancel</button></form></dialog>
 <dialog id="planDlg" style="max-width:860px;width:94%">
 <h3 style="margin-top:0">Exam grading plan</h3>
-<div class="gbar"><label>Exam date<select id="pDate"></select></label><label>Grade<select id="pGrade"></select></label><button id="pPrint">Print / PDF: this grade</button><button id="pPrintAll" class="alt">Print / PDF: all grades this date</button></div>
+<div class="gbar"><label>Exam date<select id="pDate"></select></label><label>Grade<select id="pGrade"></select></label><button id="pPrint">Print / PDF: this grade</button><button id="pPrintAll" class="alt">Print / PDF: all grades this date</button><a id="pCal" target="_blank" rel="noopener" hidden>Add to Google Calendar</a></div>
 <p id="pInfo" style="font-weight:600"></p>
 <div class="wrap"><table id="pTable"></table></div>
 <p id="pTeam" style="font-weight:600"></p>
@@ -765,6 +768,11 @@ $('pw1').onclick=()=>printSheet('writing');$('pw2').onclick=()=>printSheet('full
 // ===== exam day grading groups (admin only) =====
 let G={dates:{}};const gKey='groups:'+YEAR;
 const gNote0='Grade and moderate as a team, then hand the papers to the controller for the final check.';
+// grading runs 10:00 to 14:00 by default; each exam date can override the time
+const G_TIME0={from:'10:00',to:'14:00'};
+function gTime(d){const t=G.times?.[d]||G_TIME0,ok=v=>/^([01]\d|2[0-3]):[0-5]\d$/.test(v||'');return {from:ok(t.from)?t.from:G_TIME0.from,to:ok(t.to)?t.to:G_TIME0.to}}
+function gTime12(v){const [h,m]=v.split(':').map(Number);return `${((h+11)%12)+1}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`}
+const gTimeTxt=t=>`${gTime12(t.from)} – ${gTime12(t.to)}`;
 // English Term 1 final exam dates and the grades sitting on each (from the department exam guide)
 const gUK=n=>n+' British',gUS=n=>n+' American';
 const PLAN={'2026-12-29':[9,10,11,12].map(gUK),'2026-12-30':[10,11,12].map(gUS),'2026-12-31':['3','4','5','6','7','8'],'2027-01-05':[gUS(9)]};
@@ -774,7 +782,7 @@ const gBusy=(m,d,skip)=>Object.entries(G.dates[d]||{}).filter(([g,x])=>g!==skip&
 function gGrades(){const d=$('gDate').value,list=PLAN[d]||G_ALL,keep=$('gGrade').value;$('gGrade').length=0;
  [...list,...Object.keys(G.dates[d]||{}).filter(g=>!list.includes(g)&&Object.values(G.dates[d][g].sections).some(a=>a.length))].forEach(g=>$('gGrade').add(new Option('Grade '+g,g)));
  if([...$('gGrade').options].some(o=>o.value===keep))$('gGrade').value=keep}
-async function gLoad(){try{G=(live?(await db.collection('examGroups').doc(YEAR).get()).data():JSON.parse(localStorage.getItem(gKey)))||{dates:{}};return true}catch(e){popup('Could not load exam groups. Check your connection and the Firestore rule for examGroups.');return false}}
+async function gLoad(){try{G=(live?(await db.collection('examGroups').doc(YEAR).get()).data():JSON.parse(localStorage.getItem(gKey)))||{dates:{}};G.dates=G.dates||{};G.names=G.names||{};return true}catch(e){popup('Could not load exam groups. Check your connection and the Firestore rule for examGroups.');return false}}
 async function gSave(){$('gStat').textContent='Saving…';try{const names=Object.fromEntries(teachers.map(t=>[t.email,t.name]));G.names={...(G.names||{}),...names};if(live)await db.collection('examGroups').doc(YEAR).set(G);else localStorage.setItem(gKey,JSON.stringify(G));$('gStat').textContent='Saved'}catch(e){$('gStat').textContent='Not saved. Check the Firestore rule for examGroups.'}}
 const gName=m=>teachers.find(t=>t.email===m)?.name||G.names?.[m]||m,gDay=d=>d.split('-').reverse().join('/');
 const gClasses=g=>[...new Set(teachers.flatMap(t=>t.classes||[]).filter(c=>groupOf(c)===g))].sort();
@@ -799,6 +807,7 @@ const gOtherDays=(m,skip)=>gGradeDays(m).filter(d=>d!==skip);
 const gOtherTxt=(m,d)=>{const od=gOtherDays(m,d);return od.length?`grading on ${od.length} other day${od.length===1?'':'s'}: ${od.map(gDay).join(', ')}`:'no grading on other days'};
 function gDates(pick){const k=Object.keys(G.dates).sort();$('gDate').length=0;k.forEach(d=>$('gDate').add(new Option(gDay(d),d)));if(pick)$('gDate').value=pick;gGrades();gDraw()}
 function gDraw(){const d=$('gDate').value,x=gCur();$('gWork').hidden=!x;gFair();if(!x)return;
+ const tm=gTime(d);$('gFrom').value=tm.from;$('gTo').value=tm.to;$('gFrom').classList.remove('bad');$('gTo').classList.remove('bad');$('gTimeHint').style.color='';$('gTimeHint').textContent='Default 10:00 AM – 2:00 PM. Shown on the grading PDF, teacher plan and Google Calendar.';
  const team=$('gTeam');team.textContent='';x.team.forEach(m=>{const l=team.appendChild(document.createElement('label')),c=l.appendChild(document.createElement('input'));c.type='checkbox';c.checked=!x.off.includes(m);const also=gBusy(m,d,$('gGrade').value);l.append(`${gName(m)} (${gOtherTxt(m,d)}${also.length?'; also Grade '+also.join(', ')+' today':''})`);
   c.onchange=()=>{if(c.checked)x.off=x.off.filter(y=>y!==m);else{x.off.push(m);Object.keys(x.sections).forEach(k=>x.sections[k]=x.sections[k].filter(y=>y!==m))}gDone()}});
  if(!x.team.length)team.textContent='No teacher is assigned to this grade. Add one below.';
@@ -809,7 +818,7 @@ function gDraw(){const d=$('gDate').value,x=gCur();$('gWork').hidden=!x;gFair();
    c.onchange=()=>{x.sections[k]=c.checked?[...x.sections[k],m]:x.sections[k].filter(y=>y!==m);gDone()}})});
  const few=Object.keys(x.sections).filter(k=>x.sections[k].length<2);const w=few.length?['Fewer than two teachers (needed to moderate): '+few.sort().join(', ')]:[];if(!x.final)w.push('Choose who does the final check.');
  const here=new Set([x.final,...Object.values(x.sections).flat()].filter(Boolean));here.forEach(m=>{const o=gBusy(m,d,$('gGrade').value);if(o.length)w.push(`${gName(m)} is also on Grade ${o.join(', ')} this day.`)});
- $('gWarn').textContent=w.join('\n');$('gDueNote').textContent=`Grading and upload to Pre-Myais and Myais due by ${gDay(gDue(d))}.`;$('gNote').value=G.note??gNote0}
+ $('gWarn').textContent=w.join('\n');$('gDueNote').textContent=`Grading time ${gTimeTxt(tm)}. Grading and upload to Pre-Myais and Myais due by ${gDay(gDue(d))}.`;$('gNote').value=G.note??gNote0}
 function gDone(){gDraw();gSave()}
 function gFair(){const t=$('gFair');t.textContent='';const h=t.insertRow();['Teacher','Grading days','Dates (own-class exams marked)'].forEach(v=>h.appendChild(document.createElement('th')).textContent=v);
  teachers.map(x=>{const own=new Set(gOwnDays(x.email));return {n:x.name,d:gGradeDays(x.email),own}}).sort((a,b)=>b.d.length-a.d.length||a.n.localeCompare(b.n))
@@ -817,7 +826,25 @@ function gFair(){const t=$('gFair');t.textContent='';const h=t.insertRow();['Tea
 $('tabG').onclick=async()=>{tab('G');await loadTeachers();if(!await gLoad())return;
  if(teachers.some(t=>G.names?.[t.email]!==t.name))await gSave();gDates($('gDate').value)};
 $('gAdd').onclick=()=>{const d=$('gNew').value;if(!d)return popup('Choose a date first.');G.dates[d]=G.dates[d]||{};gDates(d);gSave()};
-$('gDel').onclick=async()=>{const d=$('gDate').value;if(d&&await popup(`Remove ${gDay(d)} and all its groups? Its grading days are removed too.`,{cancel:true,ok:'Remove'})){delete G.dates[d];gDates();gSave()}};
+$('gDel').onclick=async()=>{const d=$('gDate').value;if(d&&await popup(`Remove ${gDay(d)} and all its groups? Its grading days are removed too.`,{cancel:true,ok:'Remove'})){delete G.dates[d];if(G.times)delete G.times[d];gDates();gSave()}};
+function gTimeSet(){const d=$('gDate').value;if(!d)return;const from=$('gFrom').value,to=$('gTo').value,hint=$('gTimeHint'),bad=!from||!to||from>=to;
+ $('gFrom').classList.toggle('bad',bad);$('gTo').classList.toggle('bad',bad);
+ if(bad){hint.textContent='Choose a start time and an end time later than the start. Time not saved.';hint.style.color='#a40000';return}
+ hint.style.color='';G.times=G.times||{};if(from===G_TIME0.from&&to===G_TIME0.to)delete G.times[d];else G.times[d]={from,to};
+ if(!Object.keys(G.times).length)delete G.times;
+ hint.textContent='Saved. Default 10:00 AM – 2:00 PM. Shown on the grading PDF, teacher plan and Google Calendar.';
+ $('gDueNote').textContent=`Grading time ${gTimeTxt(gTime(d))}. Grading and upload to Pre-Myais and Myais due by ${gDay(gDue(d))}.`;gSave()}
+$('gFrom').onchange=gTimeSet;$('gTo').onchange=gTimeSet;
+$('gClear').onclick=async()=>{const d=$('gDate').value,g=$('gGrade').value,day=G.dates?.[d];if(!d||!g||!day?.[g])return popup('There is no grade group to clear.');
+ const plan=PLAN[d]?.includes(g),tail=plan?'.':'. If it was the last group on this date, the date is removed too.';
+ if(!await popup(`Clear the Grade ${g} grading group on ${gDay(d)}?\n\nIts teachers, sections, ticks and final checker are removed${tail}`,{cancel:true,ok:'Clear'}))return;
+ if(plan)day[g]={team:[],off:[],final:'',sections:{}};else delete day[g];
+ const left=Object.keys(day);if(!plan&&!left.length){delete G.dates[d];if(G.times)delete G.times[d];gDates();gSave();return}
+ if(!plan&&!left.includes(g))$('gGrade').value=left.sort(byClass)[0];
+ gGrades();gDraw();gSave()};
+$('gClearAll').onclick=async()=>{const n=Object.keys(G.dates||{}).length;if(!n&&!Object.keys(G.times||{}).length)return popup('There are no grading groups to clear.');
+ if(!await popup(`Clear all grading groups for ${YEAR}?\n\nThis deletes ${n} exam date${n===1?'':'s'}, every grade group, all ticks and custom grading times so Exam groups can be reused for another semester or quarter. Teacher accounts, classes and marks are not changed.`,{cancel:true,ok:'Clear all'}))return;
+ G={dates:{},names:G.names||{},note:G.note??gNote0};gDates();gSave()};
 $('gDate').onchange=()=>{gGrades();gDraw()};$('gGrade').onchange=gDraw;
 $('gTerm').onclick=()=>{Object.keys(PLAN).forEach(d=>G.dates[d]=G.dates[d]||{});gDates('2026-12-29');gSave()};
 $('gOther').onchange=()=>{const m=$('gOther').value;if(m){gCur().team.push(m);gDone()}};
@@ -867,30 +894,40 @@ $('gAuto').onclick=async()=>{const x=gCur(),d=$('gDate').value,g=$('gGrade').val
  if(!keys.length||p.length<2)return popup('Auto group needs a section and at least two available teachers, not counting the final checker.');
  if(keys.some(k=>x.sections[k].length)&&!await popup('Replace the current ticks for this grade?',{cancel:true,ok:'Replace'}))return;
  x.sections=gShare(p,keys);gDone()};
+function gFitPrint(box){
+ box.style.cssText='display:block;position:fixed;left:-10000px;top:0;visibility:hidden;pointer-events:none';
+ box.querySelectorAll('.gp-page').forEach(page=>{const inner=page.querySelector('.gp-inner');if(!inner)return;
+  inner.style.zoom='';inner.style.width='';
+  const cs=getComputedStyle(page),avail=page.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+  const w=page.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);if(!(avail>0)||!(w>0))return;
+  let z=1;
+  for(let i=0;i<8;i++){inner.style.zoom=z;inner.style.width=z===1?'':((w/z)+'px');const h=inner.getBoundingClientRect().height;if(h<=avail-1)break;z=Math.max(.3,z*(avail-1)/h*.995)}});
+ box.style.cssText='';
+}
 function gPrintFor(d,grades){let box=$('gPrint');if(!box){box=document.body.appendChild(document.createElement('div'));box.id='gPrint'}box.textContent='';
  const el=(p,tag,text,cls)=>{const e=p.appendChild(document.createElement(tag));if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
  const pages=grades.filter(g=>G.dates?.[d]?.[g]);if(!pages.length)return;
  const logo=document.querySelector('header img')?.src||'';
- pages.forEach((g,idx)=>{const x=G.dates[d][g],page=el(box,'div',undefined,'gp-page'),hd=el(page,'div',undefined,'gp-head');
-  el(hd,'div','AL ROWAD INTERNATIONAL SCHOOL','gp-eyebrow');el(hd,'h1','Exam Grading Group','gp-title');
+ pages.forEach((g,idx)=>{const x=G.dates[d][g],page=el(box,'div',undefined,'gp-page'),inner=el(page,'div',undefined,'gp-inner'),hd=el(inner,'div',undefined,'gp-head');
+  el(hd,'div','AL ROWAD INTERNATIONAL SCHOOL','gp-eyebrow');el(hd,'h1','Exam Grading Group','gp-title');el(hd,'div','Grading time: '+gTimeTxt(gTime(d)),'gp-time');
   if(logo){const lg=el(hd,'img',undefined,'gp-logo');lg.src=logo;lg.alt='Al Rowad International School'}
-  const info=el(page,'div',undefined,'gp-info');
+  const info=el(inner,'div',undefined,'gp-info');
   [['CLASS GROUP','Grade '+g],['EXAM DATE',gDay(d)],['ACADEMIC YEAR',YEAR]].forEach(([k,v])=>{const c=el(info,'div',undefined,'gp-cell');el(c,'span',k,'gp-label');el(c,'strong',v,'gp-val')});
-  const t=el(page,'table',undefined,'gp-table'),cg=el(t,'colgroup');['23%','49%','28%'].forEach(w=>{const c=el(cg,'col');c.style.width=w});
+  const t=el(inner,'table',undefined,'gp-table'),cg=el(t,'colgroup');['23%','49%','28%'].forEach(w=>{const c=el(cg,'col');c.style.width=w});
   const hr=el(el(t,'thead'),'tr');['Class','Grading and moderation','Final check'].forEach(v=>el(hr,'th',v));
   const tb=el(t,'tbody'),keys=Object.keys(x.sections||{}).sort(byClass);
   if(keys.length){keys.forEach((k,i)=>{const r=el(tb,'tr');el(r,'td',k,'gp-class');
     const names=(x.sections[k]||[]).map(gName),c=el(r,'td',undefined,'gp-names');if(names.length)names.forEach(n=>el(c,'div',n));else el(c,'div','Not set','gp-unset');
     if(!i){const f=el(r,'td',x.final?gName(x.final):'Not set','gp-final');f.rowSpan=keys.length;if(!x.final)f.className+=' gp-unset'}})}
   else{const c=el(el(tb,'tr'),'td','No classes listed for this grade','gp-unset');c.colSpan=3;c.style.textAlign='center'}
-  el(page,'div',G.note??gNote0,'gp-note');
-  const dl=el(page,'div',undefined,'gp-deadline');el(dl,'div','DEADLINE','gp-label');const p=el(dl,'p');p.append('Grade, moderate, final check and upload to Pre-Myais and Myais by ');el(p,'strong',gDay(gDue(d)));p.append(' (2 days including the exam date).');
-  el(page,'div','Final check signature','gp-sig');
-  const hod=el(page,'div',undefined,'gp-hod');el(hod,'strong',`Head of Department (${ADMIN.name}):`);el(hod,'span',undefined,'gp-hod-line');
+  el(inner,'div',G.note??gNote0,'gp-note');
+  const dl=el(inner,'div',undefined,'gp-deadline');el(dl,'div','DEADLINE','gp-label');const p=el(dl,'p');p.append('Grade, moderate, final check and upload to Pre-Myais and Myais by ');el(p,'strong',gDay(gDue(d)));p.append(' (2 days including the exam date).');
+  el(inner,'div','Final check signature','gp-sig');
+  const hod=el(inner,'div',undefined,'gp-hod');el(hod,'strong',`Head of Department (${ADMIN.name}):`);el(hod,'span',undefined,'gp-hod-line');
   const ft=el(page,'div',undefined,'gp-foot');el(ft,'span',`Designed by ${ADMIN.name}`);el(ft,'span',`Page ${idx+1} of ${pages.length}`)});
  document.body.classList.add('p-groups');addEventListener('afterprint',()=>document.body.classList.remove('p-groups'),{once:true});
- const go=()=>setTimeout(print,80);
- if(document.fonts?.load){Promise.all([document.fonts.load('400 14px Inter'),document.fonts.load('600 14px Inter'),document.fonts.load('400 45px "Instrument Serif"')]).then(()=>document.fonts.ready).then(go,go)}else go()}
+ const go=()=>setTimeout(()=>{gFitPrint(box);print()},80);
+ if(document.fonts?.load){Promise.all([document.fonts.load('400 12px Inter'),document.fonts.load('600 12px Inter'),document.fonts.load('400 33px "Instrument Serif"')]).then(()=>document.fonts.ready).then(go,go)}else go()}
 function gPrint(grades){gPrintFor($('gDate').value,grades)}
 const gFilled=g=>{const x=G.dates[$('gDate').value]?.[g];return!!x&&Object.values(x.sections).some(a=>a.length)};
 $('gPdf1').onclick=()=>{const g=$('gGrade').value;gFilled(g)?gPrint([g]):popup('Tick teachers for this grade first.')};
@@ -904,11 +941,17 @@ function pGrades(){const d=$('pDate').value,keep=$('pGrade').value;
  const list=[...new Set([...(PLAN[d]||[]),...Object.keys(G.dates?.[d]||{})])].sort((a,b)=>parseInt(a)-parseInt(b)||a.localeCompare(b));
  $('pGrade').length=0;list.forEach(g=>$('pGrade').add(new Option('Grade '+g,g)));
  if([...$('pGrade').options].some(o=>o.value===keep))$('pGrade').value=keep;pDraw()}
-function pDraw(){const d=$('pDate').value,g=$('pGrade').value,t=$('pTable'),x=G.dates?.[d]?.[g],sections=x?.sections||{},keys=Object.keys(sections).sort(byClass);
- t.textContent='';['pMsg','pTeam','pInfo'].forEach(i=>$(i).textContent='');if(!d||!g)return;
- $('pInfo').textContent=`Grade ${g} · Exam date ${gDay(d)}`+(PLAN[d]?.includes(g)?` · Exam sitting 7:30 to 9:30 a.m., ${parseInt(g)<7?'online':'at school'}`:'')+` · Grading and upload due by ${gDay(gDue(d))}.`;
+function pCalUrl(d,g){const x=G.dates?.[d]?.[g];if(!d||!g||!x)return '';
+ const t=gTime(d),ymd=d.replace(/-/g,''),z=v=>v.replace(':','')+'00',lines=[`Grade ${g} exam grading`,`Exam date: ${gDay(d)}`,`Grading time: ${gTimeTxt(t)}`];
+ if(x.final)lines.push(`Final check: ${gName(x.final)}`);lines.push(`Academic year: ${YEAR}`,'',`Grade, moderate, final check and upload to Pre-Myais and Myais by ${gDay(gDue(d))}.`);
+ const q=new URLSearchParams({action:'TEMPLATE',text:`Grade ${g} exam grading (${YEAR})`,dates:`${ymd}T${z(t.from)}/${ymd}T${z(t.to)}`,ctz:'Asia/Riyadh',details:lines.join('\n'),location:'Al Rowad International School'});
+ return 'https://calendar.google.com/calendar/render?'+q.toString()}
+function pDraw(){const d=$('pDate').value,g=$('pGrade').value,t=$('pTable'),x=G.dates?.[d]?.[g],sections=x?.sections||{},keys=Object.keys(sections).sort(byClass),cal=$('pCal');
+ t.textContent='';['pMsg','pTeam','pInfo'].forEach(i=>$(i).textContent='');cal.hidden=true;cal.removeAttribute('href');if(!d||!g)return;
+ $('pInfo').textContent=`Grade ${g} · Exam date ${gDay(d)} · Grading time ${gTimeTxt(gTime(d))}`+(PLAN[d]?.includes(g)?` · Exam sitting 7:30 to 9:30 a.m., ${parseInt(g)<7?'online':'at school'}`:'')+` · Grading and upload due by ${gDay(gDue(d))}.`;
  $('pNote').textContent=G.note??gNote0;
  if(!x){$('pMsg').textContent='No grading plan has been set for this grade on this date yet.';return}
+ cal.href=pCalUrl(d,g);cal.hidden=false;
  const team=(x.team||[]).filter(m=>!(x.off||[]).includes(m));
  if(keys.length){const h=t.insertRow();['Class','Grading and moderation','Final check'].forEach(v=>h.appendChild(document.createElement('th')).textContent=v);
   keys.forEach((k,i)=>{const r=t.insertRow();r.insertCell().textContent=k;r.insertCell().textContent=(sections[k]||[]).map(gName).join(', ')||'Not set';
