@@ -1,5 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pre-Myais-Marks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -60,8 +62,34 @@ body:has(#cls:not([hidden])) main{flex:1;min-height:0;width:100%;margin:12px aut
 .ticks label{font-weight:400;margin:0 18px 6px 0}.ticks input,#mGrades input,#mMarks input[type=checkbox]{display:inline;width:auto;margin-right:6px}#mGrades label{font-weight:400}#mMarks input[type=number]{width:150px}#mMarks input:disabled{background:#eee}#paneM input.chg{background:#fff4df;border:2px solid var(--sun)}#paneM .hint{color:#4a5578;margin-top:0}#mCheck td.cv{white-space:nowrap}
 #qWrap{position:relative;display:inline-block;margin-left:14px;vertical-align:middle}#qFind{display:inline-block;width:280px;max-width:100%}#qList{position:absolute;z-index:5;left:0;top:100%;width:360px;max-width:85vw;max-height:60vh;overflow:auto;background:#fff;border:1px solid #9dabce;border-radius:6px;box-shadow:0 8px 24px #0003}#qList button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #dfe6f5;border-radius:0}#qList button:hover,#qList button:focus{background:#fff4df}#qList small{display:block;color:#5a6785;padding:0}#qList>small{padding:8px 10px}
 .gbar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:6px}.gbar label{margin:0}.gchips label,#gTable label{display:inline-block;font-weight:400;margin:2px 12px 4px 0}.gchips input,#gTable input{display:inline;width:auto;margin-right:5px}#gPrint{display:none}
-@media print{body.p-groups>*:not(#gPrint){display:none!important}body.p-groups{display:block!important;height:auto!important;overflow:visible!important}body.p-groups #gPrint{display:block}
-.gpage{break-after:page;padding:0 3px}.gpage:last-child{break-after:auto}.gpage h2,.gpage h3,.gpage .c{text-align:center;margin:4px}.gpage table{margin-top:14px}.gpage td,.gpage th{font-size:11pt;padding:8px;border:1px solid #444}.gsign{margin-top:44px;display:flex;justify-content:space-between}}
+@media print{body.p-groups>*:not(#gPrint){display:none!important}body.p-groups{display:block!important;height:auto!important;overflow:visible!important;background:#fff!important;margin:0!important;padding:0!important}body.p-groups #gPrint{display:block!important}}
+#gPrint .gp-page{position:relative;box-sizing:border-box;width:194mm;min-height:281mm;padding:10mm 9mm 12mm;background:#fff;color:#17323A;font-family:'Inter','Segoe UI',system-ui,Arial,sans-serif;font-size:14px;line-height:1.45;text-align:left;overflow:hidden;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#gPrint .gp-page:last-child{break-after:auto}
+#gPrint .gp-page *{box-sizing:border-box}
+#gPrint .gp-head{position:relative;height:165.7px;background:#D9EEFA;border-bottom:4.5px solid #2F8F5B;border-radius:11px 11px 0 0;padding:46px 0 0 34px}
+#gPrint .gp-eyebrow{font:600 11.33px/1.1 'Inter','Segoe UI',sans-serif;letter-spacing:.17em;color:#14603F;white-space:nowrap}
+#gPrint .gp-title{font:400 45.33px/1.05 'Instrument Serif',Georgia,'Times New Roman',serif;color:#14603F;margin:8px 0 0;letter-spacing:0}
+#gPrint .gp-logo{position:absolute;right:34px;top:22px;width:114px;height:116px;object-fit:contain}
+#gPrint .gp-info{margin-top:22.7px;height:61.5px;background:#fff;border:1.13px solid #C4E0EF;border-radius:8px;display:grid;grid-template-columns:1fr 1fr 1fr;overflow:hidden}
+#gPrint .gp-cell{padding:15px 19px 0;border-left:1.13px solid #C4E0EF}
+#gPrint .gp-cell:first-child{border-left:0}
+#gPrint .gp-label{display:block;font:600 10px/1.1 'Inter','Segoe UI',sans-serif;letter-spacing:.16em;color:#23754C}
+#gPrint .gp-val{display:block;margin-top:5px;font:600 14px/1.2 'Inter','Segoe UI',sans-serif;color:#17323A}
+#gPrint .gp-table{margin-top:30.2px;width:100%;border-collapse:collapse;table-layout:fixed;border:1.13px solid #C4E0EF}
+#gPrint .gp-table th{height:41.5px;background:#14603F;color:#fff;font:600 12px/1.2 'Inter','Segoe UI',sans-serif;text-align:left;vertical-align:middle;padding:0 15px;border:0}
+#gPrint .gp-table th:last-child{text-align:center}
+#gPrint .gp-table td{border:1.13px solid #C4E0EF;background:#fff;vertical-align:middle;text-align:left;padding:15.5px 15px;font:400 14px/1.7 'Inter','Segoe UI',sans-serif;color:#17323A}
+#gPrint .gp-table td.gp-class{font:400 20px/1.25 'Instrument Serif',Georgia,'Times New Roman',serif;color:#14603F;padding-left:15px}
+#gPrint .gp-table td.gp-final{text-align:center;font-weight:600;padding:15px 12px}
+#gPrint .gp-table .gp-unset{color:#66828C;font-weight:400;font-style:italic;font-family:'Inter','Segoe UI',sans-serif}
+#gPrint .gp-note{margin-top:22.7px;min-height:47.2px;background:#E4F3FB;border-left:4.5px solid #2F8F5B;padding:13px 20px 13px 19px;font:400 14px/21px 'Inter','Segoe UI',sans-serif;color:#17323A}
+#gPrint .gp-deadline{margin-top:18.9px;min-height:101.6px;background:#fff;border:1.5px solid #2F8F5B;border-radius:8px;padding:20px 20px 18px 19px}
+#gPrint .gp-deadline p{margin:7px 0 0;font:400 14px/22.4px 'Inter','Segoe UI',sans-serif;color:#17323A}
+#gPrint .gp-deadline strong{font-weight:700}
+#gPrint .gp-sig{margin-top:57px;padding-bottom:8px;border-bottom:1.13px solid #2F8F5B;font:400 24px/1.1 'Instrument Serif',Georgia,'Times New Roman',serif;color:#14603F}
+#gPrint .gp-hod{display:flex;align-items:flex-end;gap:9px;margin-top:50px;font:600 14px/1.2 'Inter','Segoe UI',sans-serif;color:#17323A}
+#gPrint .gp-hod-line{flex:1;height:14px;border-bottom:1.13px solid #17323A}
+#gPrint .gp-foot{position:absolute;left:9mm;right:9mm;bottom:2mm;display:flex;justify-content:space-between;align-items:center;font:400 10.67px/1.2 'Inter','Segoe UI',sans-serif;color:#66828C}
 /* navigation feedback: page transitions, active buttons, click ripple */
 button{position:relative;overflow:hidden;transition:background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .12s ease}
 button:hover{box-shadow:0 3px 10px #1b3f9433}
@@ -768,14 +796,28 @@ $('gAuto').onclick=async()=>{const x=gCur(),d=$('gDate').value,g=$('gGrade').val
  keys.forEach(k=>x.sections[k]=[]);for(let i=0;i<Math.max(p.length,keys.length*2);i++){const m=p[(i+Math.floor(i/keys.length))%p.length],a=x.sections[keys[i%keys.length]];if(!a.includes(m))a.push(m)}gDone()};
 function gPrintFor(d,grades){let box=$('gPrint');if(!box){box=document.body.appendChild(document.createElement('div'));box.id='gPrint'}box.textContent='';
  const el=(p,tag,text,cls)=>{const e=p.appendChild(document.createElement(tag));if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
- grades.forEach(g=>{const x=G.dates[d]?.[g];if(!x)return;const page=el(box,'div',undefined,'gpage'),logo=el(page,'div',undefined,'c');el(logo,'img').src=document.querySelector('header img').src;logo.firstChild.style.width='80px';
-  el(page,'h2','Al Rowad International School');el(page,'h3','Exam grading, moderation and final check');el(page,'p',`Grade ${g} · Exam date ${gDay(d)} · Academic year ${YEAR}`,'c');
-  if(PLAN[d]?.includes(g))el(page,'p',`Exam sitting 7:30 to 9:30 a.m., ${parseInt(g)<7?'online':'at school'}`,'c');
-  el(page,'p',`Grade, moderate, final check and upload to Pre-Myais and Myais by ${gDay(gDue(d))} (2 days including the exam date).`,'c').style.fontWeight='700';
-  const t=el(page,'table'),h=t.insertRow();['Class','Grading and moderation','Final check'].forEach(v=>el(h,'th',v));
-  Object.keys(x.sections||{}).sort(byClass).forEach((k,i,a)=>{const r=t.insertRow();r.insertCell().textContent=k;r.insertCell().textContent=(x.sections[k]||[]).map(gName).join(', ');if(!i){const c=r.insertCell();c.rowSpan=a.length;c.textContent=x.final?gName(x.final):''}});
-  el(page,'p',G.note??gNote0);const sg=el(page,'div',undefined,'gsign');el(sg,'span','Final check signature: ______________');el(sg,'span',`Head of Department (${ADMIN.name}): ______________`)});
- document.body.classList.add('p-groups');addEventListener('afterprint',()=>document.body.classList.remove('p-groups'),{once:true});setTimeout(print,100)}
+ const pages=grades.filter(g=>G.dates?.[d]?.[g]);if(!pages.length)return;
+ const logo=document.querySelector('header img')?.src||'';
+ pages.forEach((g,idx)=>{const x=G.dates[d][g],page=el(box,'div',undefined,'gp-page'),hd=el(page,'div',undefined,'gp-head');
+  el(hd,'div','AL ROWAD INTERNATIONAL SCHOOL','gp-eyebrow');el(hd,'h1','Exam Grading Group','gp-title');
+  if(logo){const lg=el(hd,'img',undefined,'gp-logo');lg.src=logo;lg.alt='Al Rowad International School'}
+  const info=el(page,'div',undefined,'gp-info');
+  [['CLASS GROUP','Grade '+g],['EXAM DATE',gDay(d)],['ACADEMIC YEAR',YEAR]].forEach(([k,v])=>{const c=el(info,'div',undefined,'gp-cell');el(c,'span',k,'gp-label');el(c,'strong',v,'gp-val')});
+  const t=el(page,'table',undefined,'gp-table'),cg=el(t,'colgroup');['23%','49%','28%'].forEach(w=>{const c=el(cg,'col');c.style.width=w});
+  const hr=el(el(t,'thead'),'tr');['Class','Grading and moderation','Final check'].forEach(v=>el(hr,'th',v));
+  const tb=el(t,'tbody'),keys=Object.keys(x.sections||{}).sort(byClass);
+  if(keys.length){keys.forEach((k,i)=>{const r=el(tb,'tr');el(r,'td',k,'gp-class');
+    const names=(x.sections[k]||[]).map(gName),c=el(r,'td',undefined,'gp-names');if(names.length)names.forEach(n=>el(c,'div',n));else el(c,'div','Not set','gp-unset');
+    if(!i){const f=el(r,'td',x.final?gName(x.final):'Not set','gp-final');f.rowSpan=keys.length;if(!x.final)f.className+=' gp-unset'}})}
+  else{const c=el(el(tb,'tr'),'td','No classes listed for this grade','gp-unset');c.colSpan=3;c.style.textAlign='center'}
+  el(page,'div',G.note??gNote0,'gp-note');
+  const dl=el(page,'div',undefined,'gp-deadline');el(dl,'div','DEADLINE','gp-label');const p=el(dl,'p');p.append('Grade, moderate, final check and upload to Pre-Myais and Myais by ');el(p,'strong',gDay(gDue(d)));p.append(' (2 days including the exam date).');
+  el(page,'div','Final check signature','gp-sig');
+  const hod=el(page,'div',undefined,'gp-hod');el(hod,'strong',`Head of Department (${ADMIN.name}):`);el(hod,'span',undefined,'gp-hod-line');
+  const ft=el(page,'div',undefined,'gp-foot');el(ft,'span',`Designed by ${ADMIN.name}`);el(ft,'span',`Page ${idx+1} of ${pages.length}`)});
+ document.body.classList.add('p-groups');addEventListener('afterprint',()=>document.body.classList.remove('p-groups'),{once:true});
+ const go=()=>setTimeout(print,80);
+ if(document.fonts?.load){Promise.all([document.fonts.load('400 14px Inter'),document.fonts.load('600 14px Inter'),document.fonts.load('400 45px "Instrument Serif"')]).then(()=>document.fonts.ready).then(go,go)}else go()}
 function gPrint(grades){gPrintFor($('gDate').value,grades)}
 const gFilled=g=>{const x=G.dates[$('gDate').value]?.[g];return!!x&&Object.values(x.sections).some(a=>a.length)};
 $('gPdf1').onclick=()=>{const g=$('gGrade').value;gFilled(g)?gPrint([g]):popup('Tick teachers for this grade first.')};
@@ -801,7 +843,12 @@ function pDraw(){const d=$('pDate').value,g=$('pGrade').value,t=$('pTable'),x=G.
  else $('pMsg').textContent='No classes are listed for this grade on this date yet.';
  const lines=[];if(team.length)lines.push('Teachers for this grade: '+team.map(gName).join(', '));if(!keys.length&&x.final)lines.push('Final check: '+gName(x.final));
  $('pTeam').textContent=lines.join(' | ')}
-async function openPlan(){try{if(!await gLoad())return;pDates($('pDate').value);$('planDlg').showModal()}catch(e){popup('Could not open the grading plan. Check your connection and try again.')}}
+async function pResolveNames(){G.names=G.names||{};
+ const need=new Set(),add=m=>{if(m&&/@/.test(m)&&!teachers.find(t=>t.email===m)?.name&&!G.names[m])need.add(m)};
+ Object.values(G.dates||{}).forEach(day=>Object.values(day||{}).forEach(x=>{add(x.final);(x.team||[]).forEach(add);(x.off||[]).forEach(add);Object.values(x.sections||{}).forEach(a=>(a||[]).forEach(add))}));
+ if(!need.size)return;
+ await Promise.all([...need].map(async m=>{try{const d=live?(await db.collection('teachers').doc(m).get()).data():stored().find(y=>y.email===m);if(d?.name)G.names[m]=d.name}catch(e){}}))}
+async function openPlan(){try{if(!await gLoad())return;await pResolveNames();pDates($('pDate').value);$('planDlg').showModal()}catch(e){popup('Could not open the grading plan. Check your connection and try again.')}}
 $('planBtn').onclick=openPlan;
 $('pDate').onchange=pGrades;$('pGrade').onchange=pDraw;
 $('pClose').onclick=()=>$('planDlg').close();
