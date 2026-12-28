@@ -162,7 +162,7 @@ dialog[open]{animation:popIn .18s ease-out both}
 <div id="gWork"><div class="box"><h3 style="margin-top:0">Teachers for this grade</h3><div id="gTeam" class="gchips"></div>
 <div class="gbar"><label>Grading time from<input type="time" id="gFrom" step="300"></label><label>to<input type="time" id="gTo" step="300"></label><span class="hint" id="gTimeHint"></span></div>
 <div class="gbar"><label>Add a teacher from another grade<select id="gOther"></select></label><label>Final check (exam controller)<select id="gFinal"></select></label><button id="gAuto">Auto group</button><button id="gClear" class="alt" title="Remove the teachers, sections, ticks and final checker for this grade on this date. The exam date stays so it can be grouped again.">Clear grade group</button></div></div>
-<div class="box"><div class="gsumrow"><div id="gExamInfo" class="gsum" aria-live="polite"></div><div class="gsum-act"><button id="gFinalize" type="button" title="Save this grading plan and mark it finalized for teachers.">Save &amp; finalize exam</button><button id="gFinalizeDay" type="button" class="alt" title="Save and mark every grading group on this exam date as finalized for teachers.">Save &amp; finalize day</button></div></div><h3 style="margin-top:0">Grading and moderation</h3><div class="wrap"><table id="gTable"></table></div><p><button id="gSec" class="alt">Add section</button></p><p id="gDueNote" style="font-weight:600"></p><p id="gWarn" role="status" style="color:#a40000;font-weight:600;white-space:pre-line"></p>
+<div class="box"><div class="gsumrow"><div id="gExamInfo" class="gsum" aria-live="polite"></div><div class="gsum-act"><button id="gFinalize" type="button" title="Save this grading plan and mark it finalized for teachers.">Save &amp; finalize exam</button><button id="gFinalizeDay" type="button" class="alt" title="Save and mark every grading group on this exam date as finalized for teachers.">Save &amp; finalize day</button></div></div><h3 style="margin-top:0">Grading and moderation</h3><div class="wrap"><table id="gTable"></table></div><p><button id="gSec" class="alt" title="Add a class section that is not listed yet (for example a class with no teacher assigned).">Add class not listed</button></p><p id="gDueNote" style="font-weight:600"></p><p id="gWarn" role="status" style="color:#a40000;font-weight:600;white-space:pre-line"></p>
 <label style="display:block">Instructions on the PDF<textarea id="gNote" rows="2" style="width:100%;font:inherit"></textarea></label>
 <div class="gbar"><button id="gPdf1">PDF: this grade</button><button id="gPdfAll">PDF: all grades on this date</button><span id="gStat" role="status"></span></div></div></div>
 <div class="box"><h3 style="margin-top:0">Marks upload report</h3><p class="hint">Checks whether exam marks (and Writing, where used) are in Pre-Myais-Marks. It cannot see Myais.</p><div class="gbar"><label>Assessment<select id="uExam"></select></label><label>Dates<select id="uScope"><option value="one">Selected exam date</option><option value="all">All exam dates</option></select></label><button id="uRun">Check now</button><button id="uPrint" class="alt" disabled>Print / PDF</button><button id="uCsv" class="alt" disabled>Download CSV</button><button id="uMsg" class="alt" disabled>Copy reminder</button></div><p id="uSum" role="status" style="font-weight:600"></p><div class="wrap"><table id="uTable"></table></div></div>
@@ -787,6 +787,12 @@ async function gSave(){$('gStat').textContent='Saving…';try{const names=Object
 const gName=m=>teachers.find(t=>t.email===m)?.name||G.names?.[m]||m,gDay=d=>d.split('-').reverse().join('/');
 const gClasses=g=>[...new Set(teachers.flatMap(t=>t.classes||[]).filter(c=>groupOf(c)===g))].sort();
 const gOwn=g=>teachers.filter(t=>(t.classes||[]).some(c=>groupOf(c)===g)).map(t=>t.email);
+// every class known for a grade: classes assigned to teachers now, plus any section already used for this grade on another date
+function gKnownClasses(g){const s=new Set(gClasses(g));Object.values(G.dates||{}).forEach(day=>Object.keys(day?.[g]?.sections||{}).forEach(c=>s.add(c)));return [...s].sort(byClass)}
+// make sure all known classes of the grade are listed as sections, keeping any ticks already entered
+function gSyncSections(x,g){if(!x)return false;x.sections=x.sections||{};let add=false;
+ gKnownClasses(g).forEach(c=>{if(!Object.prototype.hasOwnProperty.call(x.sections,c)){x.sections[c]=[];add=true}});
+ if(add&&x.finalizedAt)delete x.finalizedAt;return add}
 function gCur(){const d=$('gDate').value,g=$('gGrade').value;if(!d)return;const day=G.dates[d];
  return day[g]=day[g]||{team:gOwn(g),off:[],final:'',sections:Object.fromEntries(gClasses(g).map(c=>[c,[]]))}}
 // grading and uploading take 2 working days including the exam date; Friday and Saturday are the weekend
@@ -818,7 +824,7 @@ const gGradeDays=m=>[...new Set([...gOwnDays(m),...gAssignedDays(m)])].sort();
 const gOtherDays=(m,skip)=>gGradeDays(m).filter(d=>d!==skip);
 const gOtherTxt=(m,d)=>{const od=gOtherDays(m,d);return od.length?`grading on ${od.length} other day${od.length===1?'':'s'}: ${od.map(gDay).join(', ')}`:'no grading on other days'};
 function gDates(pick){const k=Object.keys(G.dates).sort();$('gDate').length=0;k.forEach(d=>$('gDate').add(new Option(gDay(d),d)));if(pick)$('gDate').value=pick;gGrades();gDraw()}
-function gDraw(){const d=$('gDate').value,x=gCur();$('gWork').hidden=!x;gFair();if(!x)return;
+function gDraw(skipSave){const d=$('gDate').value,g=$('gGrade').value,x=gCur();const added=x?gSyncSections(x,g):false;$('gWork').hidden=!x;gFair();if(!x)return;
  const tm=gTime(d);gExamInfo(d,$('gGrade').value,tm);$('gFrom').value=tm.from;$('gTo').value=tm.to;$('gFrom').classList.remove('bad');$('gTo').classList.remove('bad');$('gTimeHint').style.color='';$('gTimeHint').textContent='Default 10:00 AM – 2:00 PM. Shown on the grading PDF, teacher plan and Google Calendar.';
  const team=$('gTeam');team.textContent='';x.team.forEach(m=>{const l=team.appendChild(document.createElement('label')),c=l.appendChild(document.createElement('input'));c.type='checkbox';c.checked=!x.off.includes(m);const also=gBusy(m,d,$('gGrade').value);l.append(`${gName(m)} (${gOtherTxt(m,d)}${also.length?'; also Grade '+also.join(', ')+' today':''})`);
   c.onchange=()=>{if(c.checked)x.off=x.off.filter(y=>y!==m);else{x.off.push(m);Object.keys(x.sections).forEach(k=>x.sections[k]=x.sections[k].filter(y=>y!==m))}gDone()}});
@@ -830,8 +836,9 @@ function gDraw(){const d=$('gDate').value,x=gCur();$('gWork').hidden=!x;gFair();
    c.onchange=()=>{x.sections[k]=c.checked?[...x.sections[k],m]:x.sections[k].filter(y=>y!==m);gDone()}})});
  const few=Object.keys(x.sections).filter(k=>x.sections[k].length<2);const w=few.length?['Fewer than two teachers (needed to moderate): '+few.sort().join(', ')]:[];if(!x.final)w.push('Choose who does the final check.');
  const here=new Set([x.final,...Object.values(x.sections).flat()].filter(Boolean));here.forEach(m=>{const o=gBusy(m,d,$('gGrade').value);if(o.length)w.push(`${gName(m)} is also on Grade ${o.join(', ')} this day.`)});
- $('gWarn').textContent=w.join('\n');$('gDueNote').textContent=`Grading time ${gTimeTxt(tm)}. Grading and upload to Pre-Myais and Myais due by ${gDay(gDue(d))}.`;$('gNote').value=G.note??gNote0}
-function gDone(){const x=G.dates?.[$('gDate').value]?.[$('gGrade').value];if(x)delete x.finalizedAt;gDraw();gSave()}
+ $('gWarn').textContent=w.join('\n');$('gDueNote').textContent=`Grading time ${gTimeTxt(tm)}. Grading and upload to Pre-Myais and Myais due by ${gDay(gDue(d))}.`;$('gNote').value=G.note??gNote0;
+ if(added&&!skipSave)gSave()}
+function gDone(){const x=G.dates?.[$('gDate').value]?.[$('gGrade').value];if(x)delete x.finalizedAt;gDraw(true);gSave()}
 function gFair(){const t=$('gFair');t.textContent='';const h=t.insertRow();['Teacher','Grading days','Dates (own-class exams marked)'].forEach(v=>h.appendChild(document.createElement('th')).textContent=v);
  teachers.map(x=>{const own=new Set(gOwnDays(x.email));return {n:x.name,d:gGradeDays(x.email),own}}).sort((a,b)=>b.d.length-a.d.length||a.n.localeCompare(b.n))
  .forEach(x=>{const r=t.insertRow();[x.n,x.d.length,x.d.map(d=>gDay(d)+(x.own.has(d)?' (own class)':'')).join(', ')].forEach(v=>r.insertCell().textContent=v)})}
@@ -867,16 +874,16 @@ $('gFinalizeDay').onclick=async()=>{const d=$('gDate').value,day=G.dates?.[d];if
  if(!await gSave())pending.forEach(g=>{if(prev[g])day[g].finalizedAt=prev[g];else delete day[g].finalizedAt});
  gDraw()};
 $('gClear').onclick=async()=>{const d=$('gDate').value,g=$('gGrade').value,day=G.dates?.[d];if(!d||!g||!day?.[g])return popup('There is no grade group to clear.');
- const plan=PLAN[d]?.includes(g),tail=plan?'.':'. If it was the last group on this date, the date is removed too.';
- if(!await popup(`Clear the Grade ${g} grading group on ${gDay(d)}?\n\nIts teachers, sections, ticks and final checker are removed${tail}`,{cancel:true,ok:'Clear'}))return;
- if(plan)day[g]={team:[],off:[],final:'',sections:{}};else delete day[g];
+ const plan=PLAN[d]?.includes(g),tail=plan?". The grade's own teachers and all its classes stay listed so it is ready to group again.":'. If it was the last group on this date, the date is removed too.';
+ if(!await popup(`Clear the Grade ${g} grading group on ${gDay(d)}?\n\nIts ticks, final checker and any added teachers are removed${tail}`,{cancel:true,ok:'Clear'}))return;
+ if(plan)day[g]={team:gOwn(g),off:[],final:'',sections:{}};else delete day[g];
  const left=Object.keys(day);if(!plan&&!left.length){delete G.dates[d];if(G.times)delete G.times[d];gDates();gSave();return}
  if(!plan&&!left.includes(g))$('gGrade').value=left.sort(byClass)[0];
- gGrades();gDraw();gSave()};
+ gGrades();gDraw(true);gSave()};
 $('gClearAll').onclick=async()=>{const n=Object.keys(G.dates||{}).length;if(!n&&!Object.keys(G.times||{}).length)return popup('There are no grading groups to clear.');
  if(!await popup(`Clear all grading groups for ${YEAR}?\n\nThis deletes ${n} exam date${n===1?'':'s'}, every grade group, all ticks and custom grading times so Exam groups can be reused for another semester or quarter. Teacher accounts, classes and marks are not changed.`,{cancel:true,ok:'Clear all'}))return;
  G={dates:{},names:G.names||{},note:G.note??gNote0};gDates();gSave()};
-$('gDate').onchange=()=>{gGrades();gDraw()};$('gGrade').onchange=gDraw;
+$('gDate').onchange=()=>{gGrades();gDraw()};$('gGrade').onchange=()=>gDraw();
 $('gTerm').onclick=()=>{Object.keys(PLAN).forEach(d=>G.dates[d]=G.dates[d]||{});gDates('2026-12-29');gSave()};
 $('gOther').onchange=()=>{const m=$('gOther').value;if(m){gCur().team.push(m);gDone()}};
 $('gFinal').onchange=()=>{gCur().final=$('gFinal').value;gDone()};
