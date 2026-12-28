@@ -784,8 +784,8 @@ function gTime12(v){const [h,m]=v.split(':').map(Number);return `${((h+11)%12)+1
 const gTimeTxt=t=>`${gTime12(t.from)} – ${gTime12(t.to)}`;
 // English Term 1 final exam dates and the grades sitting on each (from the department exam guide)
 const gUK=n=>n+' British',gUS=n=>n+' American';
-const PLAN={'2026-12-29':[9,10,11,12].map(gUK),'2026-12-30':[10,11,12].map(gUS),'2026-12-31':['3','4','5','6','7','8'],'2027-01-05':[gUS(9)]};
-const G_ALL=[3,4,5,6,7,8].map(String).concat([9,10,11,12].flatMap(n=>[gUK(n),gUS(n)]));
+const PLAN={'2026-12-29':[9,10,11,12].map(gUK),'2026-12-30':[10,11,12].map(gUS),'2026-12-31':['4','5','6','7','8'],'2027-01-05':[gUS(9)]};
+const G_ALL=[4,5,6,7,8].map(String).concat([9,10,11,12].flatMap(n=>[gUK(n),gUS(n)]));
 // grades on the open date where this teacher already has a duty, leaving out the grade being edited
 const gBusy=(m,d,skip)=>Object.entries(G.dates[d]||{}).filter(([g,x])=>g!==skip&&(x.final===m||['sections','mods'].some(r=>Object.values(x[r]||{}).some(a=>(a||[]).includes(m))))).map(([g])=>g);
 function gGrades(){const d=$('gDate').value,list=PLAN[d]||G_ALL,keep=$('gGrade').value;$('gGrade').length=0;
@@ -898,7 +898,7 @@ $('gClear').onclick=async()=>{const d=$('gDate').value,g=$('gGrade').value,day=G
  gGrades();gDraw(true);gSave()};
 $('gClearAll').onclick=async()=>{const n=Object.keys(G.dates||{}).length;if(!n&&!Object.keys(G.times||{}).length)return popup('There are no grading groups to clear.');
  if(!await popup(`Clear all grading groups for ${YEAR}?\n\nThis deletes ${n} exam date${n===1?'':'s'}, every grade group, all ticks and custom grading times so Exam groups can be reused for another semester or quarter. Teacher accounts, classes and marks are not changed.`,{cancel:true,ok:'Clear all'}))return;
- G={dates:{},leaders:G.leaders||{},names:G.names||{},note:G.note??gNote0};gDates();gSave()};
+ G={dates:{},seeded:true,leaders:G.leaders||{},names:G.names||{},note:G.note??gNote0};gDates();gSave()};
 $('gDate').onchange=()=>{gGrades();gDraw()};$('gGrade').onchange=()=>gDraw();
 $('gTerm').onclick=()=>{Object.keys(PLAN).forEach(d=>G.dates[d]=G.dates[d]||{});gDates('2026-12-29');gSave()};
 $('gOther').onchange=()=>{const m=$('gOther').value;if(m){gCur().team.push(m);gDone()}};
@@ -1110,10 +1110,24 @@ function bOver(){const t=$('bOver');t.textContent='';const h=t.insertRow();['Exa
   r.onclick=()=>{$('gDate').value=d;gGrades();$('gGrade').value=g;$('gDate').dispatchEvent(new Event('uclear'));uClear();gDraw();$('gWork').scrollIntoView({behavior:'smooth'})};
   r.onkeydown=e=>{if(e.key==='Enter')r.onclick()}}))}
 $('bRun').textContent='Auto: all exams';$('gAutoDay').textContent='Auto: this date';$('gAuto').textContent='Auto: this grade';
-let bSnap=null;
-['bRun','gAutoDay','gAuto'].forEach(i=>$(i).addEventListener('click',()=>{bSnap=JSON.stringify(G);$('bUndo').disabled=false},true));
-$('bUndo').onclick=async()=>{if(!bSnap||!await popup('Go back to the groups as they were before the last auto button? Later hand edits are also undone.',{cancel:true,ok:'Undo'}))return;
- G=JSON.parse(bSnap);bSnap=null;$('bUndo').disabled=true;gDates($('gDate').value);await gSave();$('bMsg').textContent='Undone.'};
+// every saved change can be undone (last 20 steps, kept in this browser)
+const hKey='gundo:'+YEAR;let hist=[],hLast=null,hBusy=false;
+try{hist=JSON.parse(localStorage.getItem(hKey))||[]}catch(e){}
+function hSig(){const full=a=>Object.values(a||{}).some(v=>v?.length),dates={};
+ Object.keys(G.dates).sort().forEach(d=>dates[d]=Object.keys(G.dates[d]).sort().filter(g=>gRealGroup(G.dates[d][g])).map(g=>{const x=G.dates[d][g];return[g,x.final,x.finalizedAt,x.team,x.off,...['sections','mods'].map(r=>full(x[r])?Object.keys(x[r]).sort().map(k=>[k,x[r][k]]):0)]}));
+ return JSON.stringify([dates,G.leaders,G.times,G.note])}
+const hNow=()=>({sig:hSig(),state:JSON.stringify(G)});
+function hShow(){$('bUndo').disabled=!hist.length;try{localStorage.setItem(hKey,JSON.stringify(hist))}catch(e){}}
+const gLoad0=gLoad,gSave0=gSave;
+gLoad=async()=>{const ok=await gLoad0();if(!ok)return ok;let changed=false;
+ // drop Grade 3 everywhere, and add the Term 1 exam dates once
+ Object.values(G.dates).forEach(day=>{if(day['3']){delete day['3'];changed=true}});
+ if(!G.seeded){Object.keys(PLAN).forEach(d=>G.dates[d]=G.dates[d]||{});G.seeded=true;changed=true}
+ hLast=hNow();if(changed&&isAdmin)await gSave0();return ok};
+gSave=()=>{if(!hBusy&&hLast&&hSig()!==hLast.sig){hist.push(hLast);hist=hist.slice(-20)}hLast=hNow();hShow();return gSave0()};
+$('bUndo').textContent='↶ Undo last change';$('paneG').prepend($('bUndo'));hShow();
+$('bUndo').onclick=async()=>{const prev=hist[hist.length-1];if(!prev||!await popup('Undo the last change to the exam groups?',{cancel:true,ok:'Undo'}))return;
+ hist.pop();G=JSON.parse(prev.state);hBusy=true;gDates($('gDate').value);hBusy=false;hLast=hNow();hShow();$('bUndo').disabled=true;await gSave0();hShow()};
 $('bSave').onclick=()=>download(`exam_groups_${new Date().toLocaleDateString('en-CA')}.json`,JSON.stringify({year:YEAR,examGroups:G}),'application/json');
 $('bFile').onchange=async()=>{const f=$('bFile').files[0];if(!f)return;let b;try{b=JSON.parse(await f.text());if(b.year!==YEAR||!b.examGroups.dates)throw 0}catch(e){$('bFile').value='';return popup('This is not an exam groups backup for '+YEAR+'.')}
  $('bFile').value='';if(!await popup('Replace all current exam groups with this backup?',{cancel:true,ok:'Restore'}))return;G=b.examGroups;gDates();await gSave()};
