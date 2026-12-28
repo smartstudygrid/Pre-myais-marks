@@ -73,7 +73,7 @@ body:has(#cls:not([hidden])) main{flex:1;min-height:0;width:100%;margin:12px aut
 #lockList small{margin-left:auto;font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
 .locknote{background:#fff4df;border:1px solid var(--sun);border-left:5px solid var(--sun);border-radius:6px;padding:10px 14px;font-weight:600;color:#7a4b00;margin:0 0 12px}
 #tb input:disabled,#comps input:disabled,#round:disabled{background:#eef1f7;color:#48607a;border-color:#c9d2e3;opacity:1}
-.gbar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:6px}.gbar label{margin:0}.gchips label,#gTable label{display:inline-block;font-weight:400;margin:2px 12px 4px 0}.gchips input,#gTable input{display:inline;width:auto;margin-right:5px}#pCal{display:inline-block;font:inherit;padding:8px 10px;border:1px solid #9dabce;border-radius:5px;background:#fff;color:var(--navy);text-decoration:none;cursor:pointer;white-space:nowrap}#pCal:hover{background:#f5f7fc}#gPrint{display:none}
+.gbar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:6px}.gbar label{margin:0}.gchips label,#gTable label{display:inline-block;font-weight:400;margin:2px 12px 4px 0}.gchips input,#gTable input{display:inline;width:auto;margin-right:5px}#pCal{display:inline-block;font:inherit;padding:8px 10px;border:1px solid #9dabce;border-radius:5px;background:#fff;color:var(--navy);text-decoration:none;cursor:pointer;white-space:nowrap}#pCal:hover{background:#f5f7fc}.gsum{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:stretch;background:#eef4ff;border:1px solid #c9d8f5;border-left:5px solid var(--navy);border-radius:6px;padding:10px 14px;margin:0 0 14px}.gsum:empty{display:none}.gsum-i{display:flex;flex-direction:column;gap:1px;padding-right:14px;border-right:1px solid #c9d8f5}.gsum-i:last-child{border-right:0;padding-right:0}.gsum-i small{font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4a678f}.gsum-i b{font-weight:600;color:#14213d;white-space:nowrap}#gPrint{display:none}
 @media print{body.p-groups>*:not(#gPrint){display:none!important}body.p-groups{display:block!important;height:auto!important;overflow:visible!important;background:#fff!important;margin:0!important;padding:0!important}body.p-groups #gPrint{display:block!important}}
 #gPrint .gp-page{position:relative;box-sizing:border-box;width:194mm;height:278mm;padding:7mm 8mm 10mm;background:#fff;color:#17323A;font-family:'Inter','Segoe UI',system-ui,Arial,sans-serif;font-size:12.5px;line-height:1.35;text-align:left;overflow:hidden;break-after:page;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 #gPrint .gp-page:last-child{break-after:auto}
@@ -162,7 +162,7 @@ dialog[open]{animation:popIn .18s ease-out both}
 <div id="gWork"><div class="box"><h3 style="margin-top:0">Teachers for this grade</h3><div id="gTeam" class="gchips"></div>
 <div class="gbar"><label>Grading time from<input type="time" id="gFrom" step="300"></label><label>to<input type="time" id="gTo" step="300"></label><span class="hint" id="gTimeHint"></span></div>
 <div class="gbar"><label>Add a teacher from another grade<select id="gOther"></select></label><label>Final check (exam controller)<select id="gFinal"></select></label><button id="gAuto">Auto group</button><button id="gClear" class="alt" title="Remove the teachers, sections, ticks and final checker for this grade on this date. The exam date stays so it can be grouped again.">Clear grade group</button></div></div>
-<div class="box"><h3 style="margin-top:0">Grading and moderation</h3><div class="wrap"><table id="gTable"></table></div><p><button id="gSec" class="alt">Add section</button></p><p id="gDueNote" style="font-weight:600"></p><p id="gWarn" role="status" style="color:#a40000;font-weight:600;white-space:pre-line"></p>
+<div class="box"><div id="gExamInfo" class="gsum" aria-live="polite"></div><h3 style="margin-top:0">Grading and moderation</h3><div class="wrap"><table id="gTable"></table></div><p><button id="gSec" class="alt">Add section</button></p><p id="gDueNote" style="font-weight:600"></p><p id="gWarn" role="status" style="color:#a40000;font-weight:600;white-space:pre-line"></p>
 <label style="display:block">Instructions on the PDF<textarea id="gNote" rows="2" style="width:100%;font:inherit"></textarea></label>
 <div class="gbar"><button id="gPdf1">PDF: this grade</button><button id="gPdfAll">PDF: all grades on this date</button><span id="gStat" role="status"></span></div></div></div>
 <div class="box"><h3 style="margin-top:0">Marks upload report</h3><p class="hint">Checks whether exam marks (and Writing, where used) are in Pre-Myais-Marks. It cannot see Myais.</p><div class="gbar"><label>Assessment<select id="uExam"></select></label><label>Dates<select id="uScope"><option value="one">Selected exam date</option><option value="all">All exam dates</option></select></label><button id="uRun">Check now</button><button id="uPrint" class="alt" disabled>Print / PDF</button><button id="uCsv" class="alt" disabled>Download CSV</button><button id="uMsg" class="alt" disabled>Copy reminder</button></div><p id="uSum" role="status" style="font-weight:600"></p><div class="wrap"><table id="uTable"></table></div></div>
@@ -792,6 +792,13 @@ function gCur(){const d=$('gDate').value,g=$('gGrade').value;if(!d)return;const 
 // grading and uploading take 2 working days including the exam date; Friday and Saturday are the weekend
 function gDue(d){const t=new Date(d+'T12:00:00Z');do t.setUTCDate(t.getUTCDate()+1);while(t.getUTCDay()===5||t.getUTCDay()===6);return t.toISOString().slice(0,10)}
 const gNum=g=>parseInt(g);
+const gWeekday=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'long',timeZone:'UTC'});
+// exam summary shown just above the Grading and moderation table
+function gExamInfo(d,g,tm){const b=$('gExamInfo');if(!b)return;b.textContent='';
+ const add=(k,v)=>{const s=b.appendChild(document.createElement('span'));s.className='gsum-i';const l=s.appendChild(document.createElement('small'));l.textContent=k;const t=s.appendChild(document.createElement('b'));t.textContent=v};
+ add('Exam','Grade '+g);add('Exam date',`${gDay(d)} (${gWeekday(d)})`);
+ if(PLAN[d]?.includes(g))add('Exam sitting',`7:30 to 9:30 a.m., ${parseInt(g)<7?'online':'at school'}`);
+ add('Grading time',gTimeTxt(tm));add('Due',`${gDay(gDue(d))} (${gWeekday(gDue(d))})`)}
 // exams sitting on a date: the official plan grades plus any other grade given sections on that date
 function gExamsOf(d){const plan=PLAN[d],day=G.dates?.[d]||{};
  const list=plan?[...plan,...Object.keys(day).filter(g=>!plan.includes(g)&&Object.values(day[g]?.sections||{}).some(a=>(a||[]).length))]:Object.keys(day);
@@ -807,7 +814,7 @@ const gOtherDays=(m,skip)=>gGradeDays(m).filter(d=>d!==skip);
 const gOtherTxt=(m,d)=>{const od=gOtherDays(m,d);return od.length?`grading on ${od.length} other day${od.length===1?'':'s'}: ${od.map(gDay).join(', ')}`:'no grading on other days'};
 function gDates(pick){const k=Object.keys(G.dates).sort();$('gDate').length=0;k.forEach(d=>$('gDate').add(new Option(gDay(d),d)));if(pick)$('gDate').value=pick;gGrades();gDraw()}
 function gDraw(){const d=$('gDate').value,x=gCur();$('gWork').hidden=!x;gFair();if(!x)return;
- const tm=gTime(d);$('gFrom').value=tm.from;$('gTo').value=tm.to;$('gFrom').classList.remove('bad');$('gTo').classList.remove('bad');$('gTimeHint').style.color='';$('gTimeHint').textContent='Default 10:00 AM – 2:00 PM. Shown on the grading PDF, teacher plan and Google Calendar.';
+ const tm=gTime(d);gExamInfo(d,$('gGrade').value,tm);$('gFrom').value=tm.from;$('gTo').value=tm.to;$('gFrom').classList.remove('bad');$('gTo').classList.remove('bad');$('gTimeHint').style.color='';$('gTimeHint').textContent='Default 10:00 AM – 2:00 PM. Shown on the grading PDF, teacher plan and Google Calendar.';
  const team=$('gTeam');team.textContent='';x.team.forEach(m=>{const l=team.appendChild(document.createElement('label')),c=l.appendChild(document.createElement('input'));c.type='checkbox';c.checked=!x.off.includes(m);const also=gBusy(m,d,$('gGrade').value);l.append(`${gName(m)} (${gOtherTxt(m,d)}${also.length?'; also Grade '+also.join(', ')+' today':''})`);
   c.onchange=()=>{if(c.checked)x.off=x.off.filter(y=>y!==m);else{x.off.push(m);Object.keys(x.sections).forEach(k=>x.sections[k]=x.sections[k].filter(y=>y!==m))}gDone()}});
  if(!x.team.length)team.textContent='No teacher is assigned to this grade. Add one below.';
@@ -833,6 +840,7 @@ function gTimeSet(){const d=$('gDate').value;if(!d)return;const from=$('gFrom').
  hint.style.color='';G.times=G.times||{};if(from===G_TIME0.from&&to===G_TIME0.to)delete G.times[d];else G.times[d]={from,to};
  if(!Object.keys(G.times).length)delete G.times;
  hint.textContent='Saved. Default 10:00 AM – 2:00 PM. Shown on the grading PDF, teacher plan and Google Calendar.';
+ gExamInfo(d,$('gGrade').value,gTime(d));
  $('gDueNote').textContent=`Grading time ${gTimeTxt(gTime(d))}. Grading and upload to Pre-Myais and Myais due by ${gDay(gDue(d))}.`;gSave()}
 $('gFrom').onchange=gTimeSet;$('gTo').onchange=gTimeSet;
 $('gClear').onclick=async()=>{const d=$('gDate').value,g=$('gGrade').value,day=G.dates?.[d];if(!d||!g||!day?.[g])return popup('There is no grade group to clear.');
