@@ -177,7 +177,7 @@ dialog[open]{animation:popIn .18s ease-out both}
 <div class="gbar"><button id="gPdf1">PDF: this grade</button><button id="gPdfAll">PDF: all grades on this date</button><span id="gStat" role="status"></span></div></div></div>
 <details class="box"><summary>Marks upload report</summary><p class="hint">Checks whether exam marks (and Writing, where used) are in Pre-Myais-Marks. It cannot see Myais.</p><div class="gbar"><label>Assessment<select id="uExam"></select></label><label>Dates<select id="uScope"><option value="one">Selected exam date</option><option value="all">All exam dates</option></select></label><button id="uRun">Check now</button><button id="uPrint" class="alt" disabled>Print / PDF</button><button id="uCsv" class="alt" disabled>Download CSV</button><button id="uMsg" class="alt" disabled>Copy reminder</button></div><p id="uSum" role="status" style="font-weight:600"></p><div class="wrap"><table id="uTable"></table></div></details>
 <details class="box"><summary>Grading days (fairness)</summary><p class="hint">For fairness: a teacher's own classes' exams count as grading days, together with group marking and final checks.</p><div class="wrap"><table id="gFair"></table></div><h3>PDF report: who to include</h3><p><button id="fAll" type="button" class="alt">Select all / none</button> <button id="fPdf" type="button">Download PDF</button></p><div id="fPick" class="gchips"></div></details></div>
-<div id="paneT" hidden><div class="box"><h2 id="countT">Teachers</h2><input id="find" placeholder="Search by name or email" aria-label="Search teachers" style="margin-bottom:10px;width:100%"><div class="wrap"><table><tbody id="list"></tbody></table></div></div><div class="box"><h2>Add one teacher</h2><div class="row"><input id="nName" placeholder="Name" aria-label="Name"><input id="nMail" placeholder="School email" aria-label="School email"><input id="nPass" placeholder="Password" aria-label="Password"><button id="addT">Add teacher</button></div></div>
+<div id="paneT" hidden><div class="box"><h2 style="margin-top:0">Viewer access</h2><p class="hint">A viewer sees every page, including all students’ marks, but cannot change anything.</p><div class="gbar"><label>Person<select id="vWho"></select></label><button id="vSet">Give or remove viewer access</button></div><p id="vList"></p></div><div class="box"><h2 id="countT">Teachers</h2><input id="find" placeholder="Search by name or email" aria-label="Search teachers" style="margin-bottom:10px;width:100%"><div class="wrap"><table><tbody id="list"></tbody></table></div></div><div class="box"><h2>Add one teacher</h2><div class="row"><input id="nName" placeholder="Name" aria-label="Name"><input id="nMail" placeholder="School email" aria-label="School email"><input id="nPass" placeholder="Password" aria-label="Password"><label><input id="nView" type="checkbox" style="display:inline;width:auto;margin-right:6px">Viewer only</label><button id="addT">Add teacher</button></div></div>
 <div class="box"><h2>Add many teachers</h2><p>One per line: Name, email, password.</p><p><button id="sample" class="alt">Download sample template</button></p><label>Upload filled template (.csv)<input id="tfile" type="file" accept=".csv,.txt,.tsv"></label>
 <textarea id="bulk" rows="6" style="width:100%;font:inherit" aria-label="Teacher accounts to create" placeholder="Sara Ahmed, sara@school.com, E10234"></textarea>
 <p><button id="make">Create accounts</button></p><p id="result" role="status" style="white-space:pre-line"></p></div>
@@ -238,7 +238,7 @@ const $=id=>document.getElementById(id), live=!!firebaseConfig.apiKey;
 // in-app popup, used instead of the browser's alert, confirm and prompt
 function popup(msg,{cancel,input,ok='OK',value=''}={}){return new Promise(done=>{const d=$('pop');$('popMsg').textContent=msg;$('popOk').textContent=ok;$('popNo').hidden=!(cancel||input);$('popIn').hidden=!input;$('popIn').value=value;$('popIn').setAttribute('aria-label',msg);d.returnValue='';
  d.onclose=()=>done(d.returnValue==='ok'?(input?$('popIn').value:true):false);d.showModal();(input?$('popIn'):$('popOk')).focus()})}
-let auth,db,teacher,me,key,cur,data,timer,dirty=false,isAdmin=false,forced=false;
+let auth,db,teacher,me,key,cur,data,timer,dirty=false,isAdmin=false,forced=false,viewer=false;
 if(live){firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore()}else $('demo').hidden=false;
 const opts=(el,a)=>a.forEach(v=>el.add(new Option(v)));
 // grades 4 to 6 have sections A to L; grades 7 to 12 also have A to L. Systems apply from grade 9.
@@ -460,7 +460,7 @@ async function openHome(){from='home';show('home');const t=$('mine'),msg=$('home
  catch(e){msg.textContent='Could not load your classes. Check your connection and try again.'}}
 
 // ===== log in, log out, passwords =====
-async function enter(){$('who').hidden=false;$('who').querySelector('span').textContent=teacher;$('manage').hidden=!isAdmin;if(isAdmin)await openAdmin();else await openHome();offerTutorial()}
+async function enter(){viewer=me?.email!==ADMIN.email&&me?.viewer===true;if(viewer)isAdmin=true;$('who').hidden=false;$('who').querySelector('span').textContent=teacher;$('manage').hidden=!isAdmin;if(isAdmin)await openAdmin();else await openHome();offerTutorial()}
 // ===== tutorial video: change TUTORIAL to use a new one (the popup then shows again) =====
 const TUTORIAL='https://mega.nz/file/a3AHiASC#26K6EA8iDrN36WvM8JA-fRSvs6tfXN9hTjni6lDqbAc';
 const tutKey=()=>'tutorial:'+teacher+':'+TUTORIAL;
@@ -678,7 +678,7 @@ function drawStats(){const a=stats(data);$('stats').textContent=a?`Class statist
 const ABSENT_KEYS=['cw','hw','ts','qz','pj','ex'];
 const isAbsent=s=>/^a$/i.test(s.raw)&&ABSENT_KEYS.every(k=>/^a$/i.test(s.m[k]));
 function toggleAbsent(s){if(isAbsent(s)){s.raw='';ABSENT_KEYS.forEach(k=>delete s.m[k])}else{s.raw='A';ABSENT_KEYS.forEach(k=>s.m[k]='A')}}
-const locked=()=>!isAdmin&&lockOn(cur?.x); // teachers cannot change marks in a session the admin has locked
+const locked=()=>viewer||!isAdmin&&lockOn(cur?.x); // teachers cannot change marks in a session the admin has locked
 
 function render(){const head=$('tb').tHead,b=$('tb').tBodies[0];head.textContent=b.textContent='';const m=missing(),lock=locked();$('need').textContent=m?'Still needed: '+m:'';
  const hr=head.insertRow(),th=(t,cl)=>{const h=hr.appendChild(document.createElement('th'));h.textContent=t;h.className=cl||''},n=v=>v>0?v:'?';
@@ -1124,7 +1124,7 @@ gLoad=async()=>{const ok=await gLoad0();if(!ok)return ok;let changed=false;
  // drop Grade 3 everywhere, and add the Term 1 exam dates once
  Object.values(G.dates).forEach(day=>{if(day['3']){delete day['3'];changed=true}});
  if(!G.seeded){Object.keys(PLAN).forEach(d=>G.dates[d]=G.dates[d]||{});G.seeded=true;changed=true}
- hLast=hNow();if(changed&&isAdmin)await gSave0();return ok};
+ hLast=hNow();if(changed&&isAdmin&&!viewer)await gSave0();return ok};
 gSave=()=>{if(!hBusy&&hLast&&hSig()!==hLast.sig){hist.push(hLast);hist=hist.slice(-20)}hLast=hNow();hShow();return gSave0()};
 $('bUndo').textContent='↶ Undo last change';$('paneG').prepend($('bUndo'));hShow();
 $('bUndo').onclick=async()=>{const prev=hist[hist.length-1];if(!prev||!await popup('Undo the last change to the exam groups?',{cancel:true,ok:'Undo'}))return;
@@ -1153,4 +1153,24 @@ $('fPdf').onclick=()=>{const rows=teachers.filter(t=>!fSkip.has(t.email)).map(t=
  el(page,'p',"Grading days include exams of the teacher's own classes, group marking and final checks.").style.fontSize='10px';
  el(page,'div',`Head of Department (${ADMIN.name}): ______________________`,'fr-sign');
  document.body.classList.add('p-groups');addEventListener('afterprint',()=>document.body.classList.remove('p-groups'),{once:true});setTimeout(print,200)};
+
+// ===== viewer only accounts (the Firestore rules enforce this; here we only tidy the screen) =====
+function vDraw(){const s=$('vWho'),keep=s.value;s.length=0;s.add(new Option('Choose',''));const others=teachers.filter(t=>t.email!==ADMIN.email);
+ others.forEach(t=>s.add(new Option(t.name+(t.viewer?' (viewer)':''),t.email)));s.value=keep;
+ $('vList').textContent='Viewers: '+(others.filter(t=>t.viewer).map(t=>t.name).join(', ')||'none')}
+const drawTeachers0=drawTeachers;drawTeachers=()=>{drawTeachers0();vDraw()};
+$('vSet').onclick=async()=>{const t=teachers.find(y=>y.email===$('vWho').value);if(!t)return popup('Choose a person first.');
+ if(!await popup(t.viewer?`Remove viewer access from ${t.name}? They go back to a normal teacher account.`:`Make ${t.name} a viewer? They will see all marks and teacher details, and cannot edit anything, including their own classes.`,{cancel:true,ok:'Confirm'}))return;
+ try{await putTeacher({email:t.email,viewer:!t.viewer});await loadTeachers()}catch(e){popup('Not saved. Check your connection and try again.')}};
+const add0=$('addT').onclick;$('addT').onclick=async e=>{const mail=$('nMail').value.trim().toLowerCase(),v=$('nView').checked;await add0(e);if(!v)return;
+ await loadTeachers();const t=teachers.find(y=>y.email.toLowerCase()===mail);if(!t||t.email===ADMIN.email)return;await putTeacher({email:t.email,viewer:true});$('nView').checked=false;await loadTeachers()};
+// block every save for a viewer
+const ro=f=>(...a)=>viewer?Promise.resolve(true):f(...a);
+putSheet=ro(putSheet);putTeacher=ro(putTeacher);putLocks=ro(putLocks);gSave=ro(gSave);
+// only looking, moving around and exporting stay switched on
+const vOk=e=>e.closest('header:not(#mineBtn),#pwd,#pop,#planDlg,#tutAsk,#tutPlay')&&e.id!=='mineBtn'||/^(tab[CTMG]|back|open|grade|sec|sys|exam|fx|fs|find|qFind|gDate|gGrade|uExam|uScope|uRun|uPrint|uCsv|uMsg|gPdf1|gPdfAll|fAll|fPdf|pw1|pw2|csv|planBtn)$/.test(e.id)||!!e.closest('#fPick')||/^(View marks|Open|Close)$/.test(e.textContent);
+function vLock(){if(!viewer)return;document.querySelectorAll('button,input,select,textarea').forEach(e=>{if(!e.disabled&&!vOk(e))e.disabled=true});
+ const w=$('who').querySelector('span');if(!w.textContent.endsWith('(view only)'))w.textContent+=' (view only)';if($('mineBtn')&&!$('mineBtn').hidden)$('mineBtn').hidden=true}
+new MutationObserver(vLock).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['disabled','hidden']});
+const forget0=forget;forget=async()=>{await forget0();if(viewer)location.reload()};
 </script></body></html>
