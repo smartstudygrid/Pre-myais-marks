@@ -1071,13 +1071,13 @@ $('uMsg').onclick=async()=>{const p=U.rows.filter(r=>!r[8].startsWith('Uploaded'
 
 // ===== grade leaders and bulk grading groups =====
 const B_NUMS=[4,5,6,7,8,9,10,11,12];
-function bLeader(g){return G.leaders?.[gNum(g)]||''}
+function bLeader(g){return G.leaders?.[g]||''}
 function bCount(m,role){return Object.values(G.dates||{}).reduce((n,day)=>n+Object.values(day).reduce((k,x)=>k+Object.values(x[role]||{}).filter(a=>(a||[]).includes(m)).length,0),0)}
 function bDraw(){const box=$('bLead');box.textContent='';
- B_NUMS.forEach(n=>{const l=box.appendChild(document.createElement('label'));l.append('Grade '+n);const s=l.appendChild(document.createElement('select'));s.add(new Option('Choose',''));
+ G_ALL.filter(n=>gNum(n)>3).forEach(n=>{const l=box.appendChild(document.createElement('label'));l.append('Grade '+n);const s=l.appendChild(document.createElement('select'));s.add(new Option('Choose',''));
   teachers.forEach(t=>s.add(new Option(t.name,t.email)));s.value=G.leaders?.[n]||'';
   s.onchange=()=>{G.leaders=G.leaders||{};G.leaders[n]=s.value;
-   Object.values(G.dates).forEach(day=>Object.entries(day).forEach(([g,x])=>{if(gNum(g)!==n)return;x.final=s.value;delete x.finalizedAt;
+   Object.values(G.dates).forEach(day=>Object.entries(day).forEach(([g,x])=>{if(g!==n)return;x.final=s.value;delete x.finalizedAt;
     if(s.value)['sections','mods'].forEach(r=>Object.keys(x[r]||{}).forEach(k=>x[r][k]=(x[r][k]||[]).filter(m=>m!==s.value)))}));
    gDraw(true);gSave()}});
  if(!$('bGrades').children.length)B_NUMS.forEach(n=>{const l=$('bGrades').appendChild(document.createElement('label')),c=l.appendChild(document.createElement('input'));c.type='checkbox';c.value=n;l.append('Grade '+n)})}
