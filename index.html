@@ -102,6 +102,7 @@ body:has(#cls:not([hidden])) main{flex:1;min-height:0;width:100%;margin:12px aut
 <div class="box"><h3 style="margin-top:0">Grading and moderation</h3><div class="wrap"><table id="gTable"></table></div><p><button id="gSec" class="alt">Add section</button></p><p id="gDueNote" style="font-weight:600"></p><p id="gWarn" role="status" style="color:#a40000;font-weight:600;white-space:pre-line"></p>
 <label style="display:block">Instructions on the PDF<textarea id="gNote" rows="2" style="width:100%;font:inherit"></textarea></label>
 <div class="gbar"><button id="gPdf1">PDF: this grade</button><button id="gPdfAll">PDF: all grades on this date</button><span id="gStat" role="status"></span></div></div></div>
+<div class="box"><h3 style="margin-top:0">Marks upload report</h3><p class="hint">Checks whether exam marks (and Writing, where used) are in Pre-Myais-Marks. It cannot see Myais.</p><div class="gbar"><label>Assessment<select id="uExam"></select></label><label>Dates<select id="uScope"><option value="one">Selected exam date</option><option value="all">All exam dates</option></select></label><button id="uRun">Check now</button><button id="uPrint" class="alt" disabled>Print / PDF</button><button id="uCsv" class="alt" disabled>Download CSV</button><button id="uMsg" class="alt" disabled>Copy reminder</button></div><p id="uSum" role="status" style="font-weight:600"></p><div class="wrap"><table id="uTable"></table></div></div>
 <div class="box"><h3 style="margin-top:0">Duty days</h3><div class="wrap"><table id="gFair"></table></div></div></div>
 <div id="paneT" hidden><div class="box"><h2 id="countT">Teachers</h2><input id="find" placeholder="Search by name or email" aria-label="Search teachers" style="margin-bottom:10px;width:100%"><div class="wrap"><table><tbody id="list"></tbody></table></div></div><div class="box"><h2>Add one teacher</h2><div class="row"><input id="nName" placeholder="Name" aria-label="Name"><input id="nMail" placeholder="School email" aria-label="School email"><input id="nPass" placeholder="Password" aria-label="Password"><button id="addT">Add teacher</button></div></div>
 <div class="box"><h2>Add many teachers</h2><p>One per line: Name, email, password.</p><p><button id="sample" class="alt">Download sample template</button></p><label>Upload filled template (.csv)<input id="tfile" type="file" accept=".csv,.txt,.tsv"></label>
@@ -173,14 +174,19 @@ function download(name,text,type){const a=document.createElement('a');a.href=URL
 
 // ===== storage =====
 const stored=()=>JSON.parse(localStorage.getItem('teachers'))||[];
-async function getSheet(k){return prepare(k,live?(await db.collection('marks').doc(k).get()).data():JSON.parse(localStorage.getItem(k)))}
+const legacyKey=k=>k.replace(/_11I-American$/,'_11I-British');
+async function rawSheet(k){return live?(await db.collection('marks').doc(k).get()).data():JSON.parse(localStorage.getItem(k))}
+async function getSheet(k){let d=await rawSheet(k);if(!d){const l=legacyKey(k);if(l!==k)d=await rawSheet(l)}return prepare(k,d)}
 async function putSheet(k,d){if(live)await db.collection('marks').doc(k).set(d);else localStorage.setItem(k,JSON.stringify(d))}
-async function allSheets(){const all=live?(await db.collection('marks').get()).docs.map(d=>[d.id,d.data()]):Object.keys(localStorage).filter(k=>/^\d{4}-\d{4}_/.test(k)).map(k=>[k,JSON.parse(localStorage.getItem(k))]);return all.map(([k,d])=>[k,prepare(k,d)])}
+async function allSheets(){let all=live?(await db.collection('marks').get()).docs.map(d=>[d.id,d.data()]):Object.keys(localStorage).filter(k=>/^\d{4}-\d{4}_/.test(k)).map(k=>[k,JSON.parse(localStorage.getItem(k))]);const legacy=k=>k.replace(/_11I-British$/,'_11I-American'),have=new Set(all.map(([k])=>k));all=all.filter(([k])=>!k.endsWith('_11I-British')||!have.has(legacy(k)));return all.map(([k,d])=>{const c=legacy(k);return[c,prepare(c,d)]})}
 // ===== marks setup made by the admin =====
 // Saved as a list of changes for each "grade|assessment". A sheet takes each change once, when it is read.
 let setup={};
 async function loadSetup(){try{setup=(live?(await db.collection('setup').doc(YEAR).get()).data():JSON.parse(localStorage.getItem('setup:'+YEAR)))||{}}catch(e){setup={}}}
-const groupOf=c=>parseInt(c)+(parseInt(c)>8?' '+c.split(' ')[1]:'');
+const is11I=c=>/^11I(?:\s|$)/.test(c); // section 11I is American stream
+const normClass=c=>is11I(c)?'11I American':c;
+const streamOf=c=>parseInt(c)<9?'middle':is11I(c)?'American':c.split(' ')[1];
+const groupOf=c=>{const n=normClass(c),g=parseInt(n);return g+(g>8?' '+n.split(' ')[1]:'')};
 function setPath(d,path,v){const [a,b]=path.split('.');if(b)d[a]={...d[a],[b]:v};else d[a]=v}
 function prepare(k,d){if(!d)return d;const x=EXAMS.find(e=>k.startsWith(keyOf('',e)));if(!x)return d;const c=k.slice(keyOf('',x).length).replace('-',' ');
  const list=(setup[groupOf(c)+'|'+x]||[]).filter(n=>n.t>(d.setupAt||0));if(!list.length)return d;
@@ -192,7 +198,7 @@ async function putTeacher(t){if(live)await db.collection('teachers').doc(t.email
 // ===== teachers =====
 let teachers=[];
 const ownerOf=c=>teachers.find(t=>t.classes?.includes(c));
-async function loadTeachers(){teachers=(live?(await db.collection('teachers').get()).docs.map(d=>d.data()):stored());const own={...teachers.find(t=>t.email===ADMIN.email),...ADMIN};teachers=[own,...teachers.filter(t=>t.email!==ADMIN.email).sort((a,b)=>a.name.localeCompare(b.name))];drawTeachers()}
+async function loadTeachers(){teachers=(live?(await db.collection('teachers').get()).docs.map(d=>d.data()):stored());teachers.forEach(t=>{if(t.classes)t.classes=t.classes.map(normClass)});const own={...teachers.find(t=>t.email===ADMIN.email),...ADMIN};teachers=[own,...teachers.filter(t=>t.email!==ADMIN.email).sort((a,b)=>a.name.localeCompare(b.name))];drawTeachers()}
 async function maker(){const a=(firebase.apps.find(x=>x.name==='maker')||firebase.initializeApp(firebaseConfig,'maker')).auth();await a.setPersistence('none');return a}
 function drawTeachers(){const q=$('find').value.trim().toLowerCase();$('list').textContent='';$('countT').textContent=`Teachers (${teachers.length})`;
  teachers.filter(t=>(t.name+t.email).toLowerCase().includes(q)).forEach(t=>{const r=$('list').insertRow();button(r.insertCell(),t.name,()=>assignTo(t.email)).className='link';r.insertCell().textContent=t.email;r.insertCell().textContent=[...(t.classes||[])].sort(byClass).join(', ')||'No classes';const c=r.insertCell();
@@ -217,7 +223,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#qWrap'))$('qList').
 // ===== assigning classes (one teacher per class) =====
 let aMail;
 async function assignTo(email){aMail=email;sheets=Object.fromEntries(await allSheets());drawAssign();$('assign').showModal()}
-const className=sec=>{const g=$('aGrade').value;return g+sec+(g>8?' '+$('aSys').value:'')};
+const className=sec=>{const g=$('aGrade').value;return g+sec+(g>8?' '+(+g===11&&sec==='I'?'American':$('aSys').value):'')};
 function drawAssign(){const t=teachers.find(y=>y.email===aMail),list=[...(t.classes||[])].sort(byClass),table=$('aList'),counts=[0,0,0,0];$('aTitle').textContent=t.name+': classes and progress';table.textContent='';
  if(list.length)headRow(table,['Class',...EXAMS,'']);
  list.forEach(c=>{const r=table.insertRow();r.insertCell().textContent=c;
@@ -350,7 +356,7 @@ $('mApply').onclick=async()=>{const v=changes(),list=combos();if(typeof v==='str
 let from='home';
 async function openHome(){from='home';show('home');const t=$('mine'),msg=$('homeMsg');t.textContent='';msg.textContent='Loading…';
  try{await loadSetup();const rec=live?(await db.collection('teachers').doc(me.email).get()).data():stored().find(y=>y.email===me.email);me=isAdmin?{...rec,...ADMIN}:rec;
-  const list=[...(me.classes||[])].sort(byClass);
+  const list=[...new Set((me.classes||[]).map(normClass))].sort(byClass);
   const got=await Promise.all(list.map(c=>Promise.all(EXAMS.map(x=>getSheet(keyOf(c,x))))));
   t.textContent='';msg.textContent=list.length?'Choose an assessment to open it.':'No classes are assigned to you yet. Ask the Head of Department.';if(!list.length)return;
   headRow(t,['Class',...EXAMS]);
@@ -436,7 +442,7 @@ async function openClass(c,x){const k=keyOf(c,x);let d;await loadSetup();
  const owner=isAdmin?ownerOf(c)?.name:teacher;
  $('title').textContent=`Class ${c}: ${x} marks`;$('meta').textContent=`Academic year ${YEAR} · Teacher: ${owner||data.owner||'Not assigned'}`;
  $('round').value=data.round;$('file').value='';settings();render();show('cls')}
-$('open').onclick=()=>{const g=$('grade').value;openClass(g+$('sec').value+(g>8?' '+$('sys').value:''),$('exam').value)};
+$('open').onclick=()=>{const g=$('grade').value,s=$('sec').value;openClass(g+s+(g>8?' '+(+g===11&&s==='I'?'American':$('sys').value):''),$('exam').value)};
 $('back').onclick=async()=>{await save();if(dirty)return;if(isAdmin&&from==='admin')await openAdmin();else await openHome()};
 $('mineBtn').onclick=async()=>{await save();if(!dirty)await openHome()};
 $('submit').onclick=async()=>{const m=missing('full');if(m)return popup('Enter these first: '+m);if(!data.students.length)return popup('Add students first.');
@@ -611,10 +617,11 @@ function render(){const head=$('tb').tHead,b=$('tb').tBodies[0];head.textContent
 // school weightings by stream; Qtr sheets are Quarters 1 and 3, Exam sheets are Quarters 2 and 4
 const POLICY={middle:[{cw:6,hw:3,qz:5,exam:6},{cw:6,hw:3,qz:6,pj:5,exam:10}],
  British:[{cw:6,hw:4,exam:10},{cw:6,hw:4,qz:10,exam:10}],American:[{cw:6,hw:4,exam:10},{cw:6,hw:3,qz:6,pj:5,exam:10}]};
-function applyPolicy(data,c,x){if(data.policy||(data.students||[]).some(s=>(s.raw??'')!==''||Object.values(s.m||{}).some(v=>v!=='')))return; // sheets with marks stay as they are
- const stream=parseInt(c)<9?'middle':c.split(' ')[1],p=POLICY[stream]?.[/qtr/i.test(x)?0:1];if(!p)return;
+function applyPolicy(data,c,x){const stream=streamOf(c),p=POLICY[stream]?.[/qtr/i.test(x)?0:1];if(!p)return;
+ const started=(data.students||[]).some(s=>(s.raw??'')!==''||Object.values(s.m||{}).some(v=>v!=='')); // sheets with marks stay as they are
+ if(started||(data.policy&&!(is11I(c)&&data.policyStream!=='American')))return; // sheets with marks stay as they are; an empty sheet saved under the old 11I British policy moves to American
  data.cols={...data.cols,cw:p.cw,hw:p.hw};data.on={ex:true,ts:false,qz:!!p.qz,pj:!!p.pj};if(p.qz)data.cols.qz=p.qz;if(p.pj)data.cols.pj=p.pj;
- data.exOf=p.exam;data.wOf=10;if(stream==='American'&&!(data.max>0))data.max=10;data.policy=true}
+ data.exOf=p.exam;data.wOf=10;if(stream==='American'&&!(data.max>0))data.max=10;data.policy=true;data.policyStream=stream}
 const exName=()=>/qtr/i.test(cur?.x)?'Mid-Term':'Final';
 function settings(){data.cols=data.cols||{};data.on=data.on||{ex:true};data.wOf=data.wOf??10;data.exOf=data.exOf??10;const box=$('comps');box.textContent='';let g;
  const group=t=>{g=box.appendChild(document.createElement('div'));g.className='grp';g.appendChild(document.createElement('b')).textContent=t};
@@ -737,4 +744,38 @@ function gPrint(grades){const d=$('gDate').value;let box=$('gPrint');if(!box){bo
 const gFilled=g=>{const x=G.dates[$('gDate').value]?.[g];return!!x&&Object.values(x.sections).some(a=>a.length)};
 $('gPdf1').onclick=()=>{const g=$('gGrade').value;gFilled(g)?gPrint([g]):popup('Tick teachers for this grade first.')};
 $('gPdfAll').onclick=()=>{const list=[...$('gGrade').options].map(o=>o.value).filter(gFilled);list.length?gPrint(list):popup('No grade has teachers on this date yet.')};
+
+// ===== marks upload report for the exam groups =====
+const U_HEAD=['Exam date','Class','Grading group','Final check','Exam marks in','Submitted','Due','Status'];
+let U=null;
+EXAMS.forEach(x=>$('uExam').add(new Option(x,x)));$('uExam').value=EXAMS[1];
+function uCount(d){if(!d)return[0,0];return using(d,()=>{const has=v=>v!==undefined&&v!=='',list=data.students;
+ return[list.filter(s=>(!data.noW||data.on.ex)&&(data.noW||(has(s.raw)&&writing(s)!==null))&&(!data.on.ex||(has(s.m.ex)&&(/^a$/i.test(s.m.ex)||+s.m.ex>=0&&!(+s.m.ex>+data.cols.ex))))).length,list.length]})}
+function uState(n,total,sub,due){const today=new Date().toLocaleDateString('en-CA'),full=total>0&&n===total;
+ if(full&&sub)return sub>due?'Uploaded late':'Uploaded';
+ const s=sub?'Submitted with gaps':full?'Entered, not submitted':n?'Partly entered':'Not uploaded';return today>due?'Overdue: '+s.toLowerCase():s}
+function uClear(){U=null;$('uTable').textContent='';$('uSum').textContent='';['uPrint','uCsv','uMsg'].forEach(i=>$(i).disabled=true)}
+$('uExam').onchange=$('uScope').onchange=uClear;$('gDate').addEventListener('change',uClear);
+$('uRun').onclick=async()=>{uClear();$('uSum').textContent='Checking…';let sheets;
+ try{await loadSetup();await loadTeachers();if(!await gLoad())return uClear();sheets=Object.fromEntries(await allSheets())}catch(e){uClear();return popup('Could not read the marks. Check your connection and try again.')}
+ const x=$('uExam').value,dates=$('uScope').value==='all'?Object.keys(G.dates).sort():[$('gDate').value].filter(Boolean),rows=[];
+ dates.forEach(d=>[...new Set([...(PLAN[d]||[]),...Object.keys(G.dates[d]||{})])].forEach(g=>{const grp=G.dates[d]?.[g],pre=keyOf('',x);
+  const saved=Object.keys(sheets).filter(k=>k.startsWith(pre)).map(k=>k.slice(pre.length).replace('-',' ')).filter(c=>groupOf(c)===g);
+  [...new Set([...gClasses(g),...Object.keys(grp?.sections||{}),...saved])].sort(byClass).forEach(c=>{const sh=sheets[keyOf(c,x)],[n,total]=uCount(sh),due=gDue(d),sub=sh?.submitted?new Date(sh.submitted).toLocaleDateString('en-CA'):'';
+   const who=grp?.sections[c]||[];
+   rows.push([gDay(d),c,who.map(gName).join(', ')||'Not set',grp?.final?gName(grp.final):'Not set',total?`${n} / ${total}`:'No students',sub?gDay(sub):'No',gDay(due),uState(n,total,sub,due)])})}));
+ if(!rows.length)return $('uSum').textContent='No classes found. Add an exam date and assign classes first.';
+ const ok=rows.filter(r=>r[7].startsWith('Uploaded')).length;
+ U={x,rows,sum:`${x}: ${ok} of ${rows.length} classes uploaded, ${rows.length-ok} pending. Checked ${new Date().toLocaleString('en-GB')}.`};
+ $('uSum').textContent=U.sum;uFill($('uTable'));['uPrint','uCsv','uMsg'].forEach(i=>$(i).disabled=false)};
+function uFill(t){const h=t.insertRow();U_HEAD.forEach(v=>h.appendChild(document.createElement('th')).textContent=v);
+ U.rows.forEach(row=>{const r=t.insertRow();row.forEach(v=>r.insertCell().textContent=v);const c=r.cells[7];c.style.fontWeight='700';c.style.color=c.textContent.startsWith('Uploaded')?'#0a6b2d':c.textContent.startsWith('Overdue')?'#a40000':'#8a5a00'})}
+$('uCsv').onclick=()=>download(`upload_report_${new Date().toLocaleDateString('en-CA')}.csv`,'\ufeff'+[U_HEAD,...U.rows].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\r\n'),'text/csv');
+$('uPrint').onclick=()=>{let box=$('gPrint');if(!box){box=document.body.appendChild(document.createElement('div'));box.id='gPrint'}box.textContent='';
+ const el=(tag,text)=>{const e=box.appendChild(document.createElement(tag));if(text)e.textContent=text;return e};
+ el('h2','Al Rowad International School');el('h3','Exam marks upload report');el('p',U.sum);const t=el('table');t.style.fontSize='11px';uFill(t);el('p',`Head of Department (${ADMIN.name}): ______________`);
+ document.body.classList.add('p-groups');addEventListener('afterprint',()=>document.body.classList.remove('p-groups'),{once:true});setTimeout(print,100)};
+$('uMsg').onclick=async()=>{const p=U.rows.filter(r=>!r[7].startsWith('Uploaded'));if(!p.length)return popup('Nothing is pending.');
+ const text=`Dear team,\n\nThe following ${U.x} marks are still pending in Pre-Myais-Marks:\n\n`+p.map(r=>`• ${r[1]} (exam ${r[0]}): ${r[7]}, due ${r[6]}. Grading: ${r[2]}. Final check: ${r[3]}.`).join('\n')+'\n\nPlease complete and submit them. Thank you.';
+ try{await navigator.clipboard.writeText(text);popup('Reminder copied. Paste it into your email or chat.')}catch(e){download('reminder.txt',text,'text/plain')}};
 </script></body></html>
