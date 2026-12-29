@@ -128,6 +128,7 @@ main>section:not([hidden]){animation:pageIn .3s cubic-bezier(.2,.75,.25,1) both}
 dialog[open]{animation:popIn .18s ease-out both}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+#mBox>summary{display:inline-flex;align-items:center;gap:10px;list-style:none;background:var(--sun);color:#14213d;border:2px solid #14213d;border-radius:8px;padding:11px 18px;font-size:1.05rem;box-shadow:0 3px 0 #14213d55;user-select:none}#mBox>summary::-webkit-details-marker{display:none}#mBox>summary::after{content:"▼";font-size:.75em}#mBox[open]>summary{background:var(--navy);color:#fff;margin-bottom:12px}#mBox[open]>summary::after{content:"▲"}#mBox>summary:hover{filter:brightness(1.07)}#mBox>summary:focus-visible{outline:3px solid var(--navy);outline-offset:3px}#home #mBox{margin-top:18px}
 #paneG summary{font-weight:700;font-size:1.1em;cursor:pointer}.gtag{margin:2px 4px 2px 0;padding:3px 9px;border-radius:14px;font-size:.9em}.gadd{width:auto;display:inline-block;margin:2px 0}#bOver tr[tabindex]{cursor:pointer}#bOver tr[aria-current]{background:#e8eefc}
 .fr{font-family:Inter,Arial,sans-serif;color:#17213a;-webkit-print-color-adjust:exact;print-color-adjust:exact}.fr-head{display:flex;align-items:center;gap:14px;background:#1b3f94;color:#fff;padding:14px 18px;border-radius:10px}.fr-head img{width:58px;background:#fff;border-radius:8px;padding:4px}.fr-head h1{margin:0;font-size:21px;color:#fff}.fr-head p{margin:3px 0 0;font-size:12px}.fr-cards{display:flex;gap:10px;margin:12px 0}.fr-cards div{flex:1;border:1px solid #d5dcef;border-top:4px solid #c9a227;border-radius:8px;padding:8px;text-align:center;font-size:11px}.fr-cards b{display:block;font-size:22px;color:#1b3f94}.fr table{width:100%;border-collapse:collapse;font-size:11px}.fr th{background:#1b3f94;color:#fff;padding:7px;text-align:left;border:0}.fr td{padding:6px 7px;border:0;border-bottom:1px solid #dde2ee}.fr tbody tr:nth-child(even){background:#f3f5fb}.fr tr{break-inside:avoid}.fr-bar{height:7px;border-radius:4px;background:#c9a227;margin-top:3px}.fr-sign{margin-top:34px;font-size:12px}
 .mlist h3.mg{color:#1b3f94;border-bottom:3px solid #c9a227;padding-bottom:3px;break-after:avoid}.mlist h3.mg~h3.mg{break-before:page}.mlist h4{margin:10px 0 4px;break-after:avoid}
@@ -151,7 +152,7 @@ dialog[open]{animation:popIn .18s ease-out both}
 
 <section id="admin" hidden>
 <div class="box"><button id="tabC">Dashboard</button> <button id="tabT" class="alt">Teachers</button> <button id="tabM" class="alt">Marks setup</button> <button id="tabG" class="alt">Exam groups</button> <span id="qWrap"><input id="qFind" type="search" autocomplete="off" placeholder="🔍 Find a teacher…" aria-label="Find a teacher"><span id="qList" hidden></span></span> <button id="done" class="alt" style="float:right">Open any class</button></div>
-<div class="box" id="paneC"><details id="mBox" style="margin-bottom:14px"><summary style="font-weight:700;cursor:pointer">Absent and missing marks list</summary><div class="gbar"><label>Assessment<select id="mExam"></select></label><label>Grade<select id="mGrade"><option value="">All grades</option></select></label><label>Show<select id="mShow"><option value="a">Absent only</option><option value="n">No mark entered only</option><option value="an" selected>Absent and no mark</option></select></label></div><div id="mItems" class="gchips"></div><p><button id="mRun" type="button">Show list</button> <button id="mPdf" type="button" class="alt" disabled>Download PDF</button> <button id="mCsv" type="button" class="alt" disabled>Download CSV</button></p><p id="mSum" role="status" style="font-weight:600;white-space:pre-line"></p><div id="mOut" class="wrap"></div></details><div id="lockBox" role="group" aria-labelledby="lockTitle"><div class="lockhead"><h3 id="lockTitle">Marks entry for teachers</h3><span id="lockMsg" role="status"></span></div><p class="hint">Ticked assessments are locked: teachers can view them but cannot enter or change marks. Untick the assessment teachers are working on now so they can use it.</p><div id="lockList"></div><p><button id="lockAll" class="alt" type="button">Lock all assessments</button></p></div><h2>Completion dashboard</h2><label>Assessment<select id="fx"></select></label><label>Status<select id="fs"><option value="">All</option></select></label><p id="sumC" role="status"></p><div class="wrap"><table id="dash"></table></div>
+<div class="box" id="paneC"><details id="mBox" style="margin-bottom:14px"><summary style="font-weight:700;cursor:pointer">📋 Absent and missing marks list</summary><div class="gbar"><label>Assessment<select id="mExam"></select></label><label>Grade<select id="mGrade"><option value="">All grades</option></select></label><label>Show<select id="mShow"><option value="a">Absent only</option><option value="n">No mark entered only</option><option value="an" selected>Absent and no mark</option></select></label></div><div id="mItems" class="gchips"></div><p><button id="mRun" type="button">Show list</button> <button id="mPdf" type="button" class="alt" disabled>Download PDF</button> <button id="mCsv" type="button" class="alt" disabled>Download CSV</button></p><p id="mSum" role="status" style="font-weight:600;white-space:pre-line"></p><div id="mOut" class="wrap"></div></details><div id="lockBox" role="group" aria-labelledby="lockTitle"><div class="lockhead"><h3 id="lockTitle">Marks entry for teachers</h3><span id="lockMsg" role="status"></span></div><p class="hint">Ticked assessments are locked: teachers can view them but cannot enter or change marks. Untick the assessment teachers are working on now so they can use it.</p><div id="lockList"></div><p><button id="lockAll" class="alt" type="button">Lock all assessments</button></p></div><h2>Completion dashboard</h2><label>Assessment<select id="fx"></select></label><label>Status<select id="fs"><option value="">All</option></select></label><p id="sumC" role="status"></p><div class="wrap"><table id="dash"></table></div>
 <p><button id="backup">Back up all marks</button> <label class="show" style="display:block;margin-top:10px">Restore from a backup file<input id="rfile" type="file" accept=".json"></label></p></div>
 <div id="paneM" class="box" hidden><h2 style="margin-top:0">Marks setup</h2>
 <h3>1. Which assessments?</h3><div id="mExams" class="ticks"></div>
@@ -297,16 +298,26 @@ let teachers=[];
 const ownerOf=c=>teachers.find(t=>t.classes?.includes(c));
 async function loadTeachers(){teachers=(live?(await db.collection('teachers').get()).docs.map(d=>d.data()):stored());teachers.forEach(t=>{if(t.classes)t.classes=t.classes.map(normClass)});const own={...teachers.find(t=>t.email===ADMIN.email),...ADMIN};teachers=[own,...teachers.filter(t=>t.email!==ADMIN.email).sort((a,b)=>a.name.localeCompare(b.name))];drawTeachers()}
 async function maker(){const a=(firebase.apps.find(x=>x.name==='maker')||firebase.initializeApp(firebaseConfig,'maker')).auth();await a.setPersistence('none');return a}
+// The teacher keeps typing their school email. "logins" says which Firebase account it uses now, "aliases" points back.
+let signedAs='';
+async function loginFor(email){try{return(await db.collection('logins').doc(email).get()).data()?.login||email}catch(e){return email}}
+async function emailFor(login){try{return(await db.collection('aliases').doc(login).get()).data()?.email||login}catch(e){return login}}
+async function resetPassword(t,password){const [name,domain]=t.email.split('@'),login=`${name}+r${Date.now().toString(36)}@${domain}`;
+ const a=await maker();await a.createUserWithEmailAndPassword(login,key6(password));await a.signOut();
+ const b=db.batch(),doc=(c,id)=>db.collection(c).doc(id);
+ b.set(doc('aliases',login),{email:t.email});b.set(doc('logins',t.email),{login});b.set(doc('teachers',t.email),{login,mustChange:true},{merge:true});
+ if(t.login)b.delete(doc('aliases',t.login));await b.commit();await loadTeachers()}
 function drawTeachers(){const q=$('find').value.trim().toLowerCase();$('list').textContent='';$('countT').textContent=`Teachers (${teachers.length})`;
  teachers.filter(t=>(t.name+t.email).toLowerCase().includes(q)).forEach(t=>{const r=$('list').insertRow();button(r.insertCell(),t.name,()=>assignTo(t.email)).className='link';r.insertCell().textContent=t.email;r.insertCell().textContent=[...(t.classes||[])].sort(byClass).join(', ')||'No classes';const c=r.insertCell();
   button(c,'Classes and progress',()=>assignTo(t.email));
   if(t.email===ADMIN.email)return;
   button(c,'Edit name',async()=>{const n=await popup('New name for '+t.email,{input:true,value:t.name,ok:'Save'});if(!n?.trim())return;await putTeacher({email:t.email,name:n.trim()});await loadTeachers()});
-  button(c,'Email reset link',async()=>{if(!live)return popup('Needs Firebase to be connected.');if(!await popup('Send a password reset email to '+t.email+'?',{cancel:true,ok:'Send'}))return;await auth.sendPasswordResetEmail(t.email);popup('Reset email requested for '+t.email+'.')});
-  button(c,'Set password',async()=>{if(!live)return popup('Needs Firebase to be connected.');const old=await popup('Current password of '+t.name,{input:true,ok:'Next'});if(!old)return;const n=await popup('Temporary password (6 characters or more). The teacher must change it at next login.',{input:true,ok:'Save'});if(!n)return;if(n.length<6)return popup('Use 6 characters or more.');
-   const a=await maker();await a.signInWithEmailAndPassword(t.email,key6(old));await a.currentUser.updatePassword(n);await a.signOut();await putTeacher({email:t.email,mustChange:true});popup('Password changed for '+t.name+'.')});
+  button(c,'Reset password',async()=>{if(!live)return popup('Needs Firebase to be connected.');
+   const p=(await popup('Temporary password for '+t.name+' (6 characters or more). They must change it at next login.',{input:true,ok:'Reset'}))||'';if(!p)return;if(p.length<6)return popup('Use 6 characters or more.');
+   await resetPassword(t,p);popup('Password reset. '+t.name+' logs in with '+t.email+' and the temporary password.')});
+  button(c,'Email reset link',async()=>{if(!live)return popup('Needs Firebase to be connected.');if(!await popup('Send a password reset email to '+t.email+'?',{cancel:true,ok:'Send'}))return;await auth.sendPasswordResetEmail(t.login||t.email);popup('Firebase was asked to send a reset email to '+(t.login||t.email)+'. If it does not arrive, check Junk, or use Reset password.')});
   button(c,'Remove',async()=>{if(!await popup('Remove access for '+t.name+'? Their saved marks are kept.',{cancel:true,ok:'Remove'}))return;
-   if(live)await db.collection('teachers').doc(t.email).delete();else localStorage.setItem('teachers',JSON.stringify(stored().filter(y=>y.email!==t.email)));await loadTeachers()})})}
+   if(live){const b=db.batch();b.delete(db.collection('teachers').doc(t.email));if(t.login){b.delete(db.collection('logins').doc(t.email));b.delete(db.collection('aliases').doc(t.login))}await b.commit()}else localStorage.setItem('teachers',JSON.stringify(stored().filter(y=>y.email!==t.email)));await loadTeachers()})})}
 $('find').oninput=drawTeachers;
 // quick search beside the admin tabs: pick a name to see that teacher's classes and progress
 function quickFind(){const q=$('qFind').value.trim().toLowerCase(),out=$('qList');out.textContent='';out.hidden=!q;if(!q)return;
@@ -384,7 +395,7 @@ $('rfile').onchange=async()=>{const f=$('rfile').files[0];if(!f)return;const tex
 
 const tab=c=>{const on=c===true?'C':c||'T';['C','T','M','G'].forEach(p=>{const pane=$('pane'+p),b=$('tab'+p),isOn=p===on;if(isOn&&!pane.hidden)replay(pane);pane.hidden=!isOn;b.className=isOn?'on':'alt';b.setAttribute('aria-current',isOn?'page':'false')});window.scrollTo({top:0,behavior:'smooth'})};
 $('tabC').onclick=()=>{tab(true);loadDash()};$('tabT').onclick=()=>tab('T');$('tabM').onclick=async()=>{tab('M');await loadSetup();resetSetup()};$('done').onclick=()=>show('pick');$('pickBack').onclick=()=>show('admin');
-const openAdmin=()=>{from='admin';tab(true);show('admin');return loadDash()};
+let openAdmin=()=>{from='admin';tab(true);show('admin');return loadDash()};
 $('manage').onclick=async()=>{await save();if(!dirty)await openAdmin()};
 
 // ===== admin: marks setup screen =====
@@ -479,8 +490,8 @@ $('tutClose').onclick=()=>$('tutPlay').close();
 $('tutPlay').onclose=()=>$('tutBox').replaceChildren(); // stops playback
 $('go').onclick=async()=>{const m=$('mail').value.trim().toLowerCase(),p=$('pw').value,say=t=>$('err').textContent=t;if(!m||!p)return say('Enter your email and password.');
  $('go').disabled=true;say('');
- try{if(live){await auth.setPersistence($('stay').checked?'local':'session');await auth.signInWithEmailAndPassword(m,key6(p))}
-  isAdmin=m===ADMIN.email;me=isAdmin?ADMIN:live?(await db.collection('teachers').doc(m).get()).data():stored().find(y=>y.email===m);if(!me)throw 0}
+ try{if(live){await auth.setPersistence($('stay').checked?'local':'session');signedAs=await loginFor(m);await auth.signInWithEmailAndPassword(signedAs,key6(p))}
+  isAdmin=m===ADMIN.email;me=isAdmin?ADMIN:live?(await db.collection('teachers').doc(m).get()).data():stored().find(y=>y.email===m);if(!me||(live&&!isAdmin&&(me.login||m)!==signedAs))throw 0}
  catch(x){if(live)await auth.signOut();$('go').disabled=false;return say('Could not log in. Check your email, password and internet connection.')}
  teacher=me.name;$('pw').value='';$('go').disabled=false;
  if(live&&!isAdmin&&me.mustChange!==false)return askPassword(true,p);
@@ -488,16 +499,16 @@ $('go').onclick=async()=>{const m=$('mail').value.trim().toLowerCase(),p=$('pw')
  await enter()};
 // ===== stay logged in =====
 async function resume(m){$('go').disabled=true;$('err').textContent='Signing you in…';
- try{const admin=m===ADMIN.email,who=admin?ADMIN:live?(await db.collection('teachers').doc(m).get()).data():stored().find(y=>y.email===m);
+ try{if(live){signedAs=m;m=await emailFor(m)}const admin=m===ADMIN.email,who=admin?ADMIN:live?(await db.collection('teachers').doc(m).get()).data():stored().find(y=>y.email===m);
   // removed accounts, and anyone still on a temporary password, go back to the login screen
-  if(!who||(live&&!admin&&who.mustChange!==false)){await forget();$('err').textContent=''}else{isAdmin=admin;me=who;teacher=who.name;$('err').textContent='';await enter()}}
+  if(!who||(live&&!admin&&(who.mustChange!==false||(who.login||m)!==signedAs))){await forget();$('err').textContent=''}else{isAdmin=admin;me=who;teacher=who.name;$('err').textContent='';await enter()}}
  catch(e){$('err').textContent='Could not sign you in automatically. Check your connection and log in.'}
  $('go').disabled=false}
 async function forget(){localStorage.removeItem('session');sessionStorage.removeItem('session');if(live)await auth.signOut()}
 if(live){let first=true;$('go').disabled=true;auth.onAuthStateChanged(u=>{
   if(first){first=false;$('go').disabled=false;if(u)resume(u.email)}
   // logged out, or a different account logged in, in another tab
-  else if(!$('who').hidden&&u?.email!==me.email)location.reload()})}
+  else if(!$('who').hidden&&u?.email!==signedAs)location.reload()})}
 else{const m=sessionStorage.getItem('session')||localStorage.getItem('session');if(m)resume(m)}
 $('pw').onkeydown=$('mail').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
 let typed='';
@@ -507,7 +518,7 @@ $('acct').onclick=()=>askPassword(false);
 $('pclose').onclick=()=>$('pwd').close();
 $('pwd').onclose=async()=>{if(!forced)return;forced=false;if(live)await auth.signOut();location.reload()};
 $('psave').onclick=async()=>{const [old,a,b]=['p0','p1','p2'].map(i=>$(i).value),say=t=>$('pmsg').textContent=t;
- if(!old)return say('Enter your current password.');if(a.length<8)return say('The new password needs 8 characters or more.');if(a===old||a.toLowerCase()===auth?.currentUser?.email.split('@')[0])return say('Choose a password that is different from your old one and your email name.');if(a!==b)return say('The two new passwords do not match.');
+ if(!old)return say('Enter your current password.');if(a.length<8)return say('The new password needs 8 characters or more.');if(a===old||a.toLowerCase()===me?.email.split('@')[0])return say('Choose a password that is different from your old one and your email name.');if(a!==b)return say('The two new passwords do not match.');
  if(!live)return say('Passwords can only be changed when Firebase is connected.');
  $('psave').disabled=true;say('');
  try{const u=auth.currentUser;await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,key6(old)));await u.updatePassword(a);
@@ -527,6 +538,7 @@ $('make').onclick=async()=>{const lines=$('bulk').value.split('\n').filter(l=>l.
  let a2;if(live){a2=(firebase.apps.find(x=>x.name==='maker')||firebase.initializeApp(firebaseConfig,'maker')).auth();await a2.setPersistence('none')}
  for(const l of lines){const p=l.split(l.includes('\t')?'\t':','),name=p[0].trim(),mail=(p[1]||'').trim().toLowerCase(),pass=p.slice(2).join(',').trim();
   if(!name||!/^\S+@\S+\.\S+$/.test(mail)||pass.length<4||mail===ADMIN.email){msg.push((name||'Line')+': check the name, email and password');failed.push(l);continue}
+  if(teachers.find(t=>t.email===mail)?.login){msg.push(name+': already has an account, use Reset password');continue}
   try{if(live){try{await a2.createUserWithEmailAndPassword(mail,key6(pass))}catch(e){if(e.code!=='auth/email-already-in-use')throw e;await a2.signInWithEmailAndPassword(mail,key6(pass))}
      await putTeacher({name,email:mail,mustChange:true});await a2.signOut()}
    else await putTeacher({name,email:mail,mustChange:true});
