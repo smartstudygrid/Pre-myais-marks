@@ -18,7 +18,7 @@ button{background:var(--navy);color:#fff;cursor:pointer;display:inline-block}but
 table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid #b9c4de;padding:5px 8px;text-align:left}th{background:#dfe6f5}#tb th{white-space:pre-line;vertical-align:top}
 td input{width:58px;padding:4px}.wrap{overflow-x:auto}#comps label{vertical-align:top}#comps input{width:150px}#comps input[type=checkbox]{display:inline;width:auto;margin-right:5px}td.cv,th.cv{background:#fff4df}input.bad{border-color:#c00;background:#ffe5e5}
 #demo{background:#fff1d6;padding:6px 20px}.print{display:none}[hidden]{display:none!important}
-@media print{@page{size:A4 portrait;margin:8mm}body{background:#fff;font-size:11pt}header,#tools,#demo,.x,#status,#stats,#acts,#lockNote{display:none!important}
+@media print{@page{size:A4 portrait;margin:8mm}body{background:#fff;font-size:11pt}header,#tools,#demo,.x,#status,#stats,#acts,#step2,#lockNote{display:none!important}
 main{margin:0;max-width:none;padding:0}.box{border:0;padding:0}.print{display:block}td input{border:0;outline:0;background:none;padding:0}
 .p-writing .other,.p-full .wr{display:none}.wrap{overflow:visible}td,th{padding:3px;font-size:8.5pt}td input{width:30px;font-size:8.5pt}tr{break-inside:avoid}th{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .grp{display:flex;flex-wrap:wrap;gap:0 16px;align-items:flex-end;border-left:4px solid var(--sun);background:#f5f7fc;padding:10px 12px 0;margin-bottom:10px;border-radius:4px}.grp>b{width:110px;align-self:center}dialog{border:0;border-top:5px solid var(--sun);border-radius:8px;padding:20px;max-width:420px;width:90%;box-shadow:0 10px 40px #0006}dialog::backdrop{background:#14213d88}dialog p{margin-top:0;white-space:pre-line}dialog input{width:100%;margin-bottom:12px}
@@ -56,7 +56,7 @@ body:has(#cls:not([hidden])) main{flex:1;min-height:0;width:100%;margin:12px aut
 #guide{max-width:760px;width:94%}.vid{display:flex;gap:14px;align-items:center;width:100%;text-align:left;margin-bottom:14px;padding:10px 14px;background:#fff4df;color:#14213d;border:2px solid var(--sun)}.vid small{display:block;color:#4a5578}.play{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--navy);color:#fff}.steps{display:flex;flex-wrap:wrap;gap:12px}.steps>div{flex:1;min-width:200px}.pic{margin-top:8px;border:2px solid #cdd6ea;border-radius:8px;background:#f5f7fc;padding:14px;min-height:140px;line-height:2.1;text-align:center}.pic small{display:block;line-height:1.4;margin-top:8px}
 .chip{display:inline-block;border:1px solid #9dabce;border-radius:5px;background:#fff;padding:0 8px;line-height:1.7}.chip.hot{background:var(--sun);border-color:var(--sun);color:#14213d;font-weight:700}.new{background:var(--sun);color:#14213d;border-radius:8px;padding:0 6px;font-size:.7rem;font-weight:700}
 #acts:not([hidden]){display:flex;flex-wrap:wrap;gap:10px 22px;align-items:flex-end;padding-bottom:10px}.bgrp{display:grid;grid-template-columns:repeat(2,auto);gap:6px;justify-content:start;align-items:stretch}.bgrp small{grid-column:1/-1;color:#5a6785;font-weight:600;text-transform:uppercase;font-size:.7rem;letter-spacing:.05em}
-.bgrp.danger{margin-left:auto}.bgrp.danger button{color:#a40000;border-color:#d99}
+.bgrp.danger{margin-left:0}#impHow{display:none!important}#step2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid #d5dcef;padding:10px 0;margin-bottom:6px}#step2 h3{flex-basis:100%;margin:0;font-size:1rem}#step2 label,#step2 button{margin:0}#step2 input{width:auto}.bgrp.danger button{color:#a40000;border-color:#d99}
 @media print{#acts{display:none!important}}
 #comps .grp small{grid-column:1/-1;flex-basis:100%;display:block;margin:0 0 10px;color:#4a5578}
 .ticks label{font-weight:400;margin:0 18px 6px 0}.ticks input,#mGrades input,#mMarks input[type=checkbox]{display:inline;width:auto;margin-right:6px}#mGrades label{font-weight:400}#mMarks input[type=number]{width:150px}#mMarks input:disabled{background:#eee}#paneM input.chg{background:#fff4df;border:2px solid var(--sun)}#paneM .hint{color:#4a5578;margin-top:0}#mCheck td.cv{white-space:nowrap}
@@ -752,8 +752,10 @@ $('lvSubmit').onclick=()=>{$('leave').close();$('submit').click()};
 $('lvStay').onclick=()=>$('leave').close();
 $('lvGo').onclick=()=>{$('leave').close();leaveOk=true;leaveTo.click();leaveOk=false};
 // ===== button row, grouped by purpose =====
-[['',['submit','reopen']],['Import',['imp','impHow']],['Export',['csv']],['Clear',['clrM','clrS']]].forEach(([title,ids])=>{const g=document.createElement('div');g.className='bgrp'+(title==='Clear'?' danger':'');
+[['',['submit','reopen']],['Import',['imp']],['Export',['csv']],['Clear',['clrM','clrS']]].forEach(([title,ids])=>{const g=document.createElement('div');g.className='bgrp'+(title==='Clear'?' danger':'');
  if(title)g.appendChild(document.createElement('small')).textContent=title;ids.forEach(i=>$(i)&&g.append($(i)));$('acts').append(g)});
+// Step 2 controls sit in a row above the marks table, not in the side panel
+{const row=document.createElement('div');row.id='step2';row.append([...$('tools').querySelectorAll('h3')].find(h=>h.textContent.startsWith('Step 2')),$('file').parentElement,$('add'),$('pw1'),$('pw2'),$('back'));$('acts').after(row)}
 $('round').onchange=()=>{if(locked())return;data.round=$('round').value;render();changed()};
 $('add').onclick=async()=>{if(locked())return;const n=await popup('Student name',{input:true,ok:'Add'});if(n?.trim()){data.students.push({id:'',name:n.trim(),raw:''});render();changed()}};
 
