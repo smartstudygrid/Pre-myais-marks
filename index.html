@@ -62,7 +62,7 @@ body:has(#cls:not([hidden])) main{flex:1;min-height:0;width:100%;margin:12px aut
 .ticks label{font-weight:400;margin:0 18px 6px 0}.ticks input,#mGrades input,#mMarks input[type=checkbox]{display:inline;width:auto;margin-right:6px}#mGrades label{font-weight:400}#mMarks input[type=number]{width:150px}#mMarks input:disabled{background:#eee}#paneM input.chg{background:#fff4df;border:2px solid var(--sun)}#paneM .hint{color:#4a5578;margin-top:0}#mCheck td.cv{white-space:nowrap}
 #admin>.box:first-child{position:relative;z-index:30}
 #qWrap{position:relative;display:inline-block;margin-left:14px;vertical-align:middle}#qFind{display:inline-block;width:280px;max-width:100%}#qList{position:absolute;z-index:60;left:0;top:100%;width:360px;max-width:85vw;max-height:60vh;overflow:auto;background:#fff;border:1px solid #9dabce;border-radius:6px;box-shadow:0 8px 24px #0003}#qList button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #dfe6f5;border-radius:0}#qList button:hover,#qList button:focus{background:#fff4df}#qList small{display:block;color:#5a6785;padding:0}#qList>small{padding:8px 10px}
-#lockBox{background:#f5f7fc;border:1px solid #cdd6ea;border-left:4px solid var(--sun);border-radius:8px;padding:12px 14px 4px;margin:0 0 18px}
+#lockBox{background:#f5f7fc;border:1px solid #cdd6ea;border-left:4px solid var(--sun);border-radius:8px;padding:12px 14px 4px;margin:16px 0 18px}
 #lockBox .lockhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}#lockBox h3{margin:0;font-size:1.05rem}#lockMsg{color:#4a5578;font-weight:600;font-size:.9rem}
 #lockBox .hint{margin:3px 0 10px;color:#4a5578;font-size:.92rem}
 #lockList{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin-bottom:10px}
@@ -132,6 +132,8 @@ dialog[open]{animation:popIn .18s ease-out both}
 #dpTeachers{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-bottom:8px}#dpFind{width:100%;max-width:420px;margin-bottom:8px}#dpCount{font-size:.85rem;font-weight:600;background:#e8f6ee;color:#0f5c33;border-radius:10px;padding:2px 10px;margin-left:8px}#dpTeachers [hidden]{display:none}.dpStep{display:inline-flex;gap:8px;align-items:center;white-space:nowrap}#dpTable .dpStep button{width:36px;height:36px;padding:0;font-size:1.2rem;margin:0}#dpTeachers label{display:flex;gap:10px;align-items:flex-start;margin:0;padding:8px 10px;border:1px solid #b9c4de;border-radius:6px;cursor:pointer}#dpTeachers label.on{background:#e8f6ee;border-color:#2f8f5b}#dpTeachers input{display:inline;width:18px;height:18px;flex:none;margin:2px 0 0}#dpTeachers small{display:block;font-weight:400;color:#4a5578}#dp h3{margin:14px 0 8px}
 #wBar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}#wBar button{flex:1;min-width:170px;text-align:left;display:block;background:#fff;color:#14213d;border:2px solid #cdd6ea;border-radius:8px;padding:10px 12px;font-weight:700}#wBar button small{display:block;font-weight:400;color:#4a5578}#wBar button.done{border-color:#2f8f5b;background:#e8f6ee}#wBar button.now{border-color:#14213d;background:var(--sun)}#wBar button.now small{color:#14213d}.wpane>h2{margin-top:0}.wnav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:14px}.wnav button:disabled,#wFin:disabled{background:#dde2ee;border-color:#dde2ee;color:#69728f;cursor:default;box-shadow:none}#wTools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
 #wFin{display:block;margin:0 0 16px}
+.grow td{background:#eef4ff;border-top:3px solid #1b3f94;padding:8px 10px}.grow b{color:#1b3f94;font-size:1.05rem;margin-right:12px}.grow span{color:#4a5578;margin-right:12px}.grow button{margin:2px}.mtb th{white-space:pre-line;vertical-align:top}.mtb .fill{display:none}#mPrint{display:none}
+@media print{body.p-marks>*:not(#mPrint){display:none!important}body.p-marks{display:block!important;height:auto!important;overflow:visible!important;background:#fff!important;margin:0!important;padding:0!important}body.p-marks #mPrint{display:block!important}#mPrint>div+div{break-before:page}#mPrint>div{margin:0!important}#mPrint td{padding:1.5px 3px}#mPrint td input{padding:0;height:1.3em}#mPrint h2{margin:4px 0}#mPrint p{margin:4px 0!important}#mPrint p.print:last-child{margin-top:16px!important;break-before:avoid}}
 #paneG summary{font-weight:700;font-size:1.1em;cursor:pointer}.gtag{margin:2px 4px 2px 0;padding:3px 9px;border-radius:14px;font-size:.9em}.gadd{width:auto;display:inline-block;margin:2px 0}#bOver tr[tabindex]{cursor:pointer}#bOver tr[aria-current]{background:#e8eefc}
 .fr{font-family:Inter,Arial,sans-serif;color:#17213a;-webkit-print-color-adjust:exact;print-color-adjust:exact}.fr-head{display:flex;align-items:center;gap:14px;background:#1b3f94;color:#fff;padding:14px 18px;border-radius:10px}.fr-head img{width:58px;background:#fff;border-radius:8px;padding:4px}.fr-head h1{margin:0;font-size:21px;color:#fff}.fr-head p{margin:3px 0 0;font-size:12px}.fr-cards{display:flex;gap:10px;margin:12px 0}.fr-cards div{flex:1;border:1px solid #d5dcef;border-top:4px solid #c9a227;border-radius:8px;padding:8px;text-align:center;font-size:11px}.fr-cards b{display:block;font-size:22px;color:#1b3f94}.fr table{width:100%;border-collapse:collapse;font-size:11px}.fr th{background:#1b3f94;color:#fff;padding:7px;text-align:left;border:0}.fr td{padding:6px 7px;border:0;border-bottom:1px solid #dde2ee}.fr tbody tr:nth-child(even){background:#f3f5fb}.fr tr{break-inside:avoid}.fr-bar{height:7px;border-radius:4px;background:#c9a227;margin-top:3px}.fr-sign{margin-top:34px;font-size:12px}
 .mlist h3.mg{color:#1b3f94;border-bottom:3px solid #c9a227;padding-bottom:3px;break-after:avoid}.mlist h3.mg~h3.mg{break-before:page}.mlist h4{margin:10px 0 4px;break-after:avoid}
@@ -155,8 +157,8 @@ dialog[open]{animation:popIn .18s ease-out both}
 
 <section id="admin" hidden>
 <div class="box"><button id="tabC">Dashboard</button> <button id="tabT" class="alt">Teachers</button> <button id="tabM" class="alt">Marks setup</button> <button id="tabG" class="alt">Exam groups</button> <span id="qWrap"><input id="qFind" type="search" autocomplete="off" placeholder="🔍 Find a teacher…" aria-label="Find a teacher"><span id="qList" hidden></span></span> <button id="done" class="alt" style="float:right">Open any class</button></div>
-<div class="box" id="paneC"><details id="mBox" style="margin-bottom:14px"><summary style="font-weight:700;cursor:pointer">📋 Absent and missing marks list</summary><div class="gbar"><label>Assessment<select id="mExam"></select></label><label>Grade<select id="mGrade"><option value="">All grades</option></select></label><label>Show<select id="mShow"><option value="a">Absent only</option><option value="n">No mark entered only</option><option value="an" selected>Absent and no mark</option></select></label></div><div id="mItems" class="gchips"></div><p><button id="mRun" type="button">Show list</button> <button id="mPdf" type="button" class="alt" disabled>Download PDF</button> <button id="mCsv" type="button" class="alt" disabled>Download CSV</button></p><p id="mSum" role="status" style="font-weight:600;white-space:pre-line"></p><div id="mOut" class="wrap"></div></details><div id="lockBox" role="group" aria-labelledby="lockTitle"><div class="lockhead"><h3 id="lockTitle">Marks entry for teachers</h3><span id="lockMsg" role="status"></span></div><p class="hint">Ticked assessments are locked: teachers can view them but cannot enter or change marks. Untick the assessment teachers are working on now so they can use it.</p><div id="lockList"></div><p><button id="lockAll" class="alt" type="button">Lock all assessments</button></p></div><h2>Completion dashboard</h2><label>Assessment<select id="fx"></select></label><label>Status<select id="fs"><option value="">All</option></select></label><p id="sumC" role="status"></p><div class="wrap"><table id="dash"></table></div>
-<p><button id="backup">Back up all marks</button> <label class="show" style="display:block;margin-top:10px">Restore from a backup file<input id="rfile" type="file" accept=".json"></label></p></div>
+<div class="box" id="paneC"><h2 style="margin-top:0">Completion dashboard</h2><div class="gbar"><label>Assessment<select id="fx"></select></label><label>Status<select id="fs"><option value="">All</option></select></label></div><div id="pgBox" data-view style="border:1px solid #cdd6ea;border-left:5px solid var(--sun);border-radius:6px;padding:12px 14px;margin-bottom:14px"><h3 style="margin:0 0 4px">🖨 Print a whole grade</h3><p class="hint">All sections in one PDF, each section starting on a new page. Uses the assessment chosen above. Each grade heading in the class list also has its own print buttons.</p><div class="gbar"><label>Grade<select id="pgGrade"></select></label><button type="button" id="pgW">Writing marks: all sections</button><button type="button" id="pgF" class="alt">Full sheet: all sections</button></div><p id="pgMsg" role="status" style="font-weight:600;white-space:pre-line;margin:0"></p></div><p id="sumC" role="status"></p><div class="wrap"><table id="dash"></table></div>
+<div id="lockBox" role="group" aria-labelledby="lockTitle"><div class="lockhead"><h3 id="lockTitle">Marks entry for teachers</h3><span id="lockMsg" role="status"></span></div><p class="hint">Ticked assessments are locked: teachers can view them but cannot enter or change marks. Untick the assessment teachers are working on now so they can use it.</p><div id="lockList"></div><p><button id="lockAll" class="alt" type="button">Lock all assessments</button></p></div><div id="mSlot"><details id="mBox" style="margin-bottom:14px"><summary style="font-weight:700;cursor:pointer">📋 Absent and missing marks list</summary><div class="gbar"><label>Assessment<select id="mExam"></select></label><label>Grade<select id="mGrade"><option value="">All grades</option></select></label><label>Show<select id="mShow"><option value="a">Absent only</option><option value="n">No mark entered only</option><option value="an" selected>Absent and no mark</option></select></label></div><div id="mItems" class="gchips"></div><p><button id="mRun" type="button">Show list</button> <button id="mPdf" type="button" class="alt" disabled>Download PDF</button> <button id="mCsv" type="button" class="alt" disabled>Download CSV</button></p><p id="mSum" role="status" style="font-weight:600;white-space:pre-line"></p><div id="mOut" class="wrap"></div></details></div><p><button id="backup">Back up all marks</button> <label class="show" style="display:block;margin-top:10px">Restore from a backup file<input id="rfile" type="file" accept=".json"></label></p></div>
 <div id="paneM" class="box" hidden><h2 style="margin-top:0">Marks setup</h2>
 <h3>1. Which assessments?</h3><div id="mExams" class="ticks"></div>
 <h3>2. Which grades?</h3><div class="wrap"><table id="mGrades"></table></div>
@@ -375,12 +377,17 @@ async function loadDash(){try{await loadSetup();drawLocks();await loadTeachers()
  catch(e){$('sumC').textContent='Could not load the dashboard. Check your connection and Firestore rules.'}}
 function classList(){const set=new Set(teachers.flatMap(t=>t.classes||[]));
  Object.keys(sheets).forEach(k=>{const x=EXAMS.find(e=>k.startsWith(keyOf('',e)));if(x)set.add(k.slice(keyOf('',x).length).replace('-',' '))});return[...set].sort(byClass)}
+function gradeRow(t,g,all){const r=t.insertRow();r.className='grow';r.dataset.view='';const c=r.insertCell();c.colSpan=10;
+ c.appendChild(document.createElement('b')).textContent='Grade '+g;
+ c.appendChild(document.createElement('span')).textContent=`${all.length} section${all.length===1?'':'s'} · ${all.filter(y=>y.st===3).length} completed`;
+ button(c,'Print writing marks',()=>pgPrint('writing',g));button(c,'Print full sheets',()=>pgPrint('full',g))}
 function drawDash(){const t=$('dash'),x=$('fx').value,counts=[0,0,0,0];t.textContent='';
  const rows=classList().map(c=>{const d=sheets[keyOf(c,x)],st=status(d);counts[st]++;return{c,d,st}});
  $('sumC').textContent=rows.length?`${x}: ${STATUS.map((n,i)=>counts[i]+' '+n.toLowerCase()).join(' · ')}`:'No classes yet. Assign classes to teachers in the Teachers tab.';
  if(!rows.length)return;
  headRow(t,['Class','Teacher','Status','Students done','Average','Highest','Lowest','Pass rate','Last saved','']);
- rows.filter(r=>$('fs').value===''||r.st===+$('fs').value).forEach(({c,d,st})=>{const r=t.insertRow(),a=d&&stats(d),td=v=>r.insertCell().textContent=v;
+ const shown=rows.filter(r=>$('fs').value===''||r.st===+$('fs').value).sort((a,b)=>byClass(groupOf(a.c),groupOf(b.c))||byClass(a.c,b.c));let last;
+ shown.forEach(({c,d,st})=>{const g=groupOf(c);if(g!==last){last=g;gradeRow(t,g,rows.filter(y=>groupOf(y.c)===g))}const r=t.insertRow(),a=d&&stats(d),td=v=>r.insertCell().textContent=v;
   td(c);const owner=ownerOf(c);if(owner)button(r.insertCell(),owner.name,()=>assignTo(owner.email)).className='link';else td('Not assigned');const tag=r.insertCell().appendChild(document.createElement('span'));tag.className='tag s'+st;tag.textContent=STATUS[st];
   td(d?`${done(d)} of ${d.students.length}`:'');[a?.avg,a?.high,a?.low,a?.pass].forEach(v=>td(v??''));td(d?.at?new Date(d.at).toLocaleDateString('en-GB'):'');
   const cell=r.insertCell(),k=keyOf(c,x);
@@ -1335,6 +1342,38 @@ $('dpDate').addEventListener('change',()=>{wEdit=false;wizDraw()});
 $('bOver').addEventListener('click',e=>{if(e.target.closest('tr')?.tabIndex===0){wOpen($('gGrade').value)}});
 $('tabG').addEventListener('click',()=>{wStep=1;wEdit=false});
 
+// ===== print every section of a grade as one PDF =====
+function pgOptions(){const s=$('pgGrade'),keep=s.value,groups=[...new Set(classList().map(groupOf))],grades=[...new Set(groups.map(g=>parseInt(g)))].sort((a,b)=>a-b);s.length=0;
+ grades.forEach(n=>{const own=groups.filter(g=>parseInt(g)===n).sort();s.add(new Option('Grade '+n+(n>8?' (all sections)':''),String(n)));if(own.length>1)own.forEach(g=>s.add(new Option('Grade '+g,g)))});
+ if([...s.options].some(o=>o.value===keep))s.value=keep;$('pgW').disabled=$('pgF').disabled=!grades.length}
+const drawDash0=drawDash;drawDash=()=>{drawDash0();pgOptions();$('pgMsg').textContent=''};
+// each section is drawn with the same code as the single class sheet, then copied into the print area
+function pgSheet(c,x,d,mode){const k=keyOf(c,x);key=k;cur={c,x};data=structuredClone(d);data.students=data.students||[];applyPolicy(data,c,x);data=prepare(k,data);
+ if(mode==='writing'&&data.noW)return{skip:'no writing component'};if(!data.students.length)return{skip:'no students'};
+ data.students.forEach(s=>s.m=s.m||{}); // students with no marks yet have no mark list
+ $('round').value=data.round||'0.1';settings();const m=missing(mode),warn=m?'still needed: '+m:data.students.some(s=>invalid(s,mode))?'some marks are highlighted in red':'';
+ $('title').textContent=`Class ${c}: ${x} marks`;$('meta').textContent=`Academic year ${YEAR} · Teacher: ${ownerOf(c)?.name||data.owner||'Not assigned'}`;render();
+ const copy=$('tb').closest('.box').cloneNode(true);copy.querySelectorAll('#lockNote,#status,#stats,#acts,#need,#step2').forEach(e=>e.remove());
+ const table=copy.querySelector('table');table.className='mtb p-'+mode;copy.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));return{copy,warn}}
+let pgTitle=null;
+// tidy up on the next tap or key press: some phones report "after print" before the pages are drawn
+function pgDone(){if(pgTitle===null)return;document.body.classList.remove('p-marks');document.title=pgTitle;pgTitle=null}
+addEventListener('pointerdown',pgDone,true);addEventListener('keydown',pgDone,true);
+async function pgPrint(mode,pick=$('pgGrade').value){const x=$('fx').value,msg=$('pgMsg');if(!pick)return;pgDone();$('pgW').disabled=$('pgF').disabled=true;msg.textContent='Preparing…';
+ const before={data,cur,key};let area=$('mPrint');if(!area){area=document.body.appendChild(document.createElement('div'));area.id='mPrint'}area.textContent='';const skipped=[],warned=[];
+ try{await loadSetup();sheets=Object.fromEntries(await allSheets());
+  classList().filter(c=>/^\d+$/.test(pick)?parseInt(c)===+pick:groupOf(c)===pick).forEach(c=>{const d=sheets[keyOf(c,x)];if(!d)return skipped.push(c+': no marks saved');
+   try{const r=pgSheet(c,x,d,mode);if(r.skip)return skipped.push(c+': '+r.skip);if(r.warn)warned.push(c+': '+r.warn);area.append(r.copy)}catch(e){console.error(c,e);skipped.push(c+': this sheet could not be drawn ('+e.message+')')}})}
+ catch(e){msg.textContent='';return popup('Could not read the marks. Check your connection and try again.')}
+ finally{({data,cur,key}=before);$('pgW').disabled=$('pgF').disabled=false}
+ const n=area.children.length,note=(warned.length?'\nIncluded but incomplete:\n'+warned.join('\n'):'')+(skipped.length?'\nNot included:\n'+skipped.join('\n'):'');
+ const head=n?`${n} section${n===1?'':'s'} ready for Grade ${pick}.`:`Nothing to print for Grade ${pick}, ${x}.`;msg.textContent=head+note;
+ if(!n)return popup(head+note);
+ if(note&&!await popup(head+note,{cancel:true,ok:'Print'}))return;
+ pgTitle=document.title;document.title=`Grade ${pick} ${x} ${mode==='writing'?'writing marks':'full sheet'} ${YEAR}`;
+ document.body.classList.add('p-marks');setTimeout(print,300)}
+$('pgW').onclick=()=>pgPrint('writing');$('pgF').onclick=()=>pgPrint('full');
+
 // ===== viewer only accounts (the Firestore rules enforce this; here we only tidy the screen) =====
 function vDraw(){const s=$('vWho'),keep=s.value;s.length=0;s.add(new Option('Choose',''));const others=teachers.filter(t=>t.email!==ADMIN.email);
  others.forEach(t=>s.add(new Option(t.name+(t.viewer?' (viewer)':''),t.email)));s.value=keep;
@@ -1349,7 +1388,7 @@ const add0=$('addT').onclick;$('addT').onclick=async e=>{const mail=$('nMail').v
 const ro=f=>(...a)=>viewer?Promise.resolve(true):f(...a);
 putSheet=ro(putSheet);putTeacher=ro(putTeacher);putLocks=ro(putLocks);gSave=ro(gSave);
 // only looking, moving around and exporting stay switched on
-const vOk=e=>e.closest('header:not(#mineBtn),#pwd,#pop,#planDlg,#tutAsk,#tutPlay')&&e.id!=='mineBtn'||/^(tab[CTMG]|back|open|grade|sec|sys|exam|fx|fs|find|qFind|gDate|gGrade|dpDate|dpFind|gPdfOne|wOne|uExam|uScope|uRun|uPrint|uCsv|uMsg|gPdf1|gPdfAll|fAll|fPdf|pw1|pw2|csv|planBtn|mExam|mGrade|mShow|mRun|mPdf|mCsv)$/.test(e.id)||!!e.closest('#fPick,#mItems,[data-view]')||/^(View marks|Open|Close)$/.test(e.textContent);
+const vOk=e=>e.closest('header:not(#mineBtn),#pwd,#pop,#planDlg,#tutAsk,#tutPlay')&&e.id!=='mineBtn'||/^(tab[CTMG]|back|open|grade|sec|sys|exam|fx|fs|find|qFind|gDate|gGrade|dpDate|dpFind|gPdfOne|wOne|pgGrade|pgW|pgF|uExam|uScope|uRun|uPrint|uCsv|uMsg|gPdf1|gPdfAll|fAll|fPdf|pw1|pw2|csv|planBtn|mExam|mGrade|mShow|mRun|mPdf|mCsv)$/.test(e.id)||!!e.closest('#fPick,#mItems,[data-view]')||/^(View marks|Open|Close)$/.test(e.textContent);
 function vLock(){if(!viewer)return;document.querySelectorAll('button,input,select,textarea').forEach(e=>{if(!e.disabled&&!vOk(e))e.disabled=true});
  const w=$('who').querySelector('span');if(!w.textContent.endsWith('(view only)'))w.textContent+=' (view only)';if($('mineBtn')&&!$('mineBtn').hidden)$('mineBtn').hidden=true}
 new MutationObserver(vLock).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['disabled','hidden']});
@@ -1392,11 +1431,11 @@ $('mPdf').onclick=()=>{let box=$('gPrint');if(!box){box=document.body.appendChil
  document.body.classList.add('p-groups');addEventListener('afterprint',()=>document.body.classList.remove('p-groups'),{once:true});setTimeout(print,200)};
 
 // teachers get the same list on their home page, for their own classes only
-function mPlace(own){const box=$('mBox'),target=own?$('home'):$('paneC');if(box.parentNode!==target)target.appendChild(box);
+function mPlace(own){const box=$('mBox'),target=own?$('home'):$('mSlot');if(box.parentNode!==target)target.appendChild(box);
  const sel=$('mGrade');sel.length=0;sel.add(new Option(own?'All my classes':'All grades',''));
  if(own)[...(me.classes||[])].sort(byClass).forEach(c=>sel.add(new Option(c,c)));else[4,5,6,7,8,9,10,11,12].forEach(n=>sel.add(new Option('Grade '+n,n)));
  sel.parentNode.firstChild.textContent=own?'Class':'Grade';mClear()}
 const openHome0=openHome,openAdmin0=openAdmin;
 openHome=async()=>{await openHome0();if(!isAdmin)mPlace(true)};
-openAdmin=async()=>{if($('mBox').parentNode!==$('paneC'))mPlace(false);await openAdmin0()};
+openAdmin=async()=>{if($('mBox').parentNode!==$('mSlot'))mPlace(false);await openAdmin0()};
 </script></body></html>
