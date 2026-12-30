@@ -130,6 +130,8 @@ dialog[open]{animation:popIn .18s ease-out both}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
 #mBox>summary{display:inline-flex;align-items:center;gap:10px;list-style:none;background:var(--sun);color:#14213d;border:2px solid #14213d;border-radius:8px;padding:11px 18px;font-size:1.05rem;box-shadow:0 3px 0 #14213d55;user-select:none}#mBox>summary::-webkit-details-marker{display:none}#mBox>summary::after{content:"▼";font-size:.75em}#mBox[open]>summary{background:var(--navy);color:#fff;margin-bottom:12px}#mBox[open]>summary::after{content:"▲"}#mBox>summary:hover{filter:brightness(1.07)}#mBox>summary:focus-visible{outline:3px solid var(--navy);outline-offset:3px}#home #mBox{margin-top:18px}
 #dpTeachers{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-bottom:8px}#dpFind{width:100%;max-width:420px;margin-bottom:8px}#dpCount{font-size:.85rem;font-weight:600;background:#e8f6ee;color:#0f5c33;border-radius:10px;padding:2px 10px;margin-left:8px}#dpTeachers [hidden]{display:none}.dpStep{display:inline-flex;gap:8px;align-items:center;white-space:nowrap}#dpTable .dpStep button{width:36px;height:36px;padding:0;font-size:1.2rem;margin:0}#dpTeachers label{display:flex;gap:10px;align-items:flex-start;margin:0;padding:8px 10px;border:1px solid #b9c4de;border-radius:6px;cursor:pointer}#dpTeachers label.on{background:#e8f6ee;border-color:#2f8f5b}#dpTeachers input{display:inline;width:18px;height:18px;flex:none;margin:2px 0 0}#dpTeachers small{display:block;font-weight:400;color:#4a5578}#dp h3{margin:14px 0 8px}
+#wBar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}#wBar button{flex:1;min-width:170px;text-align:left;display:block;background:#fff;color:#14213d;border:2px solid #cdd6ea;border-radius:8px;padding:10px 12px;font-weight:700}#wBar button small{display:block;font-weight:400;color:#4a5578}#wBar button.done{border-color:#2f8f5b;background:#e8f6ee}#wBar button.now{border-color:#14213d;background:var(--sun)}#wBar button.now small{color:#14213d}.wpane>h2{margin-top:0}.wnav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:14px}.wnav button:disabled,#wFin:disabled{background:#dde2ee;border-color:#dde2ee;color:#69728f;cursor:default;box-shadow:none}#wTools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+#wFin{display:block;margin:0 0 16px}
 #paneG summary{font-weight:700;font-size:1.1em;cursor:pointer}.gtag{margin:2px 4px 2px 0;padding:3px 9px;border-radius:14px;font-size:.9em}.gadd{width:auto;display:inline-block;margin:2px 0}#bOver tr[tabindex]{cursor:pointer}#bOver tr[aria-current]{background:#e8eefc}
 .fr{font-family:Inter,Arial,sans-serif;color:#17213a;-webkit-print-color-adjust:exact;print-color-adjust:exact}.fr-head{display:flex;align-items:center;gap:14px;background:#1b3f94;color:#fff;padding:14px 18px;border-radius:10px}.fr-head img{width:58px;background:#fff;border-radius:8px;padding:4px}.fr-head h1{margin:0;font-size:21px;color:#fff}.fr-head p{margin:3px 0 0;font-size:12px}.fr-cards{display:flex;gap:10px;margin:12px 0}.fr-cards div{flex:1;border:1px solid #d5dcef;border-top:4px solid #c9a227;border-radius:8px;padding:8px;text-align:center;font-size:11px}.fr-cards b{display:block;font-size:22px;color:#1b3f94}.fr table{width:100%;border-collapse:collapse;font-size:11px}.fr th{background:#1b3f94;color:#fff;padding:7px;text-align:left;border:0}.fr td{padding:6px 7px;border:0;border-bottom:1px solid #dde2ee}.fr tbody tr:nth-child(even){background:#f3f5fb}.fr tr{break-inside:avoid}.fr-bar{height:7px;border-radius:4px;background:#c9a227;margin-top:3px}.fr-sign{margin-top:34px;font-size:12px}
 .mlist h3.mg{color:#1b3f94;border-bottom:3px solid #c9a227;padding-bottom:3px;break-after:avoid}.mlist h3.mg~h3.mg{break-before:page}.mlist h4{margin:10px 0 4px;break-after:avoid}
@@ -170,16 +172,15 @@ dialog[open]{animation:popIn .18s ease-out both}
 <div class="box"><h2 style="margin-top:0">Exam day grading groups</h2><div class="gbar"><label>Add exam date<input type="date" id="gNew"></label><button id="gAdd">Add date</button><button id="gTerm" class="alt">Add Term 1 final dates</button><label>Exam date<select id="gDate"></select></label><button id="gDel" class="alt">Remove date</button><button id="gClearAll" class="alt" title="Delete every exam date and grading group for this academic year so Exam groups can be reused for another semester or quarter.">Clear all groups</button><label>Grade<select id="gGrade"></select></label><button id="gAutoDay" title="Auto distribute grading and moderation for all exams on this date: Grades 7 to 12 teachers cover Grades 7 to 12, Grades 4 to 6 teachers cover Grades 4 to 6, shared equally and fairly (fewer grading days first), with each class getting a grading teacher and a different moderation teacher where at least two teachers are available. Amanullah Khan is not included; everything can still be edited manually.">Auto distribute Grades 4-12</button></div></div>
 <div class="box" id="dp"><h2 style="margin-top:0">Plan marking for one day</h2>
 <div class="gbar"><label>Exam date<select id="dpDate"></select></label></div>
-<h3>1. Exams on this day</h3><div id="dpExams" class="gchips"></div>
-<h3>2. Teachers marking this day <span id="dpCount" role="status"></span></h3><input type="search" id="dpFind" placeholder="🔍 Search teachers by name or grade" aria-label="Search teachers for this day"><p><button type="button" class="alt" id="dpPrev">Same as previous day</button> <button type="button" class="alt" data-pick="all">Select all</button> <button type="button" class="alt" data-pick="low">Grades 4–6</button> <button type="button" class="alt" data-pick="high">Grades 7–12</button> <button type="button" class="alt" data-pick="none">Clear</button></p><div id="dpTeachers"></div>
+<h3>Exams on this day</h3><div id="dpExams" class="gchips"></div>
+<h3>Teachers marking this day <span id="dpCount" role="status"></span></h3><input type="search" id="dpFind" placeholder="🔍 Search teachers by name or grade" aria-label="Search teachers for this day"><p><button type="button" class="alt" id="dpPrev">Same as previous day</button> <button type="button" class="alt" data-pick="all">Select all</button> <button type="button" class="alt" data-pick="low">Grades 4–6</button> <button type="button" class="alt" data-pick="high">Grades 7–12</button> <button type="button" class="alt" data-pick="none">Clear</button></p><div id="dpTeachers"></div>
 <p><label style="font-weight:400"><input type="checkbox" id="dpSplit" style="display:inline;width:auto;margin-right:6px">Keep Grades 4–6 and Grades 7–12 teachers to their own grades</label></p>
-<h3>3. Final check (exam controller): half share</h3><div id="dpFinals" class="gbar"></div>
-<h3>4. Preview and adjust load</h3><p class="hint">Use − and + to give a teacher fewer or more duties. The others share the rest equally.</p><p><button type="button" class="alt" id="dpEqual">Reset to equal shares</button></p><div class="wrap"><table id="dpTable"></table></div><p id="dpWarn" role="status" style="color:#a40000;font-weight:600;white-space:pre-line"></p>
+<h3>Final check (exam controller): half share</h3><div id="dpFinals" class="gbar"></div>
+<h3>Preview and adjust load</h3><p class="hint">Use − and + to give a teacher fewer or more duties. The others share the rest equally.</p><p><button type="button" class="alt" id="dpEqual">Reset to equal shares</button></p><div class="wrap"><table id="dpTable"></table></div><p id="dpWarn" role="status" style="color:#a40000;font-weight:600;white-space:pre-line"></p>
 <p><button type="button" id="dpGo">Distribute for this day</button> <span id="dpMsg" role="status" style="font-weight:600"></span></p></div>
-<details class="box" id="bSetup"><summary>Step 1: Grade leaders and auto create</summary><h3>Grade level leaders (exam controllers)</h3><p class="hint">A leader becomes the final checker for every exam of that grade. You can still change any single exam below.</p><div id="bLead" class="gbar"></div>
+<details class="box" id="bSetup"><summary>Grade leaders and auto create for all exams</summary><h3>Grade level leaders (exam controllers)</h3><p class="hint">A leader becomes the final checker for every exam of that grade. You can still change any single exam below.</p><div id="bLead" class="gbar"></div>
 <h3>Auto create grading groups for all exams</h3><div id="bGrades" class="gchips"></div><p><button id="bAll" class="alt" type="button">Select all / none</button> <button id="bRun" type="button">Auto create grading groups</button></p><p><button id="bUndo" type="button" class="alt" disabled>Undo last auto</button> <button id="bSave" type="button" class="alt">Back up exam groups</button> <label>Restore exam groups<input id="bFile" type="file" accept=".json"></label></p><p id="bMsg" role="status" style="font-weight:600;white-space:pre-line"></p></details>
-<div class="box"><h3 style="margin-top:0">Step 2: Overview of all exams</h3><p class="hint">Click a row to open and edit that exam.</p><div class="wrap"><table id="bOver"></table></div></div>
-<h3>Step 3: Check, edit, finalize and print</h3>
+<div class="box"><h3 style="margin-top:0">Overview of all exams</h3><p class="hint">Click a row to open and edit that exam.</p><div class="wrap"><table id="bOver"></table></div></div>
 <div id="gWork"><div class="box"><h3 style="margin-top:0">Teachers for this grade</h3><div id="gTeam" class="gchips"></div>
 <div class="gbar"><label>Grading time from<input type="time" id="gFrom" step="300"></label><label>to<input type="time" id="gTo" step="300"></label><span class="hint" id="gTimeHint"></span></div>
 <div class="gbar"><label>Add a teacher from another grade<select id="gOther"></select></label><label>Final check (exam controller)<select id="gFinal"></select></label><button id="gAuto">Auto group</button><button id="gClear" class="alt" title="Remove the teachers, sections, ticks and final checker for this grade on this date. The exam date stays so it can be grouped again.">Clear grade group</button></div></div>
@@ -1239,7 +1240,7 @@ function dpDraw(){const sel=$('dpDate'),d=$('gDate').value;sel.length=0;gExamDat
  if(focus)[...$('dpTeachers').querySelectorAll('input')].find(i=>i.dataset.mail===focus)?.focus();
  const left=gExamsOf(d).filter(g=>!p.exams.includes(g)&&gHasTeachers(G.dates[d]?.[g]));dpPreview();
  if(left.length)$('dpWarn').textContent+=`\nGrade ${left.join(', ')} is unticked, so its existing assignment stays as it is and is not counted here.`;
- $('dp').hidden=viewer}
+}
 const dpBefore=d=>gExamDates().filter(k=>k<d&&G.dayPick?.[k]?.teachers.length).pop();
 function dpFilter(){const q=$('dpFind').value.trim().toLowerCase();[...$('dpTeachers').children].forEach(l=>l.hidden=!l.textContent.toLowerCase().includes(q))}
 $('dpFind').oninput=dpFilter;
@@ -1260,6 +1261,80 @@ const gDraw0=gDraw;gDraw=skip=>{gDraw0(skip);dpDraw()};
 $('gAutoDay').hidden=true;
 $('gDel').addEventListener('click',()=>$('dpMsg').textContent='');
 
+// ===== exam groups as four steps: the existing controls are moved into place, so they keep working =====
+let wStep=1,wEdit=false;
+const wEl=(parent,tag,text,cls)=>{const e=parent.appendChild(document.createElement(tag));if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
+const wBtn=(parent,text,fn,alt)=>{const b=wEl(parent,'button',text,alt?'alt':'');b.type='button';b.onclick=fn;return b};
+const W={};
+(()=>{const pane=$('paneG'),dp=$('dp'),dateBox=$('gNew').closest('.box'),work=$('gWork'),over=$('bOver').closest('.box'),upload=$('uRun').closest('details'),fair=$('gFair').closest('details');
+ W.tools=wEl(pane,'div');W.tools.id='wTools';W.tools.append($('bUndo'),$('gStat'));
+ W.bar=wEl(pane,'nav');W.bar.id='wBar';W.bar.dataset.view='';
+ [1,2,3,4].forEach(n=>{W['p'+n]=wEl(pane,'div',undefined,'box wpane');wEl(W['p'+n],'h2',['1. Pick the day','2. Share the marking','3. Check each grade','4. Finalize and print'][n-1])});
+ const nav=n=>{const d=wEl(W['p'+n],'div',undefined,'wnav');d.dataset.view='';return d};
+ // step 1
+ const kids=[...dp.children],at=el=>kids.indexOf(el),exams=$('dpExams');
+ W.p1.append($('dpDate').closest('.gbar'),...kids.slice(at(exams)-1,at(exams)+1));
+ const add=wEl(W.p1,'div',undefined,'gbar');add.append($('gNew').closest('label'),$('gAdd'));$('gAdd').className='alt';
+ W.p1.append($('gFrom').closest('.gbar'));
+ let n=nav(1);wEl(n,'span');W.next1=wBtn(n,'Next: share the marking →',()=>wGo(2));
+ // step 2
+ W.p2.append(...kids.slice(at(exams)+1));
+ n=nav(2);wBtn(n,'← Back',()=>wGo(1),true);W.keep=wBtn(n,'Keep the current plan →',()=>wGo(3),true);
+ // step 3
+ W.hint=wEl(W.p3,'p',undefined,'hint');W.table=wEl(wEl(W.p3,'div',undefined,'wrap'),'table');W.table.dataset.view='';
+ n=nav(3);wBtn(n,'← Back',()=>wGo(2),true);W.next3=wBtn(n,'Next: finalize →',()=>wGo(4));
+ W.edit=wEl(pane,'div');const head=wEl(W.edit,'div',undefined,'gbar');head.dataset.view='';head.append($('gGrade').closest('label'));wBtn(head,'Done editing ↑',()=>{wEdit=false;wizDraw();W.p3.scrollIntoView({behavior:'smooth'})},true);
+ W.edit.append(work);$('gFinalize').hidden=$('gFinalizeDay').hidden=true;
+ // step 4
+ wEl(W.p4,'p','Finalizing marks the plan as official for teachers. If you edit a grade later, finalize it again.','hint');
+ W.state=wEl(W.p4,'p');W.fin=wBtn(W.p4,'',wFinalize);W.fin.id='wFin';
+ W.p4.append($('gNote').closest('label'));wEl(W.p4,'h3','Print');
+ const print=wEl(W.p4,'div',undefined,'gbar');print.append($('gPdfAll'));$('gPdfAll').textContent='PDF: whole day';$('gPdfAll').className='alt';
+ const one=wEl(print,'label','Grade');W.one=wEl(one,'select');W.one.id='wOne';const b1=wBtn(print,'PDF: this grade only',()=>W.one.value?gPrint([W.one.value]):popup('No grade has teachers on this date yet.'),true);b1.id='gPdfOne';
+ n=nav(4);wBtn(n,'← Back',()=>wGo(3),true);wBtn(n,'Plan another day',()=>wGo(1),true);
+ // everything used less often
+ const more=wEl(pane,'details',undefined,'box');wEl(more,'summary','More tools: remove dates, grade leaders, all exams, reports, backup, clear');
+ const row=wEl(more,'div',undefined,'gbar');row.append($('gTerm'),$('gDel'),$('gClearAll'));$('gDel').textContent='Remove the selected date';
+ more.append($('bSetup'),over,upload,fair);W.more=more;
+ dateBox.hidden=true;dp.remove();$('gPdf1').closest('.gbar').hidden=true})();
+// the grades being planned on the open date
+const wList=d=>!d?[]:[...new Set([...dpState(d).exams,...gExamsOf(d).filter(g=>gHasTeachers(G.dates[d]?.[g]))])].sort((a,b)=>gNum(a)-gNum(b)||a.localeCompare(b));
+function wCheck(d,g){const x=G.dates[d]?.[g],keys=gSecsOf(d,g),miss=r=>keys.filter(k=>!(x?.[r]?.[k]||[]).length);
+ const bad=!keys.length?'No classes: add one, or untick this exam in step 1':!gHasTeachers(x)?'Not shared yet':miss('sections').length?'No grading teacher: '+miss('sections').join(', '):miss('mods').length?'No moderation teacher: '+miss('mods').join(', '):!x.final?'Choose final checker':'';
+ return{g,x,bad,done:!bad&&!!x.finalizedAt}}
+function wizDraw(){if(!W.bar)return;const d=$('gDate').value,checks=d?wList(d).map(g=>wCheck(d,g)):[],n=checks.length;
+ const ready=!!n&&checks.every(c=>!c.bad),done=ready&&checks.every(c=>c.done),shared=!!n&&checks.every(c=>gHasTeachers(c.x));
+ if(!n&&wStep>1)wStep=1;if(wStep===4&&!ready)wStep=3;if(viewer&&wStep<3)wStep=ready?4:3;
+ const day=d?`${gWeekday(d).slice(0,3)} ${gDay(d).slice(0,5)} · ${n} exam${n===1?'':'s'}`:'No date yet';
+ W.bar.textContent='';[['Pick the day',day,!!n],['Share the marking','Teachers and controller',shared],['Check each grade','Fix anything missing',ready],['Finalize and print','Mark it official',done]].forEach(([t,sub,ok],i)=>{
+  const b=wBtn(W.bar,(ok&&wStep!==i+1?'✓ ':`${i+1}. `)+t,()=>wGo(i+1));b.className=wStep===i+1?'now':ok?'done':'';wEl(b,'small',sub);if(wStep===i+1)b.setAttribute('aria-current','step')});
+ [1,2,3,4].forEach(i=>W['p'+i].hidden=wStep!==i);W.edit.hidden=!(wStep===3&&wEdit&&d);
+ W.next1.disabled=!n;W.keep.hidden=!checks.some(c=>gHasTeachers(c.x));
+ const left=checks.filter(c=>c.bad).length;W.hint.textContent=left?`Open a grade only to change something. ${left} grade${left===1?'':'s'} still need${left===1?'s':''} attention.`:'Every grade is ready. Open a grade only if you want to change a teacher.';
+ W.table.textContent='';headRow(W.table,['Exam','Final check','Status','']);
+ checks.forEach(c=>{const r=W.table.insertRow();r.insertCell().textContent='Grade '+c.g;r.insertCell().textContent=c.x?.final?gName(c.x.final):'Not chosen';
+  wEl(r.insertCell(),'span',c.bad||(c.done?'Finalized':'Ready'),'tag '+(c.bad?'s0':'s3'));
+  wBtn(r.insertCell(),c.bad?'Fix':'View / edit',()=>wOpen(c.g),!c.bad)});
+ W.next3.disabled=!ready;
+ W.state.textContent='';wEl(W.state,'span',done?'✓ This day is finalized':`All ${n} grade${n===1?' is':'s are'} ready`,'tag s3');
+ W.fin.textContent=done?'Finalized ✓':d?`Finalize ${gWeekday(d).slice(0,3)} ${gDay(d).slice(0,5)}`:'Finalize';W.fin.disabled=!ready||done||viewer;
+ const keep=W.one.value;W.one.length=0;checks.filter(c=>gHasTeachers(c.x)).forEach(c=>W.one.add(new Option('Grade '+c.g,c.g)));if([...W.one.options].some(o=>o.value===keep))W.one.value=keep}
+function wGo(i){const d=$('gDate').value,list=wList(d);
+ if(i>1&&!list.length)return popup('Add an exam date and tick at least one exam first.');
+ if(i===4&&list.some(g=>wCheck(d,g).bad))return popup('Some grades still need attention. Fix them in step 3 first.');
+ wStep=i;wEdit=false;if(d)gSave();wizDraw();W.bar.scrollIntoView({behavior:'smooth'})}
+function wOpen(g){const sel=$('gGrade');if(![...sel.options].some(o=>o.value===g))sel.add(new Option('Grade '+g,g));sel.value=g;wStep=3;wEdit=true;uClear();gDraw();W.edit.scrollIntoView({behavior:'smooth'})}
+async function wFinalize(){const d=$('gDate').value,checks=wList(d).map(g=>wCheck(d,g)),pending=checks.filter(c=>!c.done);if(!pending.length||checks.some(c=>c.bad))return;
+ const same=pending.filter(c=>Object.entries(c.x.sections||{}).some(([k,a])=>(a||[]).some(m=>(c.x.mods?.[k]||[]).includes(m)))).map(c=>'Grade '+c.g);
+ if(!await popup(`Finalize the grading plan for ${gDay(d)}?\n\n${pending.map(c=>'• Grade '+c.g).join('\n')}\n\nGrading time: ${gTimeTxt(gTime(d))}\nDue: ${gDay(gDue(d))}`+(same.length?`\n\nPlease note: the same teacher grades and moderates a class in ${same.join(', ')}.`:''),{cancel:true,ok:'Finalize'}))return;
+ const at=new Date().toISOString();pending.forEach(c=>c.x.finalizedAt=at);if(!await gSave())pending.forEach(c=>delete c.x.finalizedAt);gDraw(true)}
+const dpDraw0=dpDraw;dpDraw=()=>{dpDraw0();wizDraw()};
+const dpGo0=$('dpGo').onclick;$('dpGo').onclick=async()=>{$('dpMsg').textContent='';await dpGo0();if($('dpMsg').textContent.startsWith('Saved'))wGo(3)};
+$('dpDate').addEventListener('change',()=>{wEdit=false;wizDraw()});
+// a row in the overview of all exams opens that grade in step 3
+$('bOver').addEventListener('click',e=>{if(e.target.closest('tr')?.tabIndex===0){wOpen($('gGrade').value)}});
+$('tabG').addEventListener('click',()=>{wStep=1;wEdit=false});
+
 // ===== viewer only accounts (the Firestore rules enforce this; here we only tidy the screen) =====
 function vDraw(){const s=$('vWho'),keep=s.value;s.length=0;s.add(new Option('Choose',''));const others=teachers.filter(t=>t.email!==ADMIN.email);
  others.forEach(t=>s.add(new Option(t.name+(t.viewer?' (viewer)':''),t.email)));s.value=keep;
@@ -1274,7 +1349,7 @@ const add0=$('addT').onclick;$('addT').onclick=async e=>{const mail=$('nMail').v
 const ro=f=>(...a)=>viewer?Promise.resolve(true):f(...a);
 putSheet=ro(putSheet);putTeacher=ro(putTeacher);putLocks=ro(putLocks);gSave=ro(gSave);
 // only looking, moving around and exporting stay switched on
-const vOk=e=>e.closest('header:not(#mineBtn),#pwd,#pop,#planDlg,#tutAsk,#tutPlay')&&e.id!=='mineBtn'||/^(tab[CTMG]|back|open|grade|sec|sys|exam|fx|fs|find|qFind|gDate|gGrade|uExam|uScope|uRun|uPrint|uCsv|uMsg|gPdf1|gPdfAll|fAll|fPdf|pw1|pw2|csv|planBtn|mExam|mGrade|mShow|mRun|mPdf|mCsv)$/.test(e.id)||!!e.closest('#fPick,#mItems')||/^(View marks|Open|Close)$/.test(e.textContent);
+const vOk=e=>e.closest('header:not(#mineBtn),#pwd,#pop,#planDlg,#tutAsk,#tutPlay')&&e.id!=='mineBtn'||/^(tab[CTMG]|back|open|grade|sec|sys|exam|fx|fs|find|qFind|gDate|gGrade|dpDate|dpFind|gPdfOne|wOne|uExam|uScope|uRun|uPrint|uCsv|uMsg|gPdf1|gPdfAll|fAll|fPdf|pw1|pw2|csv|planBtn|mExam|mGrade|mShow|mRun|mPdf|mCsv)$/.test(e.id)||!!e.closest('#fPick,#mItems,[data-view]')||/^(View marks|Open|Close)$/.test(e.textContent);
 function vLock(){if(!viewer)return;document.querySelectorAll('button,input,select,textarea').forEach(e=>{if(!e.disabled&&!vOk(e))e.disabled=true});
  const w=$('who').querySelector('span');if(!w.textContent.endsWith('(view only)'))w.textContent+=' (view only)';if($('mineBtn')&&!$('mineBtn').hidden)$('mineBtn').hidden=true}
 new MutationObserver(vLock).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['disabled','hidden']});
