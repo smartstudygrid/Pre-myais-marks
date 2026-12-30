@@ -715,9 +715,16 @@ function stats(d){return using(d,()=>{if(missing('full'))return null;const max=u
 function drawStats(){const a=stats(data);$('stats').textContent=a?`Class statistics (totals out of ${fmt(a.max)}, ${a.n} students): average ${a.avg} · highest ${a.high} · lowest ${a.low} · pass rate ${a.pass} (pass mark ${PASS_PERCENT}%)`:''}
 
 // ===== absent =====
-const ABSENT_KEYS=['cw','hw','ts','qz','pj','ex'];
-const isAbsent=s=>/^a$/i.test(s.raw)&&ABSENT_KEYS.every(k=>/^a$/i.test(s.m[k]));
-function toggleAbsent(s){if(isAbsent(s)){s.raw='';ABSENT_KEYS.forEach(k=>delete s.m[k])}else{s.raw='A';ABSENT_KEYS.forEach(k=>s.m[k]='A')}}
+// The Absent button puts A only in boxes that have no mark. Entered marks are never replaced.
+const absentBoxes=()=>[...(data.noW?[]:[['wr',+data.max]]),...used().map(c=>[c[0],+data.cols[c[0]]]),...(data.on.ex?[['ex',+data.cols.ex]]:[])].filter(b=>b[1]>0).map(b=>b[0]);
+const boxValue=(s,k)=>String((k==='wr'?s.raw:k==='ex'?s.m.ex:val(s,k))??'').trim();
+const setBox=(s,k,v)=>{if(k==='wr')s.raw=v;else s.m[k]=v};
+const byButton=new WeakMap(); // boxes the button filled, so Undo clears only those
+function absentState(s){const v=absentBoxes().map(k=>boxValue(s,k));return v.includes('')?'mark':v.some(x=>/^a$/i.test(x))?'undo':'full'}
+function toggleAbsent(s){const keys=absentBoxes();
+ if(absentState(s)==='mark'){const empty=keys.filter(k=>boxValue(s,k)==='');empty.forEach(k=>setBox(s,k,'A'));byButton.set(s,empty);return}
+ const mine=(byButton.get(s)||[]).filter(k=>/^a$/i.test(boxValue(s,k)));
+ (mine.length?mine:keys.filter(k=>/^a$/i.test(boxValue(s,k)))).forEach(k=>{if(!mine.length&&(k==='cw'||k==='hw'))delete s.m[k];else setBox(s,k,'')});byButton.delete(s)}
 const locked=()=>viewer||!isAdmin&&lockOn(cur?.x); // teachers cannot change marks in a session the admin has locked
 
 function render(){const head=$('tb').tHead,b=$('tb').tBodies[0];head.textContent=b.textContent='';const m=missing(),lock=locked();$('need').textContent=m?'Still needed: '+m:'';
@@ -744,7 +751,8 @@ function render(){const head=$('tb').tHead,b=$('tb').tBodies[0];head.textContent
    inputs[0].addEventListener('input',show);inputs[inputs.length-1].addEventListener('input',show)}
   tc=cell('','other cv');tc.style.fontWeight='700';sum();
   const x=cell('','x');if(lock)return;
-  const ab=button(x,isAbsent(s)?'Undo absent':'Absent',()=>{toggleAbsent(s);render();changed()});ab.setAttribute('aria-label',(isAbsent(s)?'Undo absent for ':'Mark absent: ')+s.name);
+  const ab=button(x,'Absent',()=>{toggleAbsent(s);render();changed()});
+  const draw=()=>{const st=absentState(s),undo=st==='undo';ab.textContent=undo?'Undo absent':'Absent';ab.disabled=st==='full';ab.title=undo?'Remove the A marks':st==='full'?'Every box already has a mark':'Put A in the empty boxes only';ab.setAttribute('aria-label',(undo?'Undo absent for ':'Mark absent: ')+s.name)};draw();r.addEventListener('input',draw);
   const del=button(x,'✕',async()=>{if(await popup('Remove '+s.name+'?',{cancel:true,ok:'Remove'})){data.students.splice(i,1);render();changed()}});del.title='Remove student';del.setAttribute('aria-label','Remove '+s.name)});
  drawStats();
  const sessLock=lockOn(cur?.x);
