@@ -168,7 +168,7 @@ dialog[open]{animation:popIn .18s ease-out both}
 <div class="box"><button id="tabC">Dashboard</button> <button id="tabT" class="alt">Teachers</button> <button id="tabM" class="alt">Marks setup</button> <button id="tabG" class="alt">Exam groups</button> <button id="tabA" class="alt">📋 Absent and missing</button> <span id="qWrap"><input id="qFind" type="search" autocomplete="off" placeholder="🔍 Find a teacher…" aria-label="Find a teacher"><span id="qList" hidden></span></span> <button id="done" class="alt" style="float:right">Open any class</button></div>
 <div class="box" id="paneC"><div id="lockBox" role="group" aria-labelledby="lockTitle"><div class="lockhead"><h3 id="lockTitle">Marks entry for teachers</h3><span id="lockMsg" role="status"></span></div><p class="hint">Ticked assessments are locked: teachers can view them but cannot enter or change marks. Untick the assessment teachers are working on now so they can use it.</p><div id="lockList"></div><p><button id="lockAll" class="alt" type="button">Lock all assessments</button></p></div><h2 style="margin-top:0">Completion dashboard</h2><div class="gbar"><label>Assessment<select id="fx"></select></label><label>Status<select id="fs"><option value="">All</option></select></label></div><div id="pgBox" data-view style="border:1px solid #cdd6ea;border-left:5px solid var(--sun);border-radius:6px;padding:12px 14px;margin-bottom:14px"><h3 style="margin:0 0 4px">🖨 Print a whole grade</h3><p class="hint">All sections in one PDF, each section starting on a new page. Uses the assessment chosen above. Each grade heading in the class list also has its own print buttons.</p><div class="gbar"><label>Grade<select id="pgGrade"></select></label><button type="button" id="pgW">Writing marks: all sections</button><button type="button" id="pgF" class="alt">Full sheet: all sections</button></div><p id="pgMsg" role="status" style="font-weight:600;white-space:pre-line;margin:0"></p></div><p id="sumC" role="status"></p><div class="wrap"><table id="dash"></table></div>
 <p><button id="backup">Back up all marks</button> <label class="show" style="display:block;margin-top:10px">Restore from a backup file<input id="rfile" type="file" accept=".json"></label></p></div>
-<div id="paneA" class="box" hidden><div id="mSlot"><div id="mBox"><h2 style="margin-top:0">Absent and missing marks</h2><div class="gbar"><label>Assessment<select id="mExam"></select></label><label>Grade<select id="mGrade"><option value="">All grades</option></select></label><label>Show<select id="mShow"><option value="a">Absent only</option><option value="n">No mark entered only</option><option value="an" selected>Absent and no mark</option></select></label></div><div id="mItems" class="gchips"></div><p><button id="mRun" type="button">Show list</button> <button id="mPdf" type="button" class="alt" disabled>Download PDF</button> <button id="mCsv" type="button" class="alt" disabled>Download CSV</button></p><p id="mSum" role="status" style="font-weight:600;white-space:pre-line"></p><div id="mOut" class="wrap"></div></div></div></div>
+<div id="paneA" class="box" hidden><div id="mSlot"><div id="mBox"><h2 style="margin-top:0">Absent and missing marks</h2><div class="gbar"><label>Assessment<select id="mExam"></select></label><label>Show<select id="mShow"><option value="a">Absent only</option><option value="n">No mark entered only</option><option value="an" selected>Absent and no mark</option></select></label></div><p style="margin:6px 0"><b id="mGLabel">Grades</b> <button type="button" class="alt" id="mAll">Select all</button> <button type="button" class="alt" id="mNone">Clear</button></p><div id="mPickG" class="gchips"></div><p style="margin:6px 0"><b>Include</b></p><div id="mItems" class="gchips"></div><p><button id="mRun" type="button">Show list</button> <button id="mPdf" type="button" class="alt" disabled>Download PDF</button> <button id="mCsv" type="button" class="alt" disabled>Download CSV</button></p><p id="mSum" role="status" style="font-weight:600;white-space:pre-line"></p><div id="mOut" class="wrap"></div></div></div></div>
 <div id="paneM" class="box" hidden><h2 style="margin-top:0">Marks setup</h2>
 <h3>1. Which assessments?</h3><div id="mExams" class="ticks"></div>
 <h3>2. Which grades?</h3><div class="wrap"><table id="mGrades"></table></div>
@@ -1421,10 +1421,14 @@ const M_ITEMS=[['wr','Writing'],['ex','Exam'],['qz','Quiz'],['pj','Project'],['t
 const M_HEAD=['#','Admission no','Student name','Missing'];
 let mRes=null;
 EXAMS.forEach(x=>$('mExam').add(new Option(x,x)));$('mExam').value=EXAMS[1];
-[4,5,6,7,8,9,10,11,12].forEach(n=>$('mGrade').add(new Option('Grade '+n,n)));
+// one tick box per grade (admin) or per class (teacher), all ticked to start
+function mBoxes(list){const box=$('mPickG');box.textContent='';list.forEach(([value,text])=>{const l=box.appendChild(document.createElement('label')),c=l.appendChild(document.createElement('input'));c.type='checkbox';c.value=value;c.checked=true;l.append(text)})}
+const mAllGrades=()=>[4,5,6,7,8,9,10,11,12].map(n=>[String(n),'Grade '+n]),mTicked=()=>[...$('mPickG').querySelectorAll('input:checked')].map(c=>c.value);
+mBoxes(mAllGrades());
+$('mAll').onclick=$('mNone').onclick=e=>{$('mPickG').querySelectorAll('input').forEach(c=>c.checked=e.target.id==='mAll');mClear()};
 M_ITEMS.forEach(([k,label])=>{const l=$('mItems').appendChild(document.createElement('label')),c=l.appendChild(document.createElement('input'));c.type='checkbox';c.value=k;c.checked=k==='wr';l.append(label)});
 function mClear(){mRes=null;$('mOut').textContent='';$('mSum').textContent='';$('mPdf').disabled=$('mCsv').disabled=true}
-['mExam','mGrade','mShow','mItems'].forEach(i=>$(i).addEventListener('change',mClear));
+['mExam','mPickG','mShow','mItems'].forEach(i=>$(i).addEventListener('change',mClear));
 function mFind(d,items,show){return using(d,()=>data.students.map(s=>{const out=[];
  items.forEach(([k,label])=>{if(k==='wr'?data.noW:!data.on[k])return;const v=String((k==='wr'?s.raw:s.m[k])??'').trim();
   if(/^a$/i.test(v)){if(show.includes('a'))out.push(label+': Absent')}else if(v===''&&show.includes('n'))out.push(label+': No mark')});
@@ -1434,14 +1438,15 @@ function mTables(box){let grade;mRes.groups.forEach(g=>{const n=parseInt(g.c);if
  const t=box.appendChild(document.createElement('table')),h=t.createTHead().insertRow(),b=t.createTBody();M_HEAD.forEach(v=>h.appendChild(document.createElement('th')).textContent=v);
  g.list.forEach((s,i)=>{const r=b.insertRow();[i+1,s.id,s.name,s.what].forEach(v=>r.insertCell().textContent=v)})})}
 $('mRun').onclick=async()=>{mClear();const items=M_ITEMS.filter(([k])=>$('mItems').querySelector(`[value=${k}]`).checked);if(!items.length)return popup('Tick at least one item.');
- $('mSum').textContent='Checking…';let sheets;const own=!isAdmin,mine=own?[...(me.classes||[])]:[];
+ const picked=mTicked(),own=!isAdmin;if(!picked.length)return popup(own?'Tick at least one class.':'Tick at least one grade.');
+ $('mSum').textContent='Checking…';let sheets;const mine=own?[...(me.classes||[])]:[];
  try{await loadSetup();if(own){sheets={};for(const c of mine){const k=keyOf(c,$('mExam').value),d=await getSheet(k);if(d)sheets[k]=d}}else{await loadTeachers();sheets=Object.fromEntries(await allSheets())}}catch(e){mClear();return popup('Could not read the marks. Check your connection and try again.')}
- const x=$('mExam').value,gr=$('mGrade').value,show=$('mShow').value,pre=keyOf('',x);
- const classes=[...new Set(own?mine:[...teachers.flatMap(t=>t.classes||[]),...Object.keys(sheets).filter(k=>k.startsWith(pre)).map(k=>k.slice(pre.length).replace('-',' '))])].filter(c=>!gr||(/^\d+$/.test(gr)?parseInt(c)===+gr:c===gr)).sort(byClass);
+ const x=$('mExam').value,show=$('mShow').value,pre=keyOf('',x);
+ const classes=[...new Set(own?mine:[...teachers.flatMap(t=>t.classes||[]),...Object.keys(sheets).filter(k=>k.startsWith(pre)).map(k=>k.slice(pre.length).replace('-',' '))])].filter(c=>picked.includes(own?c:String(parseInt(c)))).sort(byClass);
  const groups=[],none=[],done=new Set();
  classes.forEach(c=>{const k=keyOf(c,x);if(done.has(k))return;done.add(k);const d=sheets[k];if(!d?.students?.length)return none.push(c);const list=mFind(d,items,show);if(list.length)groups.push({c,list})});
  const total=groups.reduce((a,g)=>a+g.list.length,0),what=items.map(i=>i[1]).join(', ');
- mRes={x,groups,title:`${x} · ${$('mGrade').selectedOptions[0].text} · ${what}`,total,note:none.length?`Not checked (no marks sheet yet): ${none.join(', ')}`:''};
+ mRes={x,groups,title:`${x} · ${picked.length===$('mPickG').children.length?(own?'All my classes':'All grades'):(own?'':picked.length>1?'Grades ':'Grade ')+picked.join(', ')} · ${what}`,total,note:none.length?`Not checked (no marks sheet yet): ${none.join(', ')}`:''};
  $('mSum').textContent=[total?`${total} students in ${groups.length} classes.`:'No matching students in the sheets checked.',mRes.note].filter(Boolean).join('\n');
  mTables($('mOut'));$('mPdf').disabled=$('mCsv').disabled=!total};
 $('mCsv').onclick=()=>download(`missing_marks_${new Date().toLocaleDateString('en-CA')}.csv`,'\ufeff'+[['Class','Admission no','Student name','Missing'],...mRes.groups.flatMap(g=>g.list.map(s=>[g.c,s.id,s.name,s.what]))].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\r\n'),'text/csv');
@@ -1456,9 +1461,7 @@ $('mPdf').onclick=()=>{let box=$('gPrint');if(!box){box=document.body.appendChil
 function hTab(abs){$('hClasses').hidden=abs;$('hAbs').hidden=!abs;[['hTabC',!abs],['hTabA',abs]].forEach(([id,on])=>{$(id).className=on?'on':'alt';$(id).setAttribute('aria-current',on?'page':'false')})}
 $('hTabC').onclick=()=>hTab(false);$('hTabA').onclick=()=>hTab(true);
 function mPlace(own){const box=$('mBox'),target=own?$('hAbs'):$('mSlot');if(box.parentNode!==target)target.appendChild(box);
- const sel=$('mGrade');sel.length=0;sel.add(new Option(own?'All my classes':'All grades',''));
- if(own)[...(me.classes||[])].sort(byClass).forEach(c=>sel.add(new Option(c,c)));else[4,5,6,7,8,9,10,11,12].forEach(n=>sel.add(new Option('Grade '+n,n)));
- sel.parentNode.firstChild.textContent=own?'Class':'Grade';mClear()}
+ mBoxes(own?[...(me.classes||[])].sort(byClass).map(c=>[c,c]):mAllGrades());$('mGLabel').textContent=own?'Classes':'Grades';mClear()}
 const openHome0=openHome,openAdmin0=openAdmin;
 openHome=async()=>{$('hBar').hidden=isAdmin;hTab(false);await openHome0();if(!isAdmin)mPlace(true)};
 openAdmin=async()=>{if($('mBox').parentNode!==$('mSlot'))mPlace(false);await openAdmin0()};
